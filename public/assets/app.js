@@ -230,3 +230,29 @@ if(routeMapElement){
     }
   });
 }
+
+// Tombol salin rekening pada halaman pembayaran.
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+  const value = button.getAttribute("data-copy") || "";
+  if (!value) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = value; field.setAttribute("readonly", "");
+      field.style.position = "fixed"; field.style.opacity = "0";
+      document.body.appendChild(field); field.select();
+      const copied = document.execCommand("copy"); field.remove();
+      if (!copied) throw new Error("Salin otomatis tidak tersedia");
+    }
+    const previous = button.textContent;
+    button.textContent = "Tersalin ✓";
+    button.classList.add("copied");
+    window.setTimeout(() => { button.textContent = previous; button.classList.remove("copied"); }, 1800);
+  } catch (_) {
+    button.textContent = "Tekan lama untuk menyalin";
+  }
+});
