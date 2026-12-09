@@ -250,11 +250,16 @@ const homeBody = `
 fs.writeFileSync(path.join(out,"index.html"),page({title:"Pusat Travel Murah | Mitra Abadi Transport — Travel PP Jawa & Bali",description:"Pusat Travel Murah Mitra Abadi Transport. Konsultasi travel pulang-pergi (PP), rute kabupaten/kota dan kecamatan di Jabodetabek, seluruh Jawa, dan Bali.",canonical:domain+"/",body:homeBody}));
 
 const routeUrls = [];
+const routeIndex = {};
+let routeTemplateMeta = null;
 const makeRoutePage = (from, to, province) => {
   const routeSlug = slug(from+"-ke-"+to);
   const url = domain+"/rute/"+routeSlug+"/";
   if (routeUrls.includes(url)) return;
   routeUrls.push(url);
+  routeIndex[routeSlug] = { from, to, province, reverseSlug: slug(to+"-ke-"+from) };
+  if (routeUrls.length > 1) return;
+  routeTemplateMeta = { from, to, province, slug: routeSlug, reverseSlug: slug(to+"-ke-"+from) };
   const title = "Travel PP "+from+" ↔ "+to+" | Mitra Abadi Transport";
   const description = "Informasi rute perjalanan pulang-pergi (PP) "+from+" dan "+to+", "+province+". Lihat peta rute, estimasi jarak jalan, kalkulator biaya perjalanan, pilihan armada, dan konsultasi Mitra Abadi Transport.";
   const whatsapp = encodeURIComponent("Halo Mitra Abadi Transport, saya ingin konsultasi perjalanan PP "+from+" ↔ "+to+". Mohon konfirmasi jarak, titik jemput/antar, jadwal, pilihan armada, dan penawaran final.");
@@ -267,8 +272,7 @@ const makeRoutePage = (from, to, province) => {
     tourSection(province,from,to),
     '<section class="cta-section cta-visual"><div class="cta-visual-copy"><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Siap Memulai Perjalanan Bersama Mitra Abadi Transport?</h2><p>Hubungi kami untuk pemesanan travel door to door, perjalanan PP, charter kendaraan, rental mobil, wisata, dan transportasi rombongan. Sampaikan tujuan, tanggal, serta jumlah penumpang untuk dibantu tim kami.</p><a class="btn btn-light" href="https://wa.me/62882019270163?text='+whatsapp+'" target="_blank" rel="noopener">☏ Hubungi Sekarang</a></div><div class="cta-visual-image"><img src="/assets/hero-travel-agent.svg" alt="Ilustrasi layanan perjalanan Mitra Abadi Transport" loading="lazy"><span>Perjalanan nyaman dimulai dari sini</span></div></section>'
   ].join("");
-  const dir = path.join(out,"rute",routeSlug); fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,"index.html"),page({title,description,canonical:url,body}));
+  fs.writeFileSync(path.join(out,"_route-template.html"),page({title,description,canonical:url,body}));
 };
 for (const origin of origins) {
   for (const [destination,province,districtParent] of routeDestinations) {
@@ -279,6 +283,8 @@ for (const origin of origins) {
     makeRoutePage(destination, origin, "Jawa Tengah");
   }
 }
+fs.writeFileSync(path.join(out,"assets","route-index.json"),JSON.stringify(routeIndex));
+fs.writeFileSync(path.join(out,"assets","route-template-meta.json"),JSON.stringify(routeTemplateMeta));
 const hubUrls = [];
 for (const origin of origins) {
   const hubSlug = slug(origin);
