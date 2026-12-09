@@ -18,6 +18,12 @@ const destinations = destinationRows.map(line=>{
   const [id,provinceId,...nameParts]=line.split(",");
   return [nameParts.join(","),provinceNames.get(provinceId)||"Indonesia"];
 });
+const regionSearchData = destinationRows.map(line=>{
+  const [id,provinceId,...nameParts]=line.split(",");
+  return {id,name:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia"};
+});
+fs.mkdirSync(path.join(out,"assets"),{recursive:true});
+fs.writeFileSync(path.join(out,"assets","indonesia-regions.json"),JSON.stringify(regionSearchData));
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const css = "/assets/styles.css";
