@@ -26,6 +26,58 @@ const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&l
 const css = "/assets/styles.css";
 const js = "/assets/app.js";
 
+const media = {
+  hiace: "https://d1g6w7sntckt92.cloudfront.net/public/tam_assets/1786612658_Sticky%20HiRes.png",
+  borobudur: "https://www.indonesia.travel/contentassets/acfa555a4a574766a1e4fd87c2a03669/borobudur-the-thousand-buddha-temple-on-mountain-7.jpg",
+  central: "https://www.indonesia.travel/contentassets/b059325718ef43cc9e81efa4ee4608e2/central-java2.jpg",
+  east: "https://www.indonesia.travel/contentassets/0aa5822c030c47a1bd7088a23585f8d8/the_beauty_of_bromo_mountains.jpg",
+  west: "https://www.indonesia.travel/contentassets/a0592e3f2b9e42c9945d8a5cecfa51cb/west-java3.jpg",
+  bali: "https://www.indonesia.travel/contentassets/69618939055341c09d8be3d22090361c/bali.webp",
+  tanahlot: "https://gezeyenler.com/uploads/post/9019bb5afd2b1bc433943d6e60003cbf.jpg?v=1579421823"
+};
+const tourCatalog = {
+  "DKI Jakarta": [
+    ["Wisata Kota Tua & Monas","Kawasan Kota Tua, Monas, dan ikon ibu kota.",media.west,"Jelajah kota"],
+    ["Rekreasi Ancol","Pilihan rekreasi keluarga di kawasan Ancol.",media.borobudur,"Keluarga"],
+    ["Wisata Kepulauan Seribu","Permintaan perjalanan wisata bahari dan penyeberangan.",media.bali,"Bahari"]
+  ],
+  "Banten": [
+    ["Pantai Anyer & Carita","Pilihan liburan pantai dan wisata keluarga.",media.bali,"Pantai"],
+    ["Tanjung Lesung","Wisata pesisir dan agenda rombongan.",media.tanahlot,"Bahari"],
+    ["Wisata Baduy","Jelajah budaya dengan aturan kunjungan setempat.",media.central,"Budaya"]
+  ],
+  "Jawa Barat": [
+    ["Bandung & Lembang","Wisata kota, kuliner, dan udara sejuk pegunungan.",media.west,"Favorit"],
+    ["Pangandaran","Pantai, alam, dan wisata keluarga.",media.bali,"Pantai"],
+    ["Kawah Putih Ciwidey","Lanskap kawah dan wisata alam dataran tinggi.",media.east,"Alam"]
+  ],
+  "Jawa Tengah": [
+    ["Dieng Plateau","Telaga, kawah, dan panorama dataran tinggi Dieng.",media.central,"Pegunungan"],
+    ["Borobudur & Magelang","Wisata sejarah dan budaya di kawasan Magelang.",media.borobudur,"Warisan budaya"],
+    ["Semarang & Kota Lama","Wisata kota, sejarah, dan kuliner Semarang.",media.central,"City tour"]
+  ],
+  "DI Yogyakarta": [
+    ["Yogyakarta Heritage","Keraton, Malioboro, dan wisata budaya.",media.central,"Budaya"],
+    ["Prambanan","Wisata candi dan sejarah di Yogyakarta.",media.borobudur,"Warisan budaya"],
+    ["Gunungkidul","Pantai dan panorama alam selatan Yogyakarta.",media.bali,"Alam"]
+  ],
+  "Jawa Timur": [
+    ["Bromo Sunrise","Wisata pegunungan dan panorama kawasan Bromo.",media.east,"Pegunungan"],
+    ["Malang & Batu","Wisata keluarga, taman rekreasi, dan udara sejuk.",media.east,"Keluarga"],
+    ["Banyuwangi","Wisata alam dan pesisir ujung timur Jawa.",media.bali,"Alam"]
+  ],
+  "Bali": [
+    ["Tanah Lot & Canggu","Wisata pura pesisir dan panorama laut Bali.",media.tanahlot,"Ikonik Bali"],
+    ["Uluwatu & Jimbaran","Wisata tebing, pantai, dan kuliner pesisir.",media.bali,"Pantai"],
+    ["Kintamani & Ubud","Panorama pegunungan, seni, dan budaya Bali.",media.central,"Alam & budaya"]
+  ]
+};
+const tourSection = (region, from, to) => {
+  const items = tourCatalog[region] || tourCatalog["Jawa Tengah"];
+  return '<section class="tour-section"><div class="section-heading"><span class="eyebrow">PAKET WISATA & DESTINASI</span><h2>Perjalanan bisa sekalian jadi pengalaman wisata.</h2><p>Ide destinasi di sekitar '+escapeHtml(region)+'. Minta admin menyusun rencana perjalanan, transportasi, durasi, dan penawaran sesuai kebutuhan. Destinasi bukan berarti tiket atau paket sudah termasuk.</p></div><div class="tour-grid">'+items.map((item,i)=>'<article class="tour-card reveal"><div class="tour-photo"><img src="'+item[2]+'" alt="'+escapeHtml(item[0])+'" loading="lazy"><span>'+escapeHtml(item[3])+'</span></div><div class="tour-copy"><h3>'+escapeHtml(item[0])+'</h3><p>'+escapeHtml(item[1])+'</p><a href="https://wa.me/62882019270163?text='+encodeURIComponent("Halo Mitra Abadi Transport, saya ingin konsultasi paket wisata "+item[0]+" untuk rute "+from+" ke "+to+". Mohon info itinerary dan penawaran.")+'" target="_blank" rel="noopener">Rancang wisata ini ↗</a></div></article>').join("")+'</div><p class="tour-disclaimer">Paket, itinerary, tiket masuk, penginapan, makan, durasi, dan harga disusun berdasarkan permintaan serta dikonfirmasi admin. Foto merupakan ilustrasi destinasi, bukan dokumentasi paket yang sedang berlangsung.</p></section>';
+};
+
+
 function page({title,description,canonical,body,robots="index,follow"}) {
   return `<!doctype html>
 <html lang="id">
@@ -53,14 +105,21 @@ const homeBody = `
 <p>Mitra Abadi Transport melayani permintaan perjalanan travel PP dari kawasan BRALINGMASCAKEB menuju Jabodetabek, Jawa Barat, Jawa Tengah, Jawa Timur, hingga Bali.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163?text=Halo%2C%20saya%20ingin%20konsultasi%20perjalanan%20travel%20PP." target="_blank" rel="noopener">Konsultasi perjalanan <span>↗</span></a><a class="btn btn-ghost" href="#rute">Jelajahi rute <span>↓</span></a></div>
 <div class="hero-proof"><span><b>PP</b><small>Perjalanan pulang-pergi</small></span><span><b>Door to door</b><small>Permintaan penjemputan</small></span><span><b>Konfirmasi</b><small>Jadwal & tarif oleh admin</small></span></div></div>
-<div class="hero-art"><div class="art-glow"></div><div class="route-card"><span class="route-label">RANCANG PERJALANAN</span><div class="route-point"><span class="point-dot"></span><div><small>AREA ASAL</small><b>BRALINGMASCAKEB</b></div></div><div class="route-line"></div><div class="route-point"><span class="point-dot point-end"></span><div><small>AREA TUJUAN</small><b>JABODETABEK • JAWA • BALI</b></div></div><div class="route-bottom"><span>Rute sesuai kebutuhan Anda</span><span>↗</span></div></div><div class="floating-chip">✦ Perjalanan terencana</div></div></section>
+<div class="hero-art hero-photo"><img class="hero-vehicle" src="${media.hiace}" alt="Referensi kendaraan Toyota Hiace Commuter" fetchpriority="high"><div class="hero-photo-overlay"></div><div class="photo-caption">PILIHAN TRANSPORTASI PERJALANAN <small>Foto referensi kendaraan · unit aktual dikonfirmasi admin</small></div><div class="floating-chip">✦ Rencanakan perjalanan PP</div></div></section>
 <section class="trust-strip"><span>MITRA PERJALANAN ANDA</span><b>Antar kota</b><b>Antar provinsi</b><b>Travel PP</b><b>Carter & rental</b></section>
 <section class="section" id="layanan"><div class="section-heading"><span class="eyebrow">LAYANAN KAMI</span><h2>Satu mitra untuk berbagai kebutuhan perjalanan.</h2><p>Ceritakan kebutuhan perjalanan Anda. Tim kami akan membantu memeriksa pilihan layanan, rute, jadwal, dan estimasi biaya.</p></div>
 <div class="service-grid"><article class="service-card"><span class="service-icon">↔</span><h3>Travel antar kota PP</h3><p>Permintaan perjalanan pulang-pergi dari kawasan BRALINGMASCAKEB ke berbagai kota tujuan.</p></article><article class="service-card"><span class="service-icon">⌖</span><h3>Antar-jemput door to door</h3><p>Ajukan lokasi jemput dan antar. Jangkauan serta titik layanan dikonfirmasi sebelum pemesanan.</p></article><article class="service-card"><span class="service-icon">▣</span><h3>Carter kendaraan</h3><p>Perjalanan privat untuk keluarga, rombongan, kebutuhan kerja, maupun agenda khusus.</p></article><article class="service-card"><span class="service-icon">✧</span><h3>Rental mobil & driver</h3><p>Permintaan kendaraan beserta pengemudi sesuai tujuan dan durasi penggunaan.</p></article><article class="service-card"><span class="service-icon">▤</span><h3>Hiace & ELF</h3><p>Opsi kendaraan untuk perjalanan grup, dengan jenis armada dan ketersediaan dikonfirmasi admin.</p></article><article class="service-card"><span class="service-icon">⌁</span><h3>Wisata & rombongan</h3><p>Bantuan transportasi untuk wisata, acara keluarga, kunjungan, dan perjalanan bersama.</p></article></div></section>
+
+<section class="tour-section" id="paket-wisata"><div class="section-heading"><span class="eyebrow">INSPIRASI LIBURAN</span><h2>Berangkat untuk tujuan, pulang membawa cerita.</h2><p>Jelajahi ide paket wisata dan destinasi di berbagai wilayah. Minta penawaran transportasi dan susunan perjalanan sesuai rombongan Anda.</p></div><div class="tour-grid">
+<article class="tour-card reveal"><div class="tour-photo"><img src="${media.central}" alt="Destinasi wisata Jawa Tengah" loading="lazy"><span>Jawa Tengah</span></div><div class="tour-copy"><h3>Dieng, Borobudur & Magelang</h3><p>Wisata alam pegunungan, candi, budaya, dan perjalanan keluarga.</p><a href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo, saya ingin konsultasi paket wisata Dieng dan Borobudur.")}" target="_blank" rel="noopener">Minta itinerary ↗</a></div></article>
+<article class="tour-card reveal"><div class="tour-photo"><img src="${media.east}" alt="Pemandangan Gunung Bromo Jawa Timur" loading="lazy"><span>Jawa Timur</span></div><div class="tour-copy"><h3>Bromo, Malang & Batu</h3><p>Ide perjalanan alam, wisata keluarga, dan agenda rombongan.</p><a href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo, saya ingin konsultasi paket wisata Bromo Malang Batu.")}" target="_blank" rel="noopener">Minta itinerary ↗</a></div></article>
+<article class="tour-card reveal"><div class="tour-photo"><img src="${media.bali}" alt="Pemandangan wisata Bali" loading="lazy"><span>Bali</span></div><div class="tour-copy"><h3>Eksplorasi Pulau Bali</h3><p>Wisata pantai, pura, budaya, dan panorama pulau dewata.</p><a href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo, saya ingin konsultasi paket wisata Bali.")}" target="_blank" rel="noopener">Minta itinerary ↗</a></div></article>
+<article class="tour-card reveal"><div class="tour-photo"><img src="${media.west}" alt="Destinasi wisata Jawa Barat" loading="lazy"><span>Jawa Barat</span></div><div class="tour-copy"><h3>Bandung, Lembang & Pangandaran</h3><p>Wisata kota, kuliner, pegunungan, dan pantai.</p><a href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo, saya ingin konsultasi paket wisata Jawa Barat.")}" target="_blank" rel="noopener">Minta itinerary ↗</a></div></article>
+</div><p class="tour-disclaimer">Foto destinasi sebagai ilustrasi. Paket, tiket, akomodasi, jadwal, dan harga tidak otomatis termasuk; seluruh detail dikonfirmasi dalam penawaran admin.</p></section>
 <section class="route-section" id="rute"><div class="section-heading"><span class="eyebrow">JELAJAHI RUTE</span><h2>Rute perjalanan pulang-pergi.</h2><p>Pilih kota asal dan tujuan untuk melihat halaman informasi rute. Semua perjalanan mengikuti konfirmasi layanan, jadwal, titik jemput, dan tarif dari admin.</p></div><div class="route-groups"><div class="origin-panel"><small>AREA ASAL UTAMA</small><h3>BRALINGMASCAKEB</h3><p>Banjarnegara · Purbalingga · Banyumas · Cilacap · Kebumen</p><span class="origin-symbol">⌁</span></div><div class="destination-panel"><small>AREA TUJUAN</small><div class="destination-tags"><span>Jabodetabek</span><span>Jawa Barat</span><span>Jawa Tengah</span><span>Jawa Timur</span><span>Bali</span></div><div class="route-links">${origins.map(origin=>`<a href="/rute-dari/${slug(origin)}/">Semua rute dari ${escapeHtml(origin)} <span>↗</span></a>`).join("")}</div></div></div></section>
 
 <section class="section fleet-section" id="armada"><div class="section-heading"><span class="eyebrow">PILIHAN ARMADA</span><h2>Kendaraan menyesuaikan kebutuhan perjalanan.</h2><p>Jenis kendaraan berikut merupakan pilihan layanan yang dapat dikonsultasikan. Unit, kapasitas aktual, dan ketersediaan harus dikonfirmasi sebelum pemesanan.</p></div><div class="fleet-grid">
-<article class="fleet-card"><span class="fleet-type">TRAVEL & CARTER</span><h3>Hiace Commuter</h3><p>Kapasitas referensi 14–15 penumpang. Cocok untuk perjalanan keluarga dan rombongan kecil.</p><b>Konfirmasi unit & kapasitas</b></article>
+<article class="fleet-card fleet-photo-card"><img src="${media.hiace}" alt="Foto referensi Toyota Hiace" loading="lazy"><span class="fleet-type">TRAVEL & CARTER</span><h3>Hiace Commuter</h3><p>Kapasitas referensi 14–15 penumpang. Cocok untuk perjalanan keluarga dan rombongan kecil.</p><b>Konfirmasi unit & kapasitas</b></article>
 <article class="fleet-card"><span class="fleet-type">TRAVEL & CARTER</span><h3>Hiace Premio</h3><p>Kapasitas referensi 11–14 penumpang. Pilihan perjalanan grup dengan kabin nyaman.</p><b>Konfirmasi unit & kapasitas</b></article>
 <article class="fleet-card"><span class="fleet-type">KELUARGA & PRIVAT</span><h3>Innova Zenix / Reborn</h3><p>Opsi kendaraan keluarga atau perjalanan privat sesuai kebutuhan perjalanan.</p><b>Konfirmasi unit & kapasitas</b></article>
 <article class="fleet-card"><span class="fleet-type">ROMBONGAN</span><h3>ELF Microbus</h3><p>Untuk permintaan perjalanan bersama dengan jumlah penumpang lebih banyak.</p><b>Konfirmasi unit & kapasitas</b></article>
@@ -102,7 +161,7 @@ const makeRoutePage = (from, to, province) => {
   routeUrls.push(url);
   const title = `Travel PP ${from} ke ${to} | Mitra Abadi Transport`;
   const description = `Informasi permintaan perjalanan pulang-pergi dari ${from} menuju ${to}, ${province}. Konsultasikan tanggal, titik jemput, jumlah penumpang, jadwal dan tarif kepada Mitra Abadi Transport.`;
-  const body = `<section class="route-hero"><a class="back-link" href="/#rute">← Kembali ke daftar rute</a><span class="eyebrow">INFORMASI RUTE PERJALANAN</span><h1>Travel <em>${escapeHtml(from)} → ${escapeHtml(to)}</em></h1><p>Informasi konsultasi perjalanan pulang-pergi dari ${escapeHtml(from)} menuju ${escapeHtml(to)}, ${escapeHtml(province)}, bersama Mitra Abadi Transport.</p><a class="btn btn-primary" href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo Mitra Abadi Transport, saya ingin bertanya permintaan travel PP "+from+" ke "+to+". Mohon info jadwal, titik jemput, dan tarif.")}" target="_blank" rel="noopener">Tanyakan rute ini ↗</a><a class="text-link reverse-route-link" href="/rute/${slug(to+"-ke-"+from)}/">Lihat informasi arah sebaliknya ↗</a></section><section class="section route-detail"><div class="route-detail-card"><span>ASAL</span><b>${escapeHtml(from)}</b><i>↕</i><span>TUJUAN</span><b>${escapeHtml(to)}, ${escapeHtml(province)}</b></div><div><h2>Rencanakan perjalanan pulang-pergi</h2><p>Anda dapat menghubungi admin untuk menyampaikan tanggal perjalanan pergi dan pulang, jumlah penumpang, alamat penjemputan, serta alamat tujuan. Tim akan membantu memeriksa apakah permintaan perjalanan dapat dilayani.</p><h3>Informasi yang perlu disiapkan</h3><ul><li>Tanggal dan perkiraan waktu perjalanan pergi serta pulang.</li><li>Jumlah penumpang dan kebutuhan bagasi.</li><li>Alamat atau titik penjemputan dan pengantaran.</li><li>Kebutuhan kendaraan atau layanan tambahan.</li></ul><p><b>Jadwal, ketersediaan kendaraan, cakupan penjemputan, dan tarif final harus dikonfirmasi oleh admin.</b> Halaman ini bukan konfirmasi jadwal atau ketersediaan kursi.</p><a class="text-link" href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo, saya ingin konsultasi travel PP "+from+" - "+to+".")}" target="_blank" rel="noopener">Konsultasi melalui WhatsApp ↗</a></div></section>`;
+  const body = `<section class="route-hero"><a class="back-link" href="/#rute">← Kembali ke daftar rute</a><span class="eyebrow">INFORMASI RUTE PERJALANAN</span><h1>Travel <em>${escapeHtml(from)} → ${escapeHtml(to)}</em></h1><p>Informasi konsultasi perjalanan pulang-pergi dari ${escapeHtml(from)} menuju ${escapeHtml(to)}, ${escapeHtml(province)}, bersama Mitra Abadi Transport.</p><a class="btn btn-primary" href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo Mitra Abadi Transport, saya ingin bertanya permintaan travel PP "+from+" ke "+to+". Mohon info jadwal, titik jemput, dan tarif.")}" target="_blank" rel="noopener">Tanyakan rute ini ↗</a><a class="text-link reverse-route-link" href="/rute/${slug(to+"-ke-"+from)}/">Lihat informasi arah sebaliknya ↗</a></section><section class="section route-detail"><div class="route-detail-card"><span>ASAL</span><b>${escapeHtml(from)}</b><i>↕</i><span>TUJUAN</span><b>${escapeHtml(to)}, ${escapeHtml(province)}</b></div><div><h2>Rencanakan perjalanan pulang-pergi</h2><p>Anda dapat menghubungi admin untuk menyampaikan tanggal perjalanan pergi dan pulang, jumlah penumpang, alamat penjemputan, serta alamat tujuan. Tim akan membantu memeriksa apakah permintaan perjalanan dapat dilayani.</p><h3>Informasi yang perlu disiapkan</h3><ul><li>Tanggal dan perkiraan waktu perjalanan pergi serta pulang.</li><li>Jumlah penumpang dan kebutuhan bagasi.</li><li>Alamat atau titik penjemputan dan pengantaran.</li><li>Kebutuhan kendaraan atau layanan tambahan.</li></ul><p><b>Jadwal, ketersediaan kendaraan, cakupan penjemputan, dan tarif final harus dikonfirmasi oleh admin.</b> Halaman ini bukan konfirmasi jadwal atau ketersediaan kursi.</p><a class="text-link" href="https://wa.me/62882019270163?text=${encodeURIComponent("Halo, saya ingin konsultasi travel PP "+from+" - "+to+".")}" target="_blank" rel="noopener">Konsultasi melalui WhatsApp ↗</a></div></section>` + tourSection(province,from,to);
   const dir = path.join(out,"rute",routeSlug); fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"index.html"),page({title,description,canonical:url,body}));
 };
@@ -124,7 +183,7 @@ for (const origin of origins) {
     const back = "/rute/"+slug(destination+"-ke-"+origin)+"/";
     return "<a href=\""+out+"\">"+escapeHtml(origin)+" → "+escapeHtml(destination)+"</a><a href=\""+back+"\">"+escapeHtml(destination)+" → "+escapeHtml(origin)+"</a>";
   }).join("");
-  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Semua rute travel PP dari <em>'+escapeHtml(origin)+'</em></h1><p>Daftar rute pergi dan pulang dari '+escapeHtml(origin)+' menuju seluruh kabupaten/kota di Jabodetabek, Pulau Jawa, dan Bali, serta arah sebaliknya.</p></section><section class="section"><div class="section-heading"><h2>Pilih kota asal dan tujuan.</h2><p>Jadwal, cakupan layanan, dan tarif wajib dikonfirmasi admin.</p></div><div class="route-links">'+links+'</div></section>';
+  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Semua rute travel PP dari <em>'+escapeHtml(origin)+'</em></h1><p>Daftar rute pergi dan pulang dari '+escapeHtml(origin)+' menuju seluruh kabupaten/kota di Jabodetabek, Pulau Jawa, dan Bali, serta arah sebaliknya.</p></section><section class="section"><div class="section-heading"><h2>Pilih kota asal dan tujuan.</h2><p>Jadwal, cakupan layanan, dan tarif wajib dikonfirmasi admin.</p></div><div class="route-links">'+links+'</div></section>' + tourSection("Jawa Tengah",origin,"berbagai destinasi");
   const dir = path.join(out,"rute-dari",hubSlug); fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"index.html"),page({title:"Semua Rute Travel PP dari "+origin+" | Mitra Abadi Transport",description:"Direktori rute dua arah dari "+origin+" ke seluruh Jabodetabek, Jawa, Bali, dan sebaliknya.",canonical:hubUrl,body:hubBody}));
 }
