@@ -17,6 +17,10 @@ jobs:
           node-version: 22
       - name: Build static website
         run: npm run build
+      - name: Check JavaScript syntax
+        run: |
+          node --check build.mjs
+          node --check public/assets/app.js
       - name: Verify generated pages and sitemap
         run: |
           node --input-type=module <<'NODE'
@@ -31,6 +35,8 @@ jobs:
           const regionIndex=JSON.parse(fs.readFileSync(path.join(root,'assets','indonesia-regions.json'),'utf8'));
           if(regionIndex.length!==2338) throw new Error('Expected 2,338 searchable region entries; found '+regionIndex.length);
           const routePages=pages.filter(f=>f.includes(path.join('rute',path.sep))).length;
+          const sampleRoute=fs.readFileSync(pages.find(f=>f.includes(path.join('rute',path.sep))),'utf8');
+          if(!sampleRoute.includes('id="route-map"')||!sampleRoute.includes('id="route-passengers"')) throw new Error('Route map or fare estimator markup missing');
           const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
           if(routePages!==23140) throw new Error('Expected 23,140 dedicated route pages; found '+routePages);
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
