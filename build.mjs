@@ -272,7 +272,16 @@ const makeRoutePage = (from, to, province) => {
     tourSection(province,from,to),
     '<section class="cta-section cta-visual"><div class="cta-visual-copy"><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Siap Memulai Perjalanan Bersama Mitra Abadi Transport?</h2><p>Hubungi kami untuk pemesanan travel door to door, perjalanan PP, charter kendaraan, rental mobil, wisata, dan transportasi rombongan. Sampaikan tujuan, tanggal, serta jumlah penumpang untuk dibantu tim kami.</p><a class="btn btn-light" href="https://wa.me/62882019270163?text='+whatsapp+'" target="_blank" rel="noopener">☏ Hubungi Sekarang</a></div><div class="cta-visual-image"><img src="/assets/hero-travel-agent.svg" alt="Ilustrasi layanan perjalanan Mitra Abadi Transport" loading="lazy"><span>Perjalanan nyaman dimulai dari sini</span></div></section>'
   ].join("");
-  fs.writeFileSync(path.join(out,"_route-template.html"),page({title,description,canonical:url,body}));
+  const templateBody = body
+    .replaceAll(encodeURIComponent(from), "__FROM_ENCODED__")
+    .replaceAll(encodeURIComponent(to), "__TO_ENCODED__")
+    .replaceAll(escapeHtml(from), "__FROM__")
+    .replaceAll(escapeHtml(to), "__TO__")
+    .replaceAll(escapeHtml(province), "__PROVINCE__")
+    .replaceAll(slug(to+"-ke-"+from), "__REVERSE_SLUG__");
+  const templateTitle = title.replaceAll(from, "__FROM__").replaceAll(to, "__TO__");
+  const templateDescription = description.replaceAll(from, "__FROM__").replaceAll(to, "__TO__").replaceAll(province, "__PROVINCE__");
+  fs.writeFileSync(path.join(out,"_route-template.html"),page({title:templateTitle,description:templateDescription,canonical:domain+"/rute/__ROUTE_SLUG__/",body:templateBody}));
 };
 for (const origin of origins) {
   for (const [destination,province,districtParent] of routeDestinations) {
