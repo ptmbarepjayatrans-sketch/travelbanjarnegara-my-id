@@ -1,6 +1,6 @@
 export async function onRequest(context) {
   const { request, env, params } = context;
-  const slug = String(params.slug || "").replace(/^\\/+|\\/+$/g, "");
+  const slug = String(params.slug || "").split("/").filter(Boolean).join("");
   const asset = (path) => env.ASSETS.fetch(new Request(new URL(path, request.url)));
   const [indexResponse, metaResponse, templateResponse] = await Promise.all([
     asset("/assets/route-index.json"),
