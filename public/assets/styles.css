@@ -91,7 +91,7 @@ body{overflow-x:hidden}
 @media(max-width:1000px){.tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-vehicle{width:100%;height:330px}.hero-art.hero-photo{min-height:350px}}
 @media(max-width:800px){.hero{background-position:58% center}.hero-art.hero-photo{min-height:300px}.hero-vehicle{height:290px}.fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-section{padding:70px 22px}}
 @media(max-width:520px){.tour-grid{grid-template-columns:1fr}.tour-photo{height:210px}.fleet-grid{grid-template-columns:1fr}.fleet-card>img{height:210px}.hero-art.hero-photo{min-height:250px}.hero-vehicle{height:250px}.photo-caption{font-size:8px}.floating-chip{bottom:15px;left:0}.tour-copy p{min-height:0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+/* Site motion uses gentle, short transitions independent of device animation preference. */
 
 /* OTA-inspired booking experience — original Mitra Abadi identity */
 :root{--ota-blue:#0879c9;--ota-blue-dark:#07569b;--ota-sky:#eaf5ff;--ota-orange:#ffb547;--ota-text:#18324f}
