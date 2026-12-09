@@ -125,3 +125,102 @@ if(regionInputs.length&&regionList){
     .catch(()=>{regionInputs.forEach(input=>input.setAttribute("placeholder","Ketik nama kota atau kabupaten"));});
   regionInputs.forEach(input=>input.addEventListener("input",()=>fillOptions(input.value)));
 }
+
+
+/* Route maps and PP fare estimator. Road distance is requested only after visitor action. */
+const routeMapElement=document.querySelector("#route-map");
+if(routeMapElement){
+  const routeFrom=routeMapElement.getAttribute("data-from")||document.querySelector(".route-detail-card b")?.textContent?.trim()||"";
+  const routeTo=routeMapElement.getAttribute("data-to")||document.querySelectorAll(".route-detail-card b")[1]?.textContent?.trim()||"";
+  const mapButton=document.querySelector("#calculate-route");
+  const status=document.querySelector("#route-map-status");
+  const distanceOutput=document.querySelector("#route-distance");
+  const personOutput=document.querySelector("#estimate-person");
+  const totalOutput=document.querySelector("#estimate-total");
+  const countOutput=document.querySelector("#estimate-count");
+  const passengerSelect=document.querySelector("#route-passengers");
+  const whatsappLink=document.querySelector("#estimate-whatsapp");
+  let mapInstance=null,routeDistanceKm=null,leafletPromise=null;
+  const rupiah=value=>"Rp"+Math.round(value).toLocaleString("id-ID");
+  const setStatus=message=>{if(status)status.textContent=message};
+  const loadLeaflet=()=>{
+    if(window.L)return Promise.resolve(window.L);
+    if(leafletPromise)return leafletPromise;
+    leafletPromise=new Promise((resolve,reject)=>{
+      if(!document.querySelector("#leaflet-css")){
+        const css=document.createElement("link");css.id="leaflet-css";css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
+      }
+      const script=document.createElement("script");script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";script.async=true;
+      script.onload=()=>window.L?resolve(window.L):reject(new Error("Pustaka peta tidak dapat dimuat."));
+      script.onerror=()=>reject(new Error("Pustaka peta gagal dimuat. Periksa koneksi internet."));
+      document.head.appendChild(script);
+    });
+    return leafletPromise;
+  };
+  const geocode=async place=>{
+    const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=id&q="+encodeURIComponent(place+", Indonesia");
+    const response=await fetch(url,{headers:{Accept:"application/json"}});
+    if(!response.ok)throw new Error("Pencarian lokasi belum dapat dilakukan ("+response.status+").");
+    const data=await response.json();
+    if(!data.length)throw new Error("Lokasi "+place+" belum ditemukan. Coba gunakan nama kota atau kabupaten yang lebih lengkap.");
+    return {lat:Number(data[0].lat),lon:Number(data[0].lon),label:data[0].display_name};
+  };
+  const renderEstimate=()=>{
+    if(!Number.isFinite(routeDistanceKm))return;
+    const passengers=Math.max(1,Number(passengerSelect?.value||1));
+    const roundTripKm=routeDistanceKm*2;
+    /* Internal calculation basis only; never show the per-kilometre rate in page text. */
+    const perPerson=Math.round(roundTripKm*650);
+    const groupTotal=perPerson*passengers;
+    if(distanceOutput)distanceOutput.textContent=routeDistanceKm.toLocaleString("id-ID",{maximumFractionDigits:1})+" km sekali arah · "+roundTripKm.toLocaleString("id-ID",{maximumFractionDigits:1})+" km PP";
+    if(personOutput)personOutput.textContent=rupiah(perPerson);
+    if(totalOutput)totalOutput.textContent=rupiah(groupTotal);
+    if(countOutput)countOutput.textContent=passengers+" penumpang";
+    if(whatsappLink){
+      const message="Halo Mitra Abadi Transport, saya ingin konfirmasi penawaran perjalanan PP "+routeFrom+" ↔ "+routeTo+". Jarak peta perkiraan sekali arah: "+routeDistanceKm.toFixed(1)+" km. Jumlah penumpang: "+passengers+". Simulasi estimasi per orang: "+rupiah(perPerson)+". Simulasi total: "+rupiah(groupTotal)+". Mohon periksa alamat jemput/antar, jadwal, armada, biaya tambahan, dan harga final.";
+      whatsappLink.href="https://wa.me/62882019270163?text="+encodeURIComponent(message);
+    }
+  };
+  passengerSelect?.addEventListener("change",renderEstimate);
+  mapButton?.addEventListener("click",async()=>{
+    if(!routeFrom||!routeTo){setStatus("Informasi asal dan tujuan tidak tersedia pada halaman ini.");return;}
+    mapButton.disabled=true;mapButton.textContent="Memuat peta dan mencari rute…";
+    setStatus("Sedang mencari lokasi asal, tujuan, dan jalur jalan. Mohon tunggu sebentar.");
+    try{
+      const L=await loadLeaflet();
+      if(!mapInstance){
+        mapInstance=L.map(routeMapElement,{scrollWheelZoom:false}).setView([-7.3,110.2],6);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mapInstance);
+      }
+      const origin=await geocode(routeFrom);
+      await new Promise(resolve=>setTimeout(resolve,1100));
+      const destination=await geocode(routeTo);
+      const routeUrl="https://router.project-osrm.org/route/v1/driving/"+origin.lon+","+origin.lat+";"+destination.lon+","+destination.lat+"?overview=full&geometries=geojson&steps=false";
+      const routeResponse=await fetch(routeUrl);
+      if(!routeResponse.ok)throw new Error("Layanan pencarian jalur jalan sedang tidak tersedia.");
+      const routeData=await routeResponse.json();
+      if(routeData.code!=="Ok"||!routeData.routes?.length)throw new Error("Jalur kendaraan untuk pasangan wilayah ini belum ditemukan. Gunakan Google Maps untuk memeriksa pilihan jalur dan hubungi admin.");
+      const route=routeData.routes[0];
+      routeDistanceKm=route.distance/1000;
+      if(window.routePolyline)mapInstance.removeLayer(window.routePolyline);
+      if(window.routeMarkers)window.routeMarkers.forEach(marker=>mapInstance.removeLayer(marker));
+      window.routePolyline=L.geoJSON(route.geometry,{style:{color:"#0b6fae",weight:6,opacity:.88}}).addTo(mapInstance);
+      window.routeMarkers=[
+        L.marker([origin.lat,origin.lon]).addTo(mapInstance).bindPopup("Asal: "+routeFrom),
+        L.marker([destination.lat,destination.lon]).addTo(mapInstance).bindPopup("Tujuan: "+routeTo)
+      ];
+      mapInstance.fitBounds(window.routePolyline.getBounds(),{padding:[28,28]});
+      setTimeout(()=>mapInstance.invalidateSize(),100);
+      renderEstimate();
+      setStatus("Rute jalan berhasil ditemukan. Jarak dan biaya adalah estimasi antar pusat wilayah, bukan pengukuran alamat jemput dan antar.");
+    }catch(error){
+      routeDistanceKm=null;
+      if(distanceOutput)distanceOutput.textContent="Belum tersedia";
+      if(personOutput)personOutput.textContent="—";
+      if(totalOutput)totalOutput.textContent="—";
+      setStatus(error.message||"Peta gagal dimuat. Silakan coba lagi atau buka petunjuk Google Maps.");
+    }finally{
+      mapButton.disabled=false;mapButton.textContent="Muat ulang peta & jarak";
+    }
+  });
+}
