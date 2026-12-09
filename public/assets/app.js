@@ -100,13 +100,22 @@ if(regionInputs.length&&regionList){
   const fillOptions=query=>{
     const q=normalize(query);
     const matches=q
-      ? regionData.filter(item=>normalize(item.name).includes(q)||normalize(item.province).includes(q))
-      : regionData.filter(item=>["Jawa Tengah","Jawa Barat","DKI Jakarta","Banten","Jawa Timur","Bali"].includes(item.province));
+      ? regionData.filter(item=>normalize(item.name).includes(q)||normalize(item.localName).includes(q)||normalize(item.parent).includes(q)||normalize(item.province).includes(q))
+      : regionData.filter(item=>item.type==="Provinsi"||(["Jawa Tengah","Jawa Barat","DKI Jakarta","Banten","Jawa Timur","Bali"].includes(item.province)&&item.type==="Kabupaten/Kota"));
+    const rank=item=>{
+      const local=normalize(item.localName||item.name);
+      if(local===q)return 0;
+      if(local.startsWith(q))return 1;
+      if(normalize(item.name).includes(q))return 2;
+      if(normalize(item.parent).includes(q))return 3;
+      return 4;
+    };
+    if(q)matches.sort((a,b)=>rank(a)-rank(b));
     regionList.replaceChildren();
     matches.slice(0,100).forEach(item=>{
       const option=document.createElement("option");
       option.value=item.name;
-      option.label=item.province;
+      option.label=(item.type||"Wilayah")+" · "+item.province;
       regionList.appendChild(option);
     });
   };
