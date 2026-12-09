@@ -712,7 +712,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .hero-copy>p{font-size:13px;line-height:1.7}
  .hero-actions{margin:20px 0;gap:9px}.hero-actions .btn{padding:12px 14px;font-size:11px}
  .hero-proof{gap:12px;padding-top:15px}.hero-proof small{font-size:9px}
- .hero-art.hero-agent-art{min-height:315px;max-height:360px}
+ .hero-art.hero-agent-art{order:-1;min-height:315px;max-height:360px}
  .hero-agent{height:350px;max-height:350px}
  .hero-agent-art .photo-caption{left:8px;bottom:5px;padding:9px 11px}
  .hero-agent-art .floating-chip{right:5px;bottom:72px;font-size:9px;padding:9px 11px}
