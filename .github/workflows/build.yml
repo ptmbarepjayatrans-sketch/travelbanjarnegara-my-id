@@ -34,15 +34,19 @@ jobs:
           const urls=(sitemap.match(/<url>/g)||[]).length;
           const regionIndex=JSON.parse(fs.readFileSync(path.join(root,'assets','indonesia-regions.json'),'utf8'));
           if(regionIndex.length!==2338) throw new Error('Expected 2,338 searchable region entries; found '+regionIndex.length);
-          const routePages=pages.filter(f=>f.includes(path.join('rute',path.sep))).length;
-          const sampleRoute=fs.readFileSync(pages.find(f=>f.includes(path.join('rute',path.sep))),'utf8');
-          if(!sampleRoute.includes('id="route-map"')||!sampleRoute.includes('id="route-passengers"')) throw new Error('Route map or fare estimator markup missing');
+          const routeIndex=JSON.parse(fs.readFileSync(path.join(root,'assets','route-index.json'),'utf8'));
+          const routeTemplate=fs.readFileSync(path.join(root,'_route-template.html'),'utf8');
+          const routePages=Object.keys(routeIndex).length;
           const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
-          if(routePages!==23140) throw new Error('Expected 23,140 dedicated route pages; found '+routePages);
+          if(!routeTemplate.includes('id="route-map"')||!routeTemplate.includes('id="route-passengers"')) throw new Error('Dynamic route template missing map or fare estimator');
+          if(!routeTemplate.includes('__FROM__')||!routeTemplate.includes('__ROUTE_SLUG__')) throw new Error('Dynamic route template placeholders missing');
+          if(routePages!==23140) throw new Error('Expected 23,140 dynamic route records; found '+routePages);
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
           if(urls!==23153) throw new Error('Expected 23,153 sitemap URLs; found '+urls);
+          if(!fs.existsSync('functions/rute/[slug].js')) throw new Error('Cloudflare Pages dynamic route function missing');
           for(const p of ['index.html','robots.txt','sitemap.xml','404.html']) if(!fs.existsSync(path.join(root,p))) throw new Error('Missing '+p);
-          console.log({totalHtmlPages:pages.length,routePages,hubPages,sitemapUrls:urls,files:files.length});
+          if(files.length>=20000) throw new Error('Build still exceeds Cloudflare Pages 20,000-file limit: '+files.length);
+          console.log({totalHtmlPages:pages.length,dynamicRouteRecords:routePages,hubPages,sitemapUrls:urls,files:files.length});
           NODE
       - name: Upload Cloudflare Pages build artifact
         uses: actions/upload-artifact@v4
