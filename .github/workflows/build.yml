@@ -1,0 +1,44 @@
+name: Build travelbanjarnegara.my.id
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build static website
+        run: npm run build
+      - name: Verify generated pages and sitemap
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root='dist';
+          const walk=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
+          const files=walk(root);
+          const pages=files.filter(f=>f.endsWith('index.html'));
+          const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+          const urls=(sitemap.match(/<url>/g)||[]).length;
+          const routePages=pages.filter(f=>f.includes(path.join('rute',path.sep))).length;
+          const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
+          if(routePages!==1230) throw new Error('Expected 1,230 route pages; found '+routePages);
+          if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
+          if(urls!==1237) throw new Error('Expected 1,237 sitemap URLs; found '+urls);
+          for(const p of ['index.html','robots.txt','sitemap.xml','404.html']) if(!fs.existsSync(path.join(root,p))) throw new Error('Missing '+p);
+          console.log({totalHtmlPages:pages.length,routePages,hubPages,sitemapUrls:urls,files:files.length});
+          NODE
+      - name: Upload Cloudflare Pages build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: travelbanjarnegara-my-id-dist
+          path: dist/
+          if-no-files-found: error
