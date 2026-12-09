@@ -37,3 +37,23 @@ if(bookingForm){
     window.open(url,"_blank","noopener,noreferrer");
   });
 }
+
+const header=document.querySelector(".site-header");
+const syncHeader=()=>{if(header)header.classList.toggle("scrolled",window.scrollY>12)};
+syncHeader();
+window.addEventListener("scroll",syncHeader,{passive:true});
+const revealItems=document.querySelectorAll(".tour-card,.fleet-card,.service-card,.process-grid article");
+revealItems.forEach(item=>item.classList.add("reveal"));
+if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  revealItems.forEach(item=>observer.observe(item));
+}else{
+  revealItems.forEach(item=>item.classList.add("is-visible"));
+}
