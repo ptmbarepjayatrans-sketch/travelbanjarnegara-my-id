@@ -42,8 +42,8 @@ const header=document.querySelector(".site-header");
 const syncHeader=()=>{if(header)header.classList.toggle("scrolled",window.scrollY>12)};
 syncHeader();
 window.addEventListener("scroll",syncHeader,{passive:true});
-const revealItems=document.querySelectorAll(".tour-card,.fleet-card,.service-card,.process-grid article");
-revealItems.forEach(item=>item.classList.add("reveal"));
+const revealItems=document.querySelectorAll(".tour-card,.fleet-card,.service-card,.process-grid article,.benefit-card,.popular-card,.steps-grid article,.ota-benefits,.popular-section,.booking-steps");
+revealItems.forEach((item,index)=>{item.classList.add("reveal");item.style.setProperty("--reveal-delay",(index%4)*85+"ms")});
 if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
@@ -69,9 +69,23 @@ if(otaSearch){
       "Asal: "+d.get("asal"),
       "Tujuan: "+d.get("tujuan"),
       "Tanggal berangkat: "+d.get("tanggal"),
+      "Tanggal kembali: "+(d.get("tanggal_kembali")||"Belum ditentukan"),
       "Jumlah penumpang: "+d.get("penumpang"),
       "Mohon informasi rute, jadwal, ketersediaan, dan penawaran harga."
     ].join("\n");
     window.open("https://wa.me/62882019270163?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
   });
+}
+
+const returnDate=document.querySelector('#ota-search-form input[name="tanggal_kembali"]');
+const departDate=document.querySelector('#ota-search-form input[name="tanggal"]');
+if(returnDate&&departDate){
+  departDate.addEventListener("change",()=>{returnDate.min=departDate.value;if(returnDate.value&&returnDate.value<departDate.value)returnDate.value=""});
+  returnDate.addEventListener("change",()=>{if(returnDate.value&&departDate.value&&returnDate.value<departDate.value){returnDate.setCustomValidity("Tanggal kembali tidak boleh sebelum tanggal berangkat.");returnDate.reportValidity()}else{returnDate.setCustomValidity("")}});
+}
+const routeSelect=document.querySelector('#ota-search-form select[name="asal"]');
+const destinationSelect=document.querySelector('#ota-search-form select[name="tujuan"]');
+const swapButton=document.querySelector(".ota-swap");
+if(routeSelect&&destinationSelect&&swapButton){
+  swapButton.addEventListener("click",()=>{const a=routeSelect.value;routeSelect.value=destinationSelect.value;destinationSelect.value=a});
 }
