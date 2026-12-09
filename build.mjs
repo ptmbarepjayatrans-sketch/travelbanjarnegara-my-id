@@ -25,6 +25,17 @@ const regencyInfo = new Map(allowedDestinationRows.map(line=>{
   return [id,{name:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia"}];
 }));
 const districtRows = fs.readFileSync(path.join(root,"data/districts.csv"),"utf8").trim().split(/\r?\n/).slice(1);
+const districtDestinations = districtRows.filter(line=>regencyInfo.has(line.split(",")[1])).map(line=>{
+  const [id,regencyId,...nameParts]=line.split(",");
+  const parent=regencyInfo.get(regencyId);
+  return ["Kecamatan "+nameParts.join(",")+", "+parent.name,parent.province];
+});
+const provinceDestinations = provinceRows.filter(line=>allowedProvinceIds.has(line.split(",")[0])).map(line=>{
+  const [id,...nameParts]=line.split(",");
+  const name=nameParts.join(",");
+  return ["Provinsi "+name,name];
+});
+const routeDestinations = [...destinations,...districtDestinations,...provinceDestinations];
 const regionSearchData = [
   ...provinceRows.filter(line=>allowedProvinceIds.has(line.split(",")[0])).map(line=>{const [id,...nameParts]=line.split(",");const name=nameParts.join(",");return {id,name:"Provinsi "+name,localName:name,province:name,type:"Provinsi"};}),
   ...allowedDestinationRows.map(line=>{const [id,provinceId,...nameParts]=line.split(",");return {id,name:nameParts.join(","),localName:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia",type:"Kabupaten/Kota"};}),
@@ -139,7 +150,7 @@ function page({title,description,canonical,body,robots="index,follow"}) {
 <script defer src="${js}"></script>
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"TravelAgency","name":brand,"legalName":"PT MBAREP JAYA TRANS","url":domain,"email":"info@mitraabadi.biz.id","telephone":"+62882019270163","description":"Layanan konsultasi travel pulang-pergi, carter kendaraan, rental mobil, dan transportasi wisata dari kawasan BRALINGMASCAKEB menuju Jabodetabek, Pulau Jawa, dan Bali.","address":{"@type":"PostalAddress","streetAddress":"Berta Kalibangkang RT 04/01, Susukan","addressLocality":"Banjarnegara","addressRegion":"Jawa Tengah","postalCode":"53475","addressCountry":"ID"},"areaServed":["BRALINGMASCAKEB","Jabodetabek","Pulau Jawa","Bali","Pulau Jawa dan Bali"]})}</script>
 </head><body>
-<div class="ota-topline"><span>Solusi perjalanan dari BRALINGMASCAKEB ke berbagai kota di Pulau Jawa dan Bali</span><span>Butuh bantuan? <a href="https://wa.me/62882019270163" target="_blank" rel="noopener">Hubungi kami</a></span></div><header class="site-header"><a class="brand" href="/" aria-label="${brand}"><img src="/assets/mitra-abadi-logo.svg" alt="Mitra Abadi Transport" width="222" height="48"></a>
+<div class="ota-topline"><span>PUSAT TRAVEL MURAH · Layanan perjalanan PP Pulau Jawa & Bali</span><span>Butuh bantuan? <a href="https://wa.me/62882019270163" target="_blank" rel="noopener">Hubungi kami</a></span></div><header class="site-header"><a class="brand" href="/" aria-label="${brand}"><img src="/assets/mitra-abadi-logo.svg" alt="Mitra Abadi Transport" width="222" height="48"></a>
 <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
 <nav class="nav"><a href="/#layanan">Travel</a><a href="/#paket-wisata">Wisata</a><a href="/#rute">Rute</a><a href="/#armada">Armada</a><a href="/#pemesanan">Pesanan</a><a class="nav-cta" href="https://wa.me/62882019270163?text=Halo%20Mitra%20Abadi%20Transport%2C%20saya%20ingin%20bertanya%20layanan%20travel%20PP." target="_blank" rel="noopener">Tanya via WhatsApp ↗</a></nav></header>
 <main>${body}</main>
@@ -148,9 +159,9 @@ function page({title,description,canonical,body,robots="index,follow"}) {
 }
 
 const homeBody = `
-<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> BRALINGMASCAKEB · JAWA · BALI</span>
-<h1>Perjalanan istimewa. <em>Dimulai dari sini.</em></h1>
-<p>Berangkat dari Banjarnegara, Purbalingga, Banyumas, Cilacap, atau Kebumen. Rencanakan perjalanan ke Jabodetabek, seluruh Pulau Jawa, hingga Bali bersama Mitra Abadi Transport.</p>
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> MITRA ABADI TRANSPORT · JAWA · BALI</span>
+<h1>PUSAT TRAVEL MURAH <em>untuk perjalanan PP Anda.</em></h1>
+<p>Temukan layanan travel pulang-pergi, carter, dan perjalanan wisata ke berbagai kabupaten, kota, serta kecamatan di Jabodetabek, seluruh Pulau Jawa, hingga Bali. Keberangkatan utama dari Banjarnegara, Purbalingga, Banyumas, Cilacap, dan Kebumen.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163?text=Halo%2C%20saya%20ingin%20konsultasi%20perjalanan%20travel%20PP." target="_blank" rel="noopener">Konsultasi perjalanan <span>↗</span></a><a class="btn btn-ghost" href="#rute">Jelajahi rute <span>↓</span></a></div>
 <div class="hero-proof"><span><b>PP</b><small>Perjalanan pulang-pergi</small></span><span><b>Door to door</b><small>Permintaan penjemputan</small></span><span><b>Konfirmasi</b><small>Jadwal & tarif oleh admin</small></span></div></div>
 <div class="hero-art hero-photo"><img class="hero-vehicle" src="${media.hiace}" alt="Referensi kendaraan Toyota Hiace Commuter" fetchpriority="high"><div class="hero-photo-overlay"></div><div class="photo-caption">PERJALANAN DIMULAI DARI SINI <small>Foto referensi kendaraan · unit aktual dikonfirmasi admin</small></div><div class="floating-chip">✦ Rencanakan perjalanan PP</div></div></section>
@@ -236,7 +247,7 @@ const homeBody = `
 </div></section>
 <section class="section split-section" id="tentang"><div><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Informasi jelas sebelum Anda berangkat.</h2></div><div><p>Kami mengutamakan komunikasi yang jelas sejak konsultasi. Sampaikan tanggal perjalanan, jumlah penumpang, kota asal, tujuan, serta kebutuhan perjalanan pulang-pergi.</p><p><b>Catatan pemesanan:</b> informasi rute di website merupakan referensi permintaan perjalanan, bukan jaminan keberangkatan atau ketersediaan armada. Jadwal, titik layanan, jenis kendaraan, dan harga final wajib dikonfirmasi oleh admin.</p><a class="text-link" href="https://wa.me/62882019270163?text=Halo%20Mitra%20Abadi%2C%20saya%20ingin%20memastikan%20rute%20dan%20jadwal." target="_blank" rel="noopener">Tanyakan detail perjalanan ↗</a></div></section>
 <section class="cta-section"><span class="eyebrow">SIAP MERENCANAKAN PERJALANAN?</span><h2>Ceritakan rute PP yang Anda butuhkan.</h2><p>Konsultasikan tanggal, jumlah penumpang, titik jemput, dan tujuan melalui WhatsApp.</p><a class="btn btn-light" href="https://wa.me/62882019270163?text=Halo%20Mitra%20Abadi%20Transport%2C%20saya%20ingin%20konsultasi%20rute%20travel%20PP." target="_blank" rel="noopener">Hubungi Mitra Abadi ↗</a></section>`;
-fs.writeFileSync(path.join(out,"index.html"),page({title:"Mitra Abadi Transport | Travel PP BRALINGMASCAKEB ke Pulau Jawa dan Bali",description:"Konsultasi travel pulang-pergi dari BRALINGMASCAKEB ke berbagai kota di Pulau Jawa dan Bali. Cari kabupaten/kota, ajukan rute PP, dan tanyakan jadwal serta tarif.",canonical:domain+"/",body:homeBody}));
+fs.writeFileSync(path.join(out,"index.html"),page({title:"Pusat Travel Murah | Mitra Abadi Transport — Travel PP Jawa & Bali",description:"Pusat Travel Murah Mitra Abadi Transport. Konsultasi travel pulang-pergi (PP), rute kabupaten/kota dan kecamatan di Jabodetabek, seluruh Jawa, dan Bali.",canonical:domain+"/",body:homeBody}));
 
 const routeUrls = [];
 const makeRoutePage = (from, to, province) => {
@@ -251,7 +262,7 @@ const makeRoutePage = (from, to, province) => {
   fs.writeFileSync(path.join(dir,"index.html"),page({title,description,canonical:url,body}));
 };
 for (const origin of origins) {
-  for (const [destination,province] of destinations) {
+  for (const [destination,province] of routeDestinations) {
     const normalizedDestination = destination.replace(/^Kabupaten |^Kota /,"");
     if (normalizedDestination.toLowerCase() === origin.toLowerCase()) continue;
     makeRoutePage(origin, destination, province);
@@ -263,14 +274,14 @@ for (const origin of origins) {
   const hubSlug = slug(origin);
   const hubUrl = domain+"/rute-dari/"+hubSlug+"/";
   hubUrls.push(hubUrl);
-  const links = destinations.filter(([destination]) => destination.replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase()).map(([destination]) => {
+  const links = routeDestinations.filter(([destination]) => destination.replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase()).map(([destination]) => {
     const out = "/rute/"+slug(origin+"-ke-"+destination)+"/";
     const back = "/rute/"+slug(destination+"-ke-"+origin)+"/";
     return "<a href=\""+out+"\">"+escapeHtml(origin)+" → "+escapeHtml(destination)+"</a><a href=\""+back+"\">"+escapeHtml(destination)+" → "+escapeHtml(origin)+"</a>";
   }).join("");
-  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Semua rute travel PP dari <em>'+escapeHtml(origin)+'</em></h1><p>Daftar rute pergi dan pulang dari '+escapeHtml(origin)+' menuju seluruh kabupaten/kota di Jawa, Jabodetabek, dan Bali, serta arah sebaliknya.</p></section><section class="section"><div class="section-heading"><h2>Pilih kota asal dan tujuan.</h2><p>Jadwal, cakupan layanan, dan tarif wajib dikonfirmasi admin.</p></div><div class="route-links">'+links+'</div></section>' + tourSection("Jawa Tengah",origin,"berbagai destinasi");
+  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Semua rute travel PP dari <em>'+escapeHtml(origin)+'</em></h1><p>Daftar rute PP dari '+escapeHtml(origin)+' menuju kabupaten, kota, kecamatan, dan provinsi di Jawa, Jabodetabek, dan Bali, termasuk halaman arah sebaliknya.</p></section><section class="section"><div class="section-heading"><h2>Pilih kota asal dan tujuan.</h2><p>Jadwal, cakupan layanan, dan tarif wajib dikonfirmasi admin.</p></div><div class="route-links">'+links+'</div></section>' + tourSection("Jawa Tengah",origin,"berbagai destinasi");
   const dir = path.join(out,"rute-dari",hubSlug); fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,"index.html"),page({title:"Semua Rute Travel PP dari "+origin+" | Mitra Abadi Transport",description:"Direktori rute dua arah dari "+origin+" ke seluruh Jawa, Jabodetabek, dan Bali, serta arah sebaliknya.",canonical:hubUrl,body:hubBody}));
+  fs.writeFileSync(path.join(dir,"index.html"),page({title:"Semua Rute Travel PP dari "+origin+" | Mitra Abadi Transport",description:"Direktori halaman rute travel PP dua arah dari "+origin+" ke kabupaten, kota, kecamatan, dan provinsi di Jawa, Jabodetabek, serta Bali.",canonical:hubUrl,body:hubBody}));
 }
 const privacyBody = `<section class="route-hero"><span class="eyebrow">INFORMASI</span><h1>Kebijakan <em>Privasi</em></h1><p>Kami menghargai informasi yang Anda sampaikan saat menghubungi Mitra Abadi Transport.</p></section><section class="section prose"><h2>Informasi yang Anda berikan</h2><p>Jika Anda menghubungi kami melalui WhatsApp, telepon, atau email, Anda dapat menyampaikan nama, nomor kontak, detail perjalanan, dan informasi lain yang diperlukan untuk menanggapi permintaan Anda.</p><h2>Penggunaan informasi</h2><p>Informasi digunakan untuk menanggapi pertanyaan, memeriksa permintaan layanan, dan membantu proses pemesanan. Jangan mengirimkan informasi sensitif yang tidak diperlukan.</p><h2>Kontak</h2><p>PT MBAREP JAYA TRANS — <a href="mailto:info@mitraabadi.biz.id">info@mitraabadi.biz.id</a>.</p></section>`;
 fs.mkdirSync(path.join(out,"kebijakan-privasi"),{recursive:true});
