@@ -57,3 +57,21 @@ if("IntersectionObserver" in window){
 }else{
   revealItems.forEach(item=>item.classList.add("is-visible"));
 }
+
+const otaSearch=document.querySelector("#ota-search-form");
+if(otaSearch){
+  otaSearch.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!otaSearch.reportValidity())return;
+    const d=new FormData(otaSearch);
+    const msg=[
+      "Halo Mitra Abadi Transport, saya ingin mencari perjalanan.",
+      "Asal: "+d.get("asal"),
+      "Tujuan: "+d.get("tujuan"),
+      "Tanggal berangkat: "+d.get("tanggal"),
+      "Jumlah penumpang: "+d.get("penumpang"),
+      "Mohon informasi rute, jadwal, ketersediaan, dan penawaran harga."
+    ].join("\n");
+    window.open("https://wa.me/62882019270163?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+  });
+}
