@@ -28,6 +28,8 @@ jobs:
           const pages=files.filter(f=>f.endsWith('index.html'));
           const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
           const urls=(sitemap.match(/<url>/g)||[]).length;
+          const regionIndex=JSON.parse(fs.readFileSync(path.join(root,'assets','indonesia-regions.json'),'utf8'));
+          if(regionIndex.length!==7837) throw new Error('Expected 7,837 searchable region entries; found '+regionIndex.length);
           const routePages=pages.filter(f=>f.includes(path.join('rute',path.sep))).length;
           const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
           if(routePages!==5130) throw new Error('Expected 5,130 route pages; found '+routePages);
