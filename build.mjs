@@ -148,9 +148,9 @@ function page({title,description,canonical,body,robots="index,follow"}) {
 }
 
 const homeBody = `
-<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> LAYANAN PERJALANAN ANTAR KOTA & ANTAR PROVINSI</span>
-<h1>Jalan lebih jauh. <em>Rencana perjalanan lebih mudah.</em></h1>
-<p>Dari BRALINGMASCAKEB menuju Jabodetabek, berbagai kota di Pulau Jawa, hingga Bali. Rencanakan perjalanan pergi-pulang, perjalanan keluarga, atau kebutuhan rombongan bersama Mitra Abadi Transport.</p>
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> BRALINGMASCAKEB · JAWA · BALI</span>
+<h1>Perjalanan istimewa. <em>Dimulai dari sini.</em></h1>
+<p>Berangkat dari Banjarnegara, Purbalingga, Banyumas, Cilacap, atau Kebumen. Rencanakan perjalanan ke Jabodetabek, seluruh Pulau Jawa, hingga Bali bersama Mitra Abadi Transport.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163?text=Halo%2C%20saya%20ingin%20konsultasi%20perjalanan%20travel%20PP." target="_blank" rel="noopener">Konsultasi perjalanan <span>↗</span></a><a class="btn btn-ghost" href="#rute">Jelajahi rute <span>↓</span></a></div>
 <div class="hero-proof"><span><b>PP</b><small>Perjalanan pulang-pergi</small></span><span><b>Door to door</b><small>Permintaan penjemputan</small></span><span><b>Konfirmasi</b><small>Jadwal & tarif oleh admin</small></span></div></div>
 <div class="hero-art hero-photo"><img class="hero-vehicle" src="${media.hiace}" alt="Referensi kendaraan Toyota Hiace Commuter" fetchpriority="high"><div class="hero-photo-overlay"></div><div class="photo-caption">PERJALANAN DIMULAI DARI SINI <small>Foto referensi kendaraan · unit aktual dikonfirmasi admin</small></div><div class="floating-chip">✦ Rencanakan perjalanan PP</div></div></section>
