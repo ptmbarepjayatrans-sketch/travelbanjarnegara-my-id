@@ -28,7 +28,7 @@ const districtRows = fs.readFileSync(path.join(root,"data/districts.csv"),"utf8"
 const districtDestinations = districtRows.filter(line=>regencyInfo.has(line.split(",")[1])).map(line=>{
   const [id,regencyId,...nameParts]=line.split(",");
   const parent=regencyInfo.get(regencyId);
-  return ["Kecamatan "+nameParts.join(",")+", "+parent.name,parent.province];
+  return ["Kecamatan "+nameParts.join(",")+", "+parent.name,parent.province,parent.name];
 });
 const provinceDestinations = provinceRows.filter(line=>allowedProvinceIds.has(line.split(",")[0])).map(line=>{
   const [id,...nameParts]=line.split(",");
@@ -262,9 +262,10 @@ const makeRoutePage = (from, to, province) => {
   fs.writeFileSync(path.join(dir,"index.html"),page({title,description,canonical:url,body}));
 };
 for (const origin of origins) {
-  for (const [destination,province] of routeDestinations) {
+  for (const [destination,province,districtParent] of routeDestinations) {
     const normalizedDestination = destination.replace(/^Kabupaten |^Kota /,"");
-    if (normalizedDestination.toLowerCase() === origin.toLowerCase()) continue;
+    const normalizedParent = String(districtParent||"").replace(/^Kabupaten |^Kota /,"");
+    if (normalizedDestination.toLowerCase() === origin.toLowerCase() || normalizedParent.toLowerCase() === origin.toLowerCase()) continue;
     makeRoutePage(origin, destination, province);
     makeRoutePage(destination, origin, "BRALINGMASCAKEB");
   }
@@ -274,7 +275,7 @@ for (const origin of origins) {
   const hubSlug = slug(origin);
   const hubUrl = domain+"/rute-dari/"+hubSlug+"/";
   hubUrls.push(hubUrl);
-  const links = routeDestinations.filter(([destination]) => destination.replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase()).map(([destination]) => {
+  const links = routeDestinations.filter(([destination,province,districtParent]) => destination.replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase() && String(districtParent||"").replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase()).map(([destination]) => {
     const out = "/rute/"+slug(origin+"-ke-"+destination)+"/";
     const back = "/rute/"+slug(destination+"-ke-"+origin)+"/";
     return "<a href=\""+out+"\">"+escapeHtml(origin)+" → "+escapeHtml(destination)+"</a><a href=\""+back+"\">"+escapeHtml(destination)+" → "+escapeHtml(origin)+"</a>";
