@@ -89,3 +89,29 @@ const swapButton=document.querySelector(".ota-swap");
 if(routeSelect&&destinationSelect&&swapButton){
   swapButton.addEventListener("click",()=>{const a=routeSelect.value;routeSelect.value=destinationSelect.value;destinationSelect.value=a});
 }
+
+/* Nationwide searchable destination directory (514 kabupaten/kota). */
+const regionInputs=document.querySelectorAll('input[list="indonesia-region-options"]');
+const regionList=document.querySelector("#indonesia-region-options");
+if(regionInputs.length&&regionList){
+  let regionData=[];
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("id");
+  const fillOptions=query=>{
+    const q=normalize(query);
+    const matches=q
+      ? regionData.filter(item=>normalize(item.name).includes(q)||normalize(item.province).includes(q))
+      : regionData.filter(item=>["Jawa Tengah","Jawa Barat","DKI Jakarta","Banten","Jawa Timur","Bali"].includes(item.province));
+    regionList.replaceChildren();
+    matches.slice(0,100).forEach(item=>{
+      const option=document.createElement("option");
+      option.value=item.name;
+      option.label=item.province;
+      regionList.appendChild(option);
+    });
+  };
+  fetch("/assets/indonesia-regions.json")
+    .then(response=>{if(!response.ok)throw new Error("Region data unavailable");return response.json()})
+    .then(data=>{regionData=Array.isArray(data)?data:[];fillOptions("");})
+    .catch(()=>{regionInputs.forEach(input=>input.setAttribute("placeholder","Ketik nama kota atau kabupaten"));});
+  regionInputs.forEach(input=>input.addEventListener("input",()=>fillOptions(input.value)));
+}
