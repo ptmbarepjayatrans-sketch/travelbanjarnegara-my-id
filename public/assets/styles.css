@@ -92,3 +92,52 @@ body{overflow-x:hidden}
 @media(max-width:800px){.hero{background-position:58% center}.hero-art.hero-photo{min-height:300px}.hero-vehicle{height:290px}.fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-section{padding:70px 22px}}
 @media(max-width:520px){.tour-grid{grid-template-columns:1fr}.tour-photo{height:210px}.fleet-grid{grid-template-columns:1fr}.fleet-card>img{height:210px}.hero-art.hero-photo{min-height:250px}.hero-vehicle{height:250px}.photo-caption{font-size:8px}.floating-chip{bottom:15px;left:0}.tour-copy p{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* OTA-inspired booking experience — original Mitra Abadi identity */
+:root{--ota-blue:#0879c9;--ota-blue-dark:#07569b;--ota-sky:#eaf5ff;--ota-orange:#ffb547;--ota-text:#18324f}
+body{background:#f5f8fc;color:var(--ota-text)}
+.ota-topline{height:34px;padding:0 max(5vw,22px);display:flex;align-items:center;justify-content:space-between;background:#f0f6fc;color:#59718a;font-size:10px}
+.ota-topline a{color:var(--ota-blue);font-weight:800}
+.site-header{height:76px;padding:0 max(5vw,22px);background:#fff;border-bottom:1px solid #e6edf5}
+.site-header .brand{letter-spacing:0;gap:0}
+.site-header .brand img{display:block;width:218px;height:auto;max-height:54px;object-fit:contain}
+.nav{gap:27px;font-size:13px}
+.nav a:not(.nav-cta){color:#29445f}
+.nav a:not(.nav-cta):hover{color:var(--ota-blue)}
+.nav-cta{background:var(--ota-blue);border-radius:9px;box-shadow:0 6px 16px #0879c92b}
+.hero{min-height:525px;padding-top:66px;padding-bottom:108px;background:linear-gradient(110deg,#082c55ed,#07569bd9 60%,#0b73b9c9),url("https://www.indonesia.travel/contentassets/0aa5822c030c47a1bd7088a23585f8d8/the_beauty_of_bromo_mountains.jpg") center/cover}
+.hero h1 em{color:#ffca72}
+.hero .eyebrow{color:#ffcf7b}
+.hero-art.hero-photo{min-height:350px}
+.hero-vehicle{filter:drop-shadow(0 28px 25px #001c3b80)}
+.ota-search-wrap{position:relative;z-index:5;margin:-66px auto 30px;padding:0 max(4vw,18px);max-width:1320px}
+.ota-search-card{background:#fff;border-radius:18px;padding:22px 24px 17px;box-shadow:0 18px 55px #173c641e;border:1px solid #e5edf6}
+.ota-tabs{display:flex;align-items:center;gap:26px;border-bottom:1px solid #edf1f6;padding:0 3px 16px;margin-bottom:17px}
+.ota-tabs a,.ota-tabs span{font-size:12px;font-weight:800;color:#637990}
+.ota-tabs .active{color:var(--ota-blue);position:relative}
+.ota-tabs .active:after{content:"";position:absolute;height:3px;border-radius:3px;background:var(--ota-orange);left:0;right:0;bottom:-17px}
+.ota-search-form{display:grid;grid-template-columns:1.1fr 1.1fr 1fr .9fr auto;gap:12px;align-items:end}
+.ota-search-form label{display:grid;gap:9px;min-width:0;border:1px solid #dce6f0;border-radius:10px;padding:12px 13px;background:#fff}
+.ota-search-form label:focus-within{border-color:var(--ota-blue);box-shadow:0 0 0 3px #0879c914}
+.ota-search-form label small{font-size:9px;letter-spacing:.1em;font-weight:800;color:#7d91a6}
+.ota-search-form select,.ota-search-form input{width:100%;border:0;outline:0;background:transparent;color:#18324f;font:700 13px 'DM Sans',sans-serif;min-width:0}
+.ota-search-form button{height:53px;padding:0 22px;border:0;border-radius:10px;background:var(--ota-blue);color:white;font:800 13px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 20px #0879c933;transition:.2s}
+.ota-search-form button:hover{background:var(--ota-blue-dark);transform:translateY(-2px)}
+.ota-search-form button span{font-size:18px;margin-left:8px}
+.ota-swap{display:none}
+.ota-search-note{font-size:10px;color:#8092a5;margin:13px 2px 0;line-height:1.6}
+.trust-strip{margin-top:24px;background:#fff;color:#5e748b;border-block:1px solid #eaf0f6}
+.trust-strip b{color:#294a69}
+.section,.fleet-section,.tour-section,.faq-section,.process-section{background:#f5f8fc}
+.section-heading h2{color:#18324f}
+.service-card,.fleet-card,.tour-card,.process-grid article{border-color:#e2eaf3;box-shadow:0 5px 20px #163a5d08}
+.service-icon{color:var(--ota-blue)}
+.btn-primary{background:var(--ota-orange);color:#17324f}
+.btn-ghost{border-color:#ffffff88}
+.route-hero{background-color:#0a467f}
+.route-detail-card{border-color:#e1ebf5}
+.booking-form{box-shadow:0 12px 38px #183b5d0c}
+.footer{background:#0b2948}
+@media(max-width:950px){.ota-search-form{grid-template-columns:repeat(2,minmax(0,1fr))}.ota-search-form button{grid-column:1/-1}.ota-search-wrap{margin-top:-55px}.nav{gap:15px}}
+@media(max-width:680px){.ota-topline{font-size:9px;padding:0 14px}.ota-topline span:first-child{max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.site-header{height:68px;padding:0 15px}.site-header .brand img{width:185px}.nav{top:68px}.ota-search-wrap{padding:0 13px;margin-top:-43px}.ota-search-card{padding:17px 14px;border-radius:14px}.ota-tabs{gap:16px;overflow:auto}.ota-tabs a,.ota-tabs span{white-space:nowrap;font-size:11px}.ota-search-form{grid-template-columns:1fr 1fr;gap:9px}.ota-search-form label{padding:10px}.ota-search-form button{grid-column:1/-1}.hero{padding-bottom:76px}.trust-strip{flex-wrap:wrap;gap:12px 20px}}
+@media(max-width:420px){.ota-search-form{grid-template-columns:1fr}.ota-search-form button{grid-column:auto}.ota-search-form label{min-height:65px}}
