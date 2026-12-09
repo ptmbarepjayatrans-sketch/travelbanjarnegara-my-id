@@ -130,8 +130,11 @@ if(regionInputs.length&&regionList){
 /* Route maps and PP fare estimator. Road distance is requested only after visitor action. */
 const routeMapElement=document.querySelector("#route-map");
 if(routeMapElement){
-  const routeFrom=routeMapElement.getAttribute("data-from")||document.querySelector(".route-detail-card b")?.textContent?.trim()||"";
-  const routeTo=routeMapElement.getAttribute("data-to")||document.querySelectorAll(".route-detail-card b")[1]?.textContent?.trim()||"";
+  let routeFrom=routeMapElement.getAttribute("data-from")||document.querySelector(".route-detail-card b")?.textContent?.trim()||"";
+  let routeTo=routeMapElement.getAttribute("data-to")||document.querySelectorAll(".route-detail-card b")[1]?.textContent?.trim()||"";
+  const originAddressInput=document.querySelector("#route-origin-address");
+  const destinationAddressInput=document.querySelector("#route-destination-address");
+  const googleMapsLink=document.querySelector("#open-google-maps");
   const mapButton=document.querySelector("#calculate-route");
   const status=document.querySelector("#route-map-status");
   const distanceOutput=document.querySelector("#route-distance");
@@ -183,7 +186,10 @@ if(routeMapElement){
   };
   passengerSelect?.addEventListener("change",renderEstimate);
   mapButton?.addEventListener("click",async()=>{
-    if(!routeFrom||!routeTo){setStatus("Informasi asal dan tujuan tidak tersedia pada halaman ini.");return;}
+    routeFrom=originAddressInput?.value.trim()||routeFrom;
+    routeTo=destinationAddressInput?.value.trim()||routeTo;
+    if(!routeFrom||!routeTo){setStatus("Isi lokasi asal dan tujuan terlebih dahulu.");return;}
+    if(googleMapsLink)googleMapsLink.href="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(routeFrom)+"&destination="+encodeURIComponent(routeTo)+"&travelmode=driving";
     mapButton.disabled=true;mapButton.textContent="Memuat peta dan mencari rute…";
     setStatus("Sedang mencari lokasi asal, tujuan, dan jalur jalan. Mohon tunggu sebentar.");
     try{
