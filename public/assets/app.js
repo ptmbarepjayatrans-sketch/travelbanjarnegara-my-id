@@ -96,7 +96,7 @@ const regionInputs=document.querySelectorAll('input[list="indonesia-region-optio
 const regionList=document.querySelector("#indonesia-region-options");
 if(regionInputs.length&&regionList){
   let regionData=[];
-  const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("id");
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("id");
   const fillOptions=query=>{
     const q=normalize(query);
     const matches=q
