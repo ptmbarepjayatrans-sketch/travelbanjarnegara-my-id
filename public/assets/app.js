@@ -83,11 +83,12 @@ if(returnDate&&departDate){
   departDate.addEventListener("change",()=>{returnDate.min=departDate.value;if(returnDate.value&&returnDate.value<departDate.value)returnDate.value=""});
   returnDate.addEventListener("change",()=>{if(returnDate.value&&departDate.value&&returnDate.value<departDate.value){returnDate.setCustomValidity("Tanggal kembali tidak boleh sebelum tanggal berangkat.");returnDate.reportValidity()}else{returnDate.setCustomValidity("")}});
 }
-const routeSelect=document.querySelector('#ota-search-form select[name="asal"]');
-const destinationSelect=document.querySelector('#ota-search-form select[name="tujuan"]');
+const routeSelect=document.querySelector('#ota-search-form input[name="asal"]');
+const destinationSelect=document.querySelector('#ota-search-form input[name="tujuan"]');
 const swapButton=document.querySelector(".ota-swap");
 if(routeSelect&&destinationSelect&&swapButton){
-  swapButton.addEventListener("click",()=>{const a=routeSelect.value;routeSelect.value=destinationSelect.value;destinationSelect.value=a});
+  swapButton.addEventListener("click",()=>{const a=routeSelect.value;routeSelect.value=destinationSelect.value;destinationSelect.value=a;routeSelect.dispatchEvent(new Event("input",{bubbles:true}));destinationSelect.dispatchEvent(new Event("input",{bubbles:true}));});
+  swapButton.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();swapButton.click();}});
 }
 
 /* Nationwide searchable destination directory (514 kabupaten/kota). */
