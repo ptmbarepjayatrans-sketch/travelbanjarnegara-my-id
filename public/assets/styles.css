@@ -141,3 +141,50 @@ body{background:#f5f8fc;color:var(--ota-text)}
 @media(max-width:950px){.ota-search-form{grid-template-columns:repeat(2,minmax(0,1fr))}.ota-search-form button{grid-column:1/-1}.ota-search-wrap{margin-top:-55px}.nav{gap:15px}}
 @media(max-width:680px){.ota-topline{font-size:9px;padding:0 14px}.ota-topline span:first-child{max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.site-header{height:68px;padding:0 15px}.site-header .brand img{width:185px}.nav{top:68px}.ota-search-wrap{padding:0 13px;margin-top:-43px}.ota-search-card{padding:17px 14px;border-radius:14px}.ota-tabs{gap:16px;overflow:auto}.ota-tabs a,.ota-tabs span{white-space:nowrap;font-size:11px}.ota-search-form{grid-template-columns:1fr 1fr;gap:9px}.ota-search-form label{padding:10px}.ota-search-form button{grid-column:1/-1}.hero{padding-bottom:76px}.trust-strip{flex-wrap:wrap;gap:12px 20px}}
 @media(max-width:420px){.ota-search-form{grid-template-columns:1fr}.ota-search-form button{grid-column:auto}.ota-search-form label{min-height:65px}}
+
+/* Premium motion system: deliberately self-contained and not gated by OS animation preferences */
+html{scroll-behavior:smooth}
+body{background:#f4f8fc}
+.hero{background-size:cover,112% auto;animation:hero-atmosphere 22s ease-in-out infinite alternate}
+.hero:before{animation:light-drift 12s ease-in-out infinite alternate}
+.hero-copy{animation:ota-enter .9s cubic-bezier(.2,.8,.2,1) both}
+.hero-art.hero-photo{perspective:900px}
+.hero-vehicle{animation:vehicle-float 5.5s ease-in-out infinite;transform-origin:50% 65%}
+.floating-chip{animation:chip-float 4s ease-in-out infinite}
+.ota-search-card{animation:search-arrive .85s .18s both;transition:transform .35s,box-shadow .35s}
+.ota-search-card:hover{box-shadow:0 24px 65px #173c6429;transform:translateY(-3px)}
+.ota-tabs a{transition:color .25s,transform .25s}
+.ota-tabs a:hover{color:#0879c9;transform:translateY(-2px)}
+.benefit-grid,.popular-grid,.steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ota-benefits{padding-top:76px;padding-bottom:76px}
+.benefit-card{padding:25px 22px;background:#fff;border:1px solid #e5edf5;border-radius:16px;box-shadow:0 8px 25px #193c5c08;transition:transform .35s,box-shadow .35s}
+.benefit-card:hover{transform:translateY(-7px);box-shadow:0 20px 42px #193c5c18}
+.benefit-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#e9f4ff;color:#0879c9;font-size:24px;margin-bottom:18px}
+.benefit-card b,.steps-grid b{display:block;color:#18324f;font-size:14px}
+.benefit-card p,.steps-grid p{font-size:12px;line-height:1.8;color:#73879a;margin:10px 0 0}
+.popular-section{padding-top:76px;padding-bottom:80px;background:#fff}
+.popular-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;overflow:hidden;border-radius:17px;text-decoration:none;color:#fff;padding:20px;background:#173653;isolation:isolate;box-shadow:0 9px 28px #1736531a;transition:transform .4s,box-shadow .4s}
+.popular-card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#071a30e8 0%,#071a3040 55%,#071a3000)}
+.popular-card img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.popular-card:hover{transform:translateY(-7px);box-shadow:0 22px 45px #1736532b}
+.popular-card:hover img{transform:scale(1.1)}
+.popular-card span{font-size:9px;font-weight:900;letter-spacing:.16em;color:#ffd28b}
+.popular-card b{font-size:19px;margin:8px 0}
+.popular-card small{font-size:11px;color:#e4edf6}
+.booking-steps{padding-top:76px;padding-bottom:82px}
+.steps-grid article{padding:22px;background:#fff;border:1px solid #e5edf5;border-radius:15px;transition:transform .3s,box-shadow .3s}
+.steps-grid article:hover{transform:translateY(-5px);box-shadow:0 18px 38px #193c5c14}
+.steps-grid i{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#fff2df;color:#a66c1d;font-size:12px;font-weight:900;font-style:normal;margin-bottom:18px}
+.ota-search-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ota-search-form button{grid-column:1/-1;width:100%}
+.reveal{opacity:0;transform:translateY(26px) scale(.99);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.benefit-card.reveal,.popular-card.reveal,.steps-grid article.reveal{transition-delay:var(--reveal-delay,0ms)}
+.tour-card,.fleet-card,.service-card,.popular-card,.benefit-card{will-change:transform}
+@keyframes ota-enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes search-arrive{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hero-atmosphere{from{background-position:center,48% center}to{background-position:center,55% center}}
+@keyframes light-drift{from{opacity:.45;transform:translateX(-1.5%)}to{opacity:.9;transform:translateX(1.5%)}}
+@media(max-width:950px){.benefit-grid,.popular-grid,.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ota-search-form{grid-template-columns:repeat(2,minmax(0,1fr))}.ota-search-form button{grid-column:1/-1}}
+@media(max-width:680px){.benefit-grid,.popular-grid,.steps-grid{grid-template-columns:1fr 1fr;gap:11px}.benefit-card{padding:18px 15px}.popular-card{min-height:220px;padding:15px}.popular-card b{font-size:16px}.steps-grid article{padding:16px}.ota-search-form{grid-template-columns:1fr 1fr}.ota-search-form button{grid-column:1/-1}}
+@media(max-width:420px){.benefit-grid,.popular-grid,.steps-grid{grid-template-columns:1fr}.popular-card{min-height:235px}.ota-search-form{grid-template-columns:1fr}.ota-search-form button{grid-column:auto}}
