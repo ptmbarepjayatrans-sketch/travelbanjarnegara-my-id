@@ -36,3 +36,59 @@
 .faq-list details p{font-size:12px;line-height:1.85;color:var(--muted);max-width:760px;margin:14px 0 2px}
 @media(max-width:800px){.fleet-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.fleet-grid,.process-grid,.booking-form{grid-template-columns:1fr}.booking-form{padding:20px}.full-field{grid-column:auto}.fleet-card{min-height:0}.fleet-card p{min-height:0}}
+
+/* Premium visual refresh: photography, motion, and destination storytelling */
+:root{--gold:#e8b968;--ink:#101827;--navy:#101b2d}
+body{overflow-x:hidden}
+.site-header{backdrop-filter:blur(18px);background:rgba(255,255,255,.92);box-shadow:0 4px 24px #10182708;transition:box-shadow .3s}
+.site-header.scrolled{box-shadow:0 10px 35px #10182718}
+.nav a,.btn,.tour-card a,.text-link{transition:all .25s ease}
+.nav a:hover{color:#b68c4e}
+.nav-cta:hover,.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 26px #d4a45144}
+.hero{position:relative;isolation:isolate;background:linear-gradient(110deg,#091422f2 0%,#101d30e8 45%,#13253baf 100%),url("https://www.indonesia.travel/contentassets/0aa5822c030c47a1bd7088a23585f8d8/the_beauty_of_bromo_mountains.jpg") center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#091422b8,transparent 85%);pointer-events:none}
+.hero-copy{animation:rise-in .9s both}
+.hero h1{max-width:680px}
+.hero-art.hero-photo{min-height:430px;overflow:visible;display:flex;align-items:center;justify-content:center;animation:float-in 1.1s .15s both}
+.hero-vehicle{position:relative;z-index:1;width:115%;max-width:660px;height:390px;object-fit:contain;filter:drop-shadow(0 30px 30px #0008);animation:vehicle-float 6s ease-in-out infinite}
+.hero-photo-overlay{position:absolute;inset:15% 0 10%;border:1px solid #ffffff20;border-radius:50%;background:radial-gradient(ellipse,#d7aa5b28,transparent 68%);filter:blur(1px)}
+.photo-caption{position:absolute;z-index:2;bottom:12px;left:0;right:0;text-align:center;color:#f8f5ee;font-size:9px;font-weight:800;letter-spacing:.16em}
+.photo-caption small{display:block;margin-top:7px;font-size:9px;font-weight:500;letter-spacing:0;color:#d1d8e2}
+.floating-chip{z-index:3;left:2%;bottom:40px;animation:chip-float 4s ease-in-out infinite}
+.trust-strip{background:#fff}
+.service-card,.fleet-card,.tour-card,.process-grid article{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.service-card:hover,.fleet-card:hover,.tour-card:hover,.process-grid article:hover{transform:translateY(-8px);box-shadow:0 22px 50px #14243b16;border-color:#d8bd8e}
+.fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fleet-card{overflow:hidden;padding:0 0 25px;background:#fff}
+.fleet-card>img{display:block;width:100%;height:185px;object-fit:cover;object-position:center 48%;background:#f2f3f5;margin-bottom:22px}
+.fleet-card .fleet-type,.fleet-card h3,.fleet-card p,.fleet-card>b{margin-left:24px;margin-right:24px}
+.fleet-card p{min-height:70px}
+.tour-section{padding:94px max(7vw,26px);background:linear-gradient(180deg,#f5f6f8,#fff)}
+.tour-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.tour-card{overflow:hidden;border:1px solid #e5e8ed;border-radius:16px;background:#fff;box-shadow:0 8px 25px #17253b08}
+.tour-photo{height:190px;position:relative;overflow:hidden;background:#e7eaf0}
+.tour-photo:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#0915229c)}
+.tour-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tour-card:hover .tour-photo img{transform:scale(1.08)}
+.tour-photo span{position:absolute;z-index:1;left:14px;bottom:13px;color:#fff;font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.tour-copy{padding:20px}
+.tour-copy h3{font:800 16px/1.35 Manrope;margin:0 0 9px}
+.tour-copy p{min-height:58px;color:var(--muted);font-size:11px;line-height:1.75}
+.tour-copy a{display:inline-block;color:#946d34;font-size:11px;font-weight:800;border-bottom:1px solid #d6b77f;padding-bottom:4px}
+.tour-copy a:hover{color:#14243b;transform:translateX(3px)}
+.tour-disclaimer{max-width:900px;margin:24px auto 0;color:#7c8796;font-size:10px;line-height:1.8}
+.route-hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#0b1727f5,#132944e8),url("https://www.indonesia.travel/contentassets/b059325718ef43cc9e81efa4ee4608e2/central-java2.jpg") center/cover}
+.route-hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #e8b96825;border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 40px #e8b9680b,0 0 0 90px #e8b96808;pointer-events:none}
+.route-hero>*{position:relative;z-index:1}
+.route-detail-card{box-shadow:0 15px 40px #14243b0a}
+.route-detail-card:before{content:"PERJALANAN ANDA";font-size:9px;letter-spacing:.16em;font-weight:800;color:#a77d43}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes rise-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float-in{from{opacity:0;transform:translateX(28px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes vehicle-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes chip-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@media(max-width:1000px){.tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-vehicle{width:100%;height:330px}.hero-art.hero-photo{min-height:350px}}
+@media(max-width:800px){.hero{background-position:58% center}.hero-art.hero-photo{min-height:300px}.hero-vehicle{height:290px}.fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-section{padding:70px 22px}}
+@media(max-width:520px){.tour-grid{grid-template-columns:1fr}.tour-photo{height:210px}.fleet-grid{grid-template-columns:1fr}.fleet-card>img{height:210px}.hero-art.hero-photo{min-height:250px}.hero-vehicle{height:250px}.photo-caption{font-size:8px}.floating-chip{bottom:15px;left:0}.tour-copy p{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
