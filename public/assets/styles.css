@@ -386,3 +386,226 @@ body{font-family:"DM Sans",sans-serif;background:#f6f8fa;color:#122b45}
  .full-field{grid-column:auto}
  .route-links{grid-template-columns:1fr}
 }
+
+
+
+/* MITRA ABADI — Signature 2026 visual language */
+:root{
+ --ma-midnight:#071b2d;--ma-deep:#0b2c49;--ma-blue:#1268a6;
+ --ma-cyan:#8dd6e8;--ma-champagne:#e7bd79;--ma-cream:#f6f2ea;
+ --ma-cloud:#edf3f7;--ma-ink:#142d43;--ma-muted:#6c7e8e;
+ --ma-border:#dce5eb;
+}
+::selection{background:#d5eaf4;color:#092b45}
+body{font-family:"DM Sans",sans-serif;color:var(--ma-ink);background:#f8fafb}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #74c9e1;outline-offset:3px}
+.site-header{height:78px;padding-inline:clamp(18px,6vw,92px);border:0;background:#fbfdfeee;backdrop-filter:blur(22px);box-shadow:0 1px 0 #dce6ed;transition:background .3s,box-shadow .3s}
+.site-header.scrolled{background:#ffffffed;box-shadow:0 12px 35px #0b2c4914}
+.site-header .brand img{width:224px;max-height:56px}
+.nav{gap:clamp(14px,2vw,29px)}
+.nav a:not(.nav-cta){font-size:11px;font-weight:700;letter-spacing:.025em;color:#405a70}
+.nav-cta{background:var(--ma-deep);border-radius:3px;padding:14px 21px;box-shadow:none;letter-spacing:.04em;font-size:10px}
+.nav-cta:hover{background:var(--ma-blue);transform:translateY(-2px)}
+.hero{
+ min-height:660px;position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(70px,8vw,112px) clamp(22px,7.5vw,120px) 145px;
+ grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);gap:3vw;
+ background:
+ radial-gradient(ellipse at 75% 25%,#1d5a7c88,transparent 38%),
+ linear-gradient(112deg,#061728f5 0%,#0a2b48eb 49%,#123f5fbd 100%),
+ url("https://www.indonesia.travel/contentassets/0aa5822c030c47a1bd7088a23585f8d8/the_beauty_of_bromo_mountains.jpg") center 48%/cover no-repeat;
+}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:1;background:linear-gradient(90deg,#061728aa 0%,transparent 80%),linear-gradient(0deg,#06172855,transparent 45%)}
+.hero:after{content:"";position:absolute;z-index:-1;width:min(48vw,670px);aspect-ratio:1;border:1px solid #e7bd7928;border-radius:50%;right:-12vw;top:-30%;box-shadow:0 0 0 42px #e7bd790a,0 0 0 100px #e7bd7907,0 0 0 170px #e7bd7905;pointer-events:none}
+.hero-copy{max-width:690px;animation:ma-enter .9s both}
+.hero .eyebrow{color:#e9c68e;font-size:9px;letter-spacing:.23em}
+.hero .eyebrow i{background:var(--ma-cyan);box-shadow:0 0 0 5px #8dd6e822}
+.hero h1{font:600 clamp(46px,5.8vw,82px)/.99 Manrope,sans-serif;letter-spacing:-.075em;margin:27px 0 25px;max-width:690px}
+.hero h1 em{color:var(--ma-champagne);font-weight:500}
+.hero-copy>p{max-width:520px;color:#d4e0e8;font-size:14px;line-height:2;letter-spacing:.005em}
+.hero-actions{margin:34px 0 43px;gap:11px}
+.btn{border-radius:3px;padding:16px 22px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.btn-primary{background:var(--ma-champagne);color:#112c43;box-shadow:0 9px 24px #0002}
+.btn-primary:hover{background:#f2d39e;transform:translateY(-3px);box-shadow:0 15px 35px #0003}
+.btn-ghost{border:1px solid #d5e4ed88;background:#ffffff08;color:#f2f6f8}
+.btn-ghost:hover{border-color:var(--ma-champagne);background:#ffffff12}
+.hero-proof{gap:0;border-top:1px solid #ffffff30;padding-top:20px;max-width:570px}
+.hero-proof span{padding:0 21px;border-right:1px solid #ffffff2b}
+.hero-proof span:first-child{padding-left:0}
+.hero-proof span:last-child{border:0}
+.hero-proof b{font:700 11px Manrope;letter-spacing:.03em;color:#fff}
+.hero-proof small{font-size:8px;letter-spacing:.04em;color:#b9cad6}
+.hero-art.hero-photo{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center;animation:ma-enter-right 1.1s .12s both}
+.hero-vehicle{width:120%;max-width:700px;height:410px;object-fit:contain;filter:drop-shadow(0 35px 35px #00101f9c);animation:ma-vehicle 7s ease-in-out infinite}
+.hero-photo-overlay{inset:7% -4% 7% 10%;border:1px solid #e7bd794c;border-radius:0;background:linear-gradient(145deg,#ffffff13,transparent 55%);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%,0 16%);filter:none}
+.photo-caption{left:auto;right:0;bottom:2px;width:76%;padding:14px 17px;text-align:right;background:#061b2dcc;border-right:2px solid var(--ma-champagne);backdrop-filter:blur(16px);font-size:8px;letter-spacing:.18em;color:#fff}
+.photo-caption small{font-size:9px;letter-spacing:.02em;color:#c7d5df}
+.floating-chip{left:-3%;bottom:48px;border-radius:2px;background:#f9fbfc;color:#193850;padding:15px 19px;box-shadow:0 20px 45px #00182b55;font:700 10px Manrope;letter-spacing:.03em}
+.ota-search-wrap{max-width:1480px;margin:-75px auto 0;padding-inline:clamp(14px,4vw,62px);position:relative;z-index:8}
+.ota-search-card{border:1px solid #e0e8ee;border-radius:4px;padding:24px 26px 17px;box-shadow:0 25px 70px #092b481a;background:#fff}
+.ota-tabs{gap:28px;border-bottom:1px solid #eaf0f4;padding-bottom:17px;margin-bottom:18px}
+.ota-tabs a,.ota-tabs span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#627b8e}
+.ota-tabs .active{color:var(--ma-blue)}
+.ota-tabs .active:after{height:2px;background:var(--ma-champagne)}
+.ota-search-form{gap:8px;align-items:stretch}
+.ota-search-form label{border-radius:2px;border-color:#dce6ec;background:#fbfcfd;padding:12px 13px;min-height:69px}
+.ota-search-form label small{font-size:8px;letter-spacing:.14em;color:#8497a6}
+.ota-search-form input,.ota-search-form select{font-size:11px;color:#173650}
+.ota-search-form button{border-radius:2px;background:var(--ma-deep);font-size:10px;letter-spacing:.1em;text-transform:uppercase;min-height:69px}
+.ota-search-form button:hover{background:var(--ma-blue)}
+.ota-search-note{font-size:9px;color:#8293a0;letter-spacing:.01em;margin-top:13px}
+.trust-strip{background:#fff;border-block:1px solid #e8eef2;margin-top:0;padding:25px clamp(20px,7vw,110px);gap:clamp(16px,4vw,58px)}
+.trust-strip span{font-size:8px;letter-spacing:.2em;color:#8d9ca8}
+.trust-strip b{font:700 10px Manrope;color:#36536b;letter-spacing:.03em}
+.section,.fleet-section,.faq-section,.process-section{padding:clamp(70px,8vw,112px) clamp(22px,7.5vw,120px)}
+.section-heading{max-width:700px;margin-bottom:42px}
+.section-heading .eyebrow,.eyebrow{font-size:8px;letter-spacing:.24em;color:#9a7747}
+.section-heading h2,.split-section h2,.cta-section h2{font:600 clamp(34px,4.2vw,56px)/1.07 Manrope;letter-spacing:-.065em;color:#102e47;margin:18px 0}
+.section-heading p,.split-section p{max-width:620px;color:#6d8090;font-size:12px;line-height:2}
+.benefit-grid,.service-grid{gap:0;border-top:1px solid #dce6ec;border-left:1px solid #dce6ec}
+.benefit-card,.service-card{border:0;border-right:1px solid #dce6ec;border-bottom:1px solid #dce6ec;border-radius:0;background:#fff;padding:28px 27px;min-height:190px;box-shadow:none}
+.benefit-card:hover,.service-card:hover{transform:translateY(-4px);background:#fbfdfe;box-shadow:0 15px 34px #0c2d4810;z-index:1}
+.benefit-icon,.service-icon{width:38px;height:38px;border-radius:50%;background:#eef5f7;color:#277a96;font-size:18px}
+.benefit-card b,.service-card h3{font:700 14px Manrope;color:#173750}
+.benefit-card p,.service-card p{font-size:10px;line-height:1.9;color:#718493}
+.popular-section{background:#f0f4f5}
+.popular-section .section-heading h2{max-width:620px}
+.popular-grid{gap:15px}
+.popular-card{border:0;border-radius:2px;min-height:330px;box-shadow:none;overflow:hidden;position:relative}
+.popular-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#061b2ddd);pointer-events:none}
+.popular-card img{transition:transform .9s cubic-bezier(.2,.8,.2,1);filter:saturate(.82)}
+.popular-card:hover img{transform:scale(1.07);filter:saturate(1)}
+.popular-card>*:not(img){position:relative;z-index:1}
+.popular-card b{font:600 22px Manrope;letter-spacing:-.04em}
+.popular-card span{font-size:8px;letter-spacing:.2em;color:#f2cf96}
+.tour-section{padding:clamp(70px,8vw,112px) clamp(22px,7.5vw,120px);background:#092b47;color:#fff;position:relative;overflow:hidden}
+.tour-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0,#1b5c7a50,transparent 40%);pointer-events:none}
+.tour-section>*{position:relative}
+.tour-section .section-heading h2{color:#f7f8f6}
+.tour-section .section-heading p{color:#bacbd5}
+.tour-section .section-heading .eyebrow{color:#e9c68e}
+.tour-grid{gap:14px}
+.tour-card{border:1px solid #ffffff24;border-radius:2px;background:#103653;box-shadow:none}
+.tour-photo{height:210px}
+.tour-photo:after{background:linear-gradient(transparent,#061a2d99)}
+.tour-photo img{filter:saturate(.82)}
+.tour-copy{padding:22px 21px 24px}
+.tour-copy h3{font:600 16px/1.35 Manrope;color:#fff}
+.tour-copy p{color:#bdcbd5;font-size:10px;line-height:1.9}
+.tour-copy a{color:#f0cc91;border-color:#d4ac6d;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.tour-disclaimer{color:#9eb3c2;font-size:9px;line-height:1.9}
+.route-section{background:#edf2f4;padding:clamp(70px,8vw,108px) clamp(22px,7.5vw,120px)}
+.origin-panel{border-radius:2px;background:linear-gradient(145deg,#0a2c49,#123f5d);padding:35px}
+.origin-panel h3{font:600 29px Manrope;letter-spacing:-.04em}
+.origin-panel p{color:#c4d4de;font-size:11px;line-height:2}
+.origin-symbol{color:#ffffff0a}
+.destination-panel{border:1px solid #dce5e9;border-radius:2px;padding:30px;background:#fff}
+.destination-tags span{border-radius:2px;background:#eef3f5;color:#3c5c71;padding:9px 12px;font-size:8px;letter-spacing:.06em;text-transform:uppercase}
+.route-links a{border-color:#e8edf0;font-size:10px;color:#3d596e}
+.route-links a span{color:#b18a52}
+.fleet-section{background:#f8fafb}
+.fleet-grid{gap:14px}
+.fleet-card{border:1px solid #dce5eb;border-radius:2px;background:#fff;box-shadow:none;padding:0 0 24px}
+.fleet-card>img{height:200px;filter:saturate(.82);transition:transform .8s}
+.fleet-card:hover>img{transform:scale(1.035)}
+.fleet-card .fleet-type{font-size:8px;letter-spacing:.17em;color:#a27d4e}
+.fleet-card h3{font:600 17px Manrope;color:#183b55}
+.fleet-card p{font-size:10px;line-height:1.9;color:#708392}
+.fleet-card>b{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#1c7893}
+.fleet-note{font-size:9px;line-height:1.9;color:#7c8d99}
+.process-section{background:#fff}
+.process-grid{gap:0;border-top:1px solid #dce6ec;border-left:1px solid #dce6ec}
+.process-grid article{border:0;border-right:1px solid #dce6ec;border-bottom:1px solid #dce6ec;border-radius:0;padding:26px;background:#fff}
+.process-grid article>span{font:500 29px Manrope;color:#c39c65}
+.process-grid h3{font:700 12px Manrope;color:#1a3c55}
+.process-grid p{font-size:10px;line-height:1.9;color:#718392}
+.booking-section{background:#edf3f6}
+.booking-form{max-width:none;border:1px solid #dce5eb;border-radius:2px;background:#fff;box-shadow:none;padding:28px;gap:13px}
+.booking-form label{font-size:9px;letter-spacing:.04em;color:#526a7e}
+.booking-form input,.booking-form select,.booking-form textarea{border-radius:2px;border-color:#dbe4ea;background:#fbfcfd;padding:14px;font-size:11px}
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{border-color:#4b9ab6;box-shadow:0 0 0 3px #4b9ab618}
+.booking-form button{border-radius:2px;background:#0b3b60;letter-spacing:.1em;text-transform:uppercase}
+.faq-section{background:#fff}
+.faq-list{border-color:#dce6eb}
+.faq-list details{border-color:#dce6eb;padding:22px 2px}
+.faq-list summary{font:600 13px Manrope;color:#1a3a53}
+.faq-list summary:after{color:#b38d58}
+.faq-list details p{font-size:10px;line-height:2;color:#708392}
+.split-section{background:#f5f7f7}
+.cta-section{margin:0 clamp(14px,4vw,60px) 70px;padding:80px 24px;border-radius:2px;text-align:left;padding-left:clamp(25px,8vw,120px);background:linear-gradient(112deg,#082944,#0e4b70);position:relative;overflow:hidden}
+.cta-section:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #e7bd792e;border-radius:50%;right:-120px;top:-220px;box-shadow:0 0 0 45px #e7bd7909,0 0 0 100px #e7bd7906;pointer-events:none}
+.cta-section h2{max-width:660px;color:#fff}
+.cta-section .eyebrow{color:#edcb94}
+.cta-section p{color:#c2d3de;font-size:11px}
+.cta-section .btn-light{border-radius:2px;background:var(--ma-champagne);color:#112e47}
+.footer{padding:65px clamp(22px,7.5vw,120px) 25px;background:#061a2b;gap:40px}
+.footer p{font-size:9px;line-height:2.1;color:#9fb2c0}
+.footer b{font-size:10px;letter-spacing:.1em;color:#e8edf0}
+.route-hero{padding:clamp(65px,8vw,105px) clamp(22px,7.5vw,120px);background:linear-gradient(112deg,#061a2cf5,#0e3a5be8),url("https://www.indonesia.travel/contentassets/b059325718ef43cc9e81efa4ee4608e2/central-java2.jpg") center/cover}
+.route-hero h1{font:600 clamp(42px,5.6vw,72px)/1.03 Manrope;letter-spacing:-.07em}
+.route-hero h1 em{color:var(--ma-champagne)}
+.route-hero p{max-width:680px;font-size:12px;line-height:2;color:#c8d8e2}
+.route-detail{padding:clamp(65px,8vw,105px) clamp(22px,7.5vw,120px);background:#fff}
+.route-detail-card{border:1px solid #dce5eb;border-radius:2px;background:#f3f6f7;padding:32px;box-shadow:none}
+.route-detail h2{font:600 28px Manrope;letter-spacing:-.05em;color:#163650}
+.route-detail h3{font:700 13px Manrope;color:#274a62}
+.route-detail p,.route-detail li{font-size:11px;line-height:2;color:#718391}
+.reveal{transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-visible{transform:translateY(0)}
+@keyframes ma-enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ma-enter-right{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+@keyframes ma-vehicle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:1050px){
+ .hero{grid-template-columns:1fr 1fr;min-height:590px;padding-inline:5vw}
+ .hero h1{font-size:clamp(44px,5vw,62px)}
+ .ota-search-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ota-search-form button{grid-column:1/-1;min-height:55px}
+ .tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;min-height:0;padding:65px 22px 100px;background-position:58% center}
+ .hero h1{font-size:clamp(43px,10vw,60px);max-width:600px}
+ .hero-art.hero-photo{min-height:300px}
+ .hero-vehicle{width:100%;height:285px}
+ .photo-caption{width:100%;right:0;text-align:center}
+ .floating-chip{left:0;bottom:40px}
+ .ota-search-wrap{margin-top:-48px;padding-inline:13px}
+ .ota-search-card{padding:17px 13px}
+ .ota-search-form{grid-template-columns:1fr 1fr}
+ .ota-search-form button{grid-column:1/-1}
+ .section,.fleet-section,.faq-section,.process-section,.route-section,.tour-section{padding:70px 22px}
+ .route-groups{grid-template-columns:1fr}
+ .fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route-hero,.route-detail{padding:62px 22px}
+ .footer{padding:50px 22px 22px}
+}
+@media(max-width:520px){
+ .hero{padding:58px 20px 86px}
+ .hero h1{font-size:43px;line-height:1.03}
+ .hero-proof{gap:0;display:grid;grid-template-columns:1fr 1fr}
+ .hero-proof span{padding:10px 9px;border-right:0;border-bottom:1px solid #ffffff22}
+ .hero-proof span:first-child{padding-left:9px}
+ .hero-proof span:last-child{border-bottom:0}
+ .hero-art.hero-photo{min-height:245px}
+ .hero-vehicle{height:235px}
+ .photo-caption{font-size:7px;padding:10px}
+ .floating-chip{bottom:20px;font-size:9px;padding:11px 13px}
+ .ota-search-form{grid-template-columns:1fr}
+ .ota-search-form button{grid-column:auto}
+ .ota-tabs{gap:14px}
+ .ota-tabs a,.ota-tabs span{font-size:8px}
+ .benefit-grid,.service-grid{grid-template-columns:1fr}
+ .benefit-card,.service-card{min-height:0;padding:22px}
+ .tour-grid,.fleet-grid,.process-grid{grid-template-columns:1fr}
+ .tour-photo{height:205px}
+ .fleet-card>img{height:210px}
+ .booking-form{padding:18px}
+ .full-field{grid-column:auto}
+ .cta-section{margin-inline:12px;padding:58px 23px}
+ .route-links{grid-template-columns:1fr}
+ .route-hero h1{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ /* Brand motion intentionally remains active for the requested experience. */
+ html{scroll-behavior:auto}
+}
