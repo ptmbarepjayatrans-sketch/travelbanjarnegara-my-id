@@ -22,7 +22,7 @@ const regencyInfo = new Map(destinationRows.map(line=>{
   const [id,provinceId,...nameParts]=line.split(",");
   return [id,{name:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia"}];
 }));
-const districtRows = fs.readFileSync(path.join(root,"data/districts.csv"),"utf8").trim().split(/\\r?\\n/).slice(1);
+const districtRows = fs.readFileSync(path.join(root,"data/districts.csv"),"utf8").trim().split(/\r?\n/).slice(1);
 const regionSearchData = [
   ...provinceRows.map(line=>{const [id,...nameParts]=line.split(",");const name=nameParts.join(",");return {id,name:"Provinsi "+name,localName:name,province:name,type:"Provinsi"};}),
   ...destinationRows.map(line=>{const [id,provinceId,...nameParts]=line.split(",");return {id,name:nameParts.join(","),localName:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia",type:"Kabupaten/Kota"};}),
