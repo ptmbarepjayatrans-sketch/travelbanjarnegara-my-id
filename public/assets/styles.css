@@ -188,3 +188,8 @@ body{background:#f4f8fc}
 @media(max-width:950px){.benefit-grid,.popular-grid,.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ota-search-form{grid-template-columns:repeat(2,minmax(0,1fr))}.ota-search-form button{grid-column:1/-1}}
 @media(max-width:680px){.benefit-grid,.popular-grid,.steps-grid{grid-template-columns:1fr 1fr;gap:11px}.benefit-card{padding:18px 15px}.popular-card{min-height:220px;padding:15px}.popular-card b{font-size:16px}.steps-grid article{padding:16px}.ota-search-form{grid-template-columns:1fr 1fr}.ota-search-form button{grid-column:1/-1}}
 @media(max-width:420px){.benefit-grid,.popular-grid,.steps-grid{grid-template-columns:1fr}.popular-card{min-height:235px}.ota-search-form{grid-template-columns:1fr}.ota-search-form button{grid-column:auto}}
+
+.tour-photo-placeholder{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:22px;background:radial-gradient(circle at 82% 18%,#e8bb7244 0 2px,transparent 3px),radial-gradient(circle at 78% 20%,#e8bb7222 0 72px,transparent 74px),linear-gradient(135deg,#10233d,#244e70 58%,#a16e3e);color:#fff}
+.tour-photo-placeholder:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#07132188)}
+.tour-photo-placeholder span{position:relative;left:auto;bottom:auto;margin-bottom:10px;color:#f4d7a5}
+.tour-photo-placeholder strong{position:relative;z-index:1;max-width:90%;font:800 22px/1.2 Manrope;letter-spacing:-.03em}
