@@ -72,5 +72,5 @@ fs.writeFileSync(path.join(out,"kebijakan-privasi","index.html"),page({title:"Ke
 fs.writeFileSync(path.join(out,"404.html"),page({title:"Halaman tidak ditemukan | Mitra Abadi Transport",description:"Halaman yang Anda cari tidak ditemukan.",canonical:domain+"/404.html",robots:"noindex,follow",body:`<section class="route-hero"><span class="eyebrow">404</span><h1>Halaman tidak <em>ditemukan.</em></h1><p>Silakan kembali ke halaman utama untuk menemukan informasi layanan dan rute.</p><a class="btn btn-primary" href="/">Kembali ke beranda</a></section>`}));
 const urls = [domain+"/",domain+"/kebijakan-privasi/",...routeUrls];
 fs.writeFileSync(path.join(out,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(out,"robots.txt"),`User-agent: *\nAllow: /\nDisallow: /assets/\nSitemap: ${domain}/sitemap.xml\n`);
+fs.writeFileSync(path.join(out,"robots.txt"),`User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
 console.log(`Built ${urls.length} indexable URLs into dist/.`);
