@@ -193,3 +193,196 @@ body{background:#f4f8fc}
 .tour-photo-placeholder:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#07132188)}
 .tour-photo-placeholder span{position:relative;left:auto;bottom:auto;margin-bottom:10px;color:#f4d7a5}
 .tour-photo-placeholder strong{position:relative;z-index:1;max-width:90%;font:800 22px/1.2 Manrope;letter-spacing:-.03em}
+
+
+
+/* 2026 Signature redesign — editorial travel journal / premium mobility */
+:root{
+ --ota-blue:#075ca8;--ota-blue-dark:#063d70;--ota-sky:#eaf3fb;
+ --ota-orange:#f2b65d;--ota-text:#122b45;--ink:#122b45;
+ --paper:#f4f1eb;--line:#dce5ed;--muted:#65788c;
+}
+html{scroll-padding-top:100px}
+body{font-family:"DM Sans",sans-serif;background:#f6f8fa;color:#122b45}
+.ota-topline{height:36px;background:#092b4c;color:#d9e5ef;padding-inline:clamp(18px,5vw,76px);font-size:10px;letter-spacing:.025em}
+.ota-topline a{color:#ffd18b}
+.site-header{height:82px;padding-inline:clamp(18px,5vw,76px);box-shadow:0 8px 28px #0b29480c}
+.site-header .brand img{width:230px;max-height:58px}
+.nav{gap:clamp(14px,2.2vw,32px)}
+.nav a:not(.nav-cta){font-size:12px;font-weight:700;color:#34516c}
+.nav-cta{padding:14px 21px;border-radius:5px;background:#075ca8;box-shadow:none}
+.hero{
+ min-height:650px;padding:90px clamp(22px,7vw,112px) 130px;
+ grid-template-columns:minmax(0,1.03fr) minmax(380px,.97fr);gap:3vw;
+ background:
+ linear-gradient(90deg,#061b31f5 0%,#092c4ddf 46%,#0b3760a6 100%),
+ url("https://www.indonesia.travel/contentassets/0aa5822c030c47a1bd7088a23585f8d8/the_beauty_of_bromo_mountains.jpg") center 48%/cover no-repeat;
+}
+.hero:before{background:linear-gradient(0deg,#06182b55,transparent 55%);opacity:1}
+.hero-copy{max-width:660px}
+.hero .eyebrow{font-size:10px;letter-spacing:.2em;color:#ffd28e}
+.hero h1{font-size:clamp(46px,5.5vw,76px);line-height:1.04;letter-spacing:-.065em;margin:25px 0 22px;max-width:660px}
+.hero h1 em{color:#f6c77e}
+.hero-copy>p{font-size:15px;line-height:1.95;color:#d3dfeb;max-width:530px}
+.hero-actions{margin:34px 0 40px;gap:12px}
+.btn{border-radius:5px;padding:16px 22px;font-size:12px;letter-spacing:.01em}
+.btn-primary{background:#f2b65d;color:#102a45}
+.btn-ghost{border-color:#ffffff70;background:#ffffff0a}
+.hero-proof{max-width:590px;gap:0;border-top:1px solid #ffffff30}
+.hero-proof span{padding:0 22px;border-right:1px solid #ffffff28}
+.hero-proof span:first-child{padding-left:0}
+.hero-proof span:last-child{border:0}
+.hero-proof b{font-size:12px;color:#fff}
+.hero-proof small{font-size:9px;color:#bdcddd}
+.hero-art.hero-photo{min-height:440px;justify-content:flex-end;padding:15px 0}
+.hero-vehicle{width:118%;max-width:690px;height:410px;object-fit:contain;filter:drop-shadow(0 34px 35px #00162e9c)}
+.hero-photo-overlay{inset:7% -4% 7% 12%;border-radius:0;border:1px solid #ffffff30;background:linear-gradient(135deg,#ffffff10,transparent 55%);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,0 18%)}
+.photo-caption{left:auto;right:0;bottom:0;width:75%;padding:13px 16px;text-align:right;background:#071d34b8;backdrop-filter:blur(12px);font-size:8px;letter-spacing:.18em}
+.photo-caption small{font-size:9px}
+.floating-chip{left:-3%;bottom:55px;border-radius:4px;background:#fff;padding:15px 19px;color:#173a5a;box-shadow:0 18px 45px #00172e50}
+.ota-search-wrap{max-width:1440px;margin:-73px auto 0;padding-inline:clamp(15px,4vw,60px)}
+.ota-search-card{border-radius:8px;padding:24px 26px 18px;border:1px solid #dce7f0;box-shadow:0 24px 70px #0b29481a}
+.ota-tabs{gap:30px;padding-bottom:18px;margin-bottom:18px}
+.ota-tabs a,.ota-tabs span{font-size:11px;letter-spacing:.02em}
+.ota-tabs .active:after{bottom:-19px;height:3px;background:#f2b65d}
+.ota-search-form{grid-template-columns:1.1fr 1.1fr .9fr .9fr .8fr;gap:9px;align-items:stretch}
+.ota-search-form label{border-radius:5px;padding:12px 13px;background:#fbfcfd;border-color:#dbe5ed;min-height:67px}
+.ota-search-form label small{font-size:8px;letter-spacing:.13em}
+.ota-search-form input,.ota-search-form select{font-size:12px}
+.ota-search-form button{grid-column:auto;height:auto;min-height:67px;border-radius:5px;background:#075ca8;font-size:12px}
+.ota-search-form button:hover{background:#063d70}
+.ota-search-note{font-size:9px;margin-top:14px}
+.trust-strip{margin-top:36px;padding:23px clamp(20px,7vw,100px);background:#fff;border-block:1px solid #e6edf2;justify-content:center;gap:clamp(18px,5vw,70px)}
+.trust-strip span{font-size:8px;letter-spacing:.2em;color:#8798a8}
+.trust-strip b{font:700 11px Manrope;color:#36516a}
+.section,.fleet-section,.faq-section,.process-section{padding:100px clamp(22px,7vw,112px);background:#f6f8fa}
+.section-heading{max-width:720px;margin-bottom:43px}
+.section-heading .eyebrow,.eyebrow{font-size:9px;letter-spacing:.21em}
+.section-heading h2,.split-section h2,.cta-section h2{font-size:clamp(32px,4vw,50px);line-height:1.12;letter-spacing:-.055em;color:#102b47}
+.section-heading p{max-width:620px;font-size:13px;line-height:1.95;color:#6c7f91}
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #dce5ed;border-left:1px solid #dce5ed}
+.service-card{border:0;border-right:1px solid #dce5ed;border-bottom:1px solid #dce5ed;border-radius:0;padding:31px 29px;background:#fff;box-shadow:none;min-height:210px}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 15px 35px #12365712;z-index:1}
+.service-icon{width:42px;height:42px;border-radius:50%;background:#edf5fb;color:#075ca8;font-size:19px}
+.service-card h3{font-size:15px;margin:20px 0 10px}
+.service-card p{font-size:11px;line-height:1.9;color:#718295}
+.tour-section{padding:100px clamp(22px,7vw,112px);background:#0b2b4b;color:#fff}
+.tour-section .section-heading h2{color:#fff}
+.tour-section .section-heading p{color:#c1d0df}
+.tour-section .eyebrow{color:#f4c77f}
+.tour-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.tour-card{border:1px solid #ffffff1a;border-radius:5px;background:#12395e;box-shadow:none}
+.tour-photo{height:220px;background:#183e60}
+.tour-photo img{filter:saturate(.86);transition:transform .8s,filter .8s}
+.tour-card:hover .tour-photo img{filter:saturate(1.08)}
+.tour-copy{padding:22px 23px 24px}
+.tour-copy h3{font-size:16px;color:#fff}
+.tour-copy p{font-size:11px;line-height:1.9;color:#c2d1df;min-height:54px}
+.tour-copy a{color:#ffd28e;border-color:#b98d52;font-size:10px;letter-spacing:.04em}
+.tour-disclaimer{color:#a9bdce}
+.popular-section{background:#fff}
+.popular-card{border-radius:4px;min-height:310px}
+.popular-card b{font:800 20px Manrope;letter-spacing:-.03em}
+.popular-card span{color:#ffd28e}
+.fleet-section{background:#f1f5f8}
+.fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.fleet-card{border:1px solid #dce6ee;border-radius:5px;background:#fff;box-shadow:none}
+.fleet-card>img{height:210px;filter:saturate(.88)}
+.fleet-card h3{font-size:17px;color:#173652}
+.fleet-card p{font-size:11px;line-height:1.85;color:#6e8194}
+.fleet-card>b{font-size:9px;color:#0879a9;letter-spacing:.05em}
+.fleet-note{max-width:950px;font-size:10px;line-height:1.9}
+.route-section{padding:100px clamp(22px,7vw,112px);background:#eaf1f6}
+.route-groups{grid-template-columns:.72fr 1.28fr;gap:15px}
+.origin-panel{border-radius:5px;background:#0b2b4b;padding:34px}
+.origin-panel h3{font-size:27px}
+.destination-panel{border-radius:5px;padding:30px;border-color:#dce5ed}
+.destination-tags span{border-radius:3px;background:#eef4f8;color:#36516a;font-size:9px;padding:9px 12px}
+.route-links a{font-size:10px;color:#35516b}
+.process-section{background:#fff}
+.process-grid{gap:0;border-top:1px solid #dce5ed;border-left:1px solid #dce5ed}
+.process-grid article{border:0;border-right:1px solid #dce5ed;border-bottom:1px solid #dce5ed;border-radius:0;box-shadow:none;padding:27px;background:#fff}
+.process-grid article>span{font-size:28px;color:#d6a253}
+.process-grid h3{font-size:13px}
+.process-grid p{font-size:10px;line-height:1.9}
+.booking-section{background:#f4f7fa}
+.booking-form{max-width:100%;border-radius:5px;padding:30px;box-shadow:none;border:1px solid #dce5ed}
+.booking-form label{font-size:10px;letter-spacing:.02em}
+.booking-form input,.booking-form select,.booking-form textarea{border-radius:4px;background:#fff;border-color:#d6e0e9;font-size:12px;padding:14px}
+.booking-form button{border-radius:4px;background:#075ca8;color:#fff}
+.faq-section{background:#fff}
+.faq-list{border-color:#dce5ed}
+.faq-list details{border-color:#dce5ed}
+.faq-list summary{font-size:13px;color:#193b59}
+.faq-list details p{font-size:11px;line-height:1.9}
+.split-section{background:#fff}
+.split-section h2{font-size:clamp(33px,4vw,48px)}
+.split-section p{font-size:12px;line-height:2}
+.cta-section{margin:0 clamp(15px,4vw,60px) 70px;padding:75px 25px;border-radius:5px;background:linear-gradient(115deg,#075ca8,#092b4b);position:relative;overflow:hidden}
+.cta-section:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-210px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff07;pointer-events:none}
+.cta-section h2{color:#fff}
+.cta-section .eyebrow{color:#ffd28e}
+.cta-section p{color:#c8d9e8;font-size:12px}
+.cta-section .btn-light{border-radius:4px;background:#f2b65d;color:#102b47}
+.footer{padding:65px clamp(22px,7vw,112px) 25px;background:#071e35;gap:45px}
+.footer p{font-size:10px;line-height:2.1;color:#afc1d1}
+.footer b{font-size:11px;letter-spacing:.05em}
+.route-hero{padding:85px clamp(22px,7vw,112px);background:linear-gradient(100deg,#071e35f5,#0a4775e8),url("https://www.indonesia.travel/contentassets/b059325718ef43cc9e81efa4ee4608e2/central-java2.jpg") center/cover}
+.route-hero h1{font-size:clamp(40px,5vw,68px);letter-spacing:-.06em}
+.route-hero p{font-size:13px;line-height:1.95;color:#d0deea}
+.route-detail{padding:90px clamp(22px,7vw,112px);background:#fff}
+.route-detail-card{border-radius:5px;background:#f3f6f8;padding:30px;border-color:#dce5ed}
+.route-detail h2{font-size:28px;letter-spacing:-.04em}
+.route-detail p,.route-detail li{font-size:12px;line-height:2}
+.back-link{color:#d6e1eb}
+.reveal{transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-visible{transform:translateY(0)}
+@media(max-width:1050px){
+ .hero{grid-template-columns:1fr 1fr;padding-inline:5vw}
+ .ota-search-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ota-search-form button{grid-column:1/-1;min-height:55px}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .ota-topline{height:32px;padding-inline:14px}
+ .site-header{height:70px;padding-inline:14px}
+ .site-header .brand img{width:185px}
+ .hero{grid-template-columns:1fr;min-height:0;padding:65px 22px 95px;gap:12px}
+ .hero h1{font-size:clamp(42px,11vw,58px)}
+ .hero-art.hero-photo{min-height:280px;justify-content:center}
+ .hero-vehicle{width:100%;height:285px}
+ .photo-caption{right:0;bottom:0;width:100%;text-align:center}
+ .floating-chip{left:0;bottom:42px}
+ .ota-search-wrap{margin-top:-48px;padding-inline:13px}
+ .ota-search-card{padding:16px 13px}
+ .ota-search-form{grid-template-columns:1fr 1fr;gap:8px}
+ .ota-search-form label{min-height:63px}
+ .ota-search-form button{grid-column:1/-1;min-height:54px}
+ .section,.fleet-section,.faq-section,.process-section,.route-section{padding:72px 22px}
+ .tour-section{padding:72px 22px}
+ .service-grid{grid-template-columns:1fr 1fr}
+ .service-card{padding:22px 18px;min-height:190px}
+ .tour-grid,.fleet-grid{grid-template-columns:1fr 1fr}
+ .tour-photo{height:175px}
+ .route-groups{grid-template-columns:1fr}
+ .process-grid{grid-template-columns:1fr 1fr}
+ .route-hero{padding:60px 22px}
+ .route-detail{padding:65px 22px}
+ .footer{padding:48px 22px 22px}
+}
+@media(max-width:480px){
+ .hero-proof span{padding:0 11px}
+ .hero-proof b{font-size:10px}
+ .hero-proof small{font-size:8px}
+ .ota-search-form{grid-template-columns:1fr}
+ .ota-search-form button{grid-column:auto}
+ .service-grid,.tour-grid,.fleet-grid,.process-grid{grid-template-columns:1fr}
+ .service-card{min-height:0;padding:23px}
+ .tour-photo{height:205px}
+ .fleet-card>img{height:205px}
+ .popular-card{min-height:245px}
+ .booking-form{padding:19px}
+ .full-field{grid-column:auto}
+ .route-links{grid-template-columns:1fr}
+}
