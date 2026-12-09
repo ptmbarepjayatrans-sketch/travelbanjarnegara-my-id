@@ -1,15 +1,18 @@
 const toggle=document.querySelector(".menu-toggle");
 const nav=document.querySelector(".nav");
-if(toggle&&nav){
-  toggle.addEventListener("click",()=>{
-    const open=nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded",String(open));
-  });
-  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded","false");
-  }));
+const backdrop=document.querySelector("[data-menu-close]");
+const more=document.querySelector(".bottom-more");
+function setMobileMenu(open){
+  if(!nav) return;
+  nav.classList.toggle("open",open);
+  document.body.classList.toggle("menu-open",open);
+  if(toggle){toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰";}
 }
+if(toggle&&nav) toggle.addEventListener("click",()=>setMobileMenu(!nav.classList.contains("open")));
+if(backdrop) backdrop.addEventListener("click",()=>setMobileMenu(false));
+if(more) more.addEventListener("click",()=>setMobileMenu(true));
+if(nav) nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMobileMenu(false)));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")setMobileMenu(false);});
 const bookingForm=document.querySelector("#booking-form");
 if(bookingForm){
   bookingForm.addEventListener("submit",event=>{
