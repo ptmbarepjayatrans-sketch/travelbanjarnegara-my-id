@@ -609,3 +609,43 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  /* Brand motion intentionally remains active for the requested experience. */
  html{scroll-behavior:auto}
 }
+
+
+/* Interactive route map and transparent PP estimate presentation */
+.route-hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.route-hero-proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:19px;border-top:1px solid #ffffff30;color:#e3edf3;font-size:10px;letter-spacing:.08em}
+.route-map-section{background:#f1f5f7}
+.route-map-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.75fr);gap:20px;align-items:stretch}
+.route-map-panel,.route-estimator{background:#fff;border:1px solid #dce6eb;box-shadow:0 18px 50px #0b2c4910}
+.route-map-panel{padding:16px}
+.route-map{width:100%;height:430px;min-height:320px;background:linear-gradient(135deg,#e7eff3,#dce8ee);border:1px solid #dce5eb;z-index:1}
+.map-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:15px 0 4px}
+.map-calculate-btn{border:0;background:#0b3b60;color:#fff;padding:14px 18px;border-radius:2px;font:700 10px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.map-calculate-btn:hover{background:#1268a6}
+.map-calculate-btn:disabled{opacity:.6;cursor:wait}
+.map-actions a{font-size:10px;font-weight:700;color:#17628d;text-decoration:underline;text-underline-offset:4px}
+.map-status{font-size:10px;line-height:1.8;color:#6c7e8e;margin:10px 0 0;min-height:36px}
+.route-estimator{padding:28px;display:flex;flex-direction:column;gap:13px}
+.route-estimator h2{font:600 27px/1.15 Manrope;color:#153750;letter-spacing:-.05em;margin:0}
+.route-estimator>p{font-size:10px;line-height:1.9;color:#6c7e8e;margin:0 0 5px}
+.route-estimator label{font-size:9px;font-weight:800;letter-spacing:.07em;color:#526b7e;margin-top:5px}
+.route-estimator select{width:100%;padding:13px;border:1px solid #dce5eb;border-radius:2px;background:#fbfcfd;color:#183a54;font:600 12px "DM Sans",sans-serif}
+.estimate-trip-note{font-size:10px;color:#4d7288;background:#eef5f7;padding:11px;line-height:1.7}
+.estimate-distance{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #e4ebef;border-bottom:1px solid #e4ebef;padding:14px 0;margin-top:4px}
+.estimate-distance span{font-size:9px;color:#708493}
+.estimate-distance b{font:700 11px Manrope;color:#1a5578;text-align:right}
+.estimate-result{display:grid;gap:7px;padding:18px;background:#082b47;color:#fff}
+.estimate-result small{font-size:8px;letter-spacing:.16em;color:#b8cbd7}
+.estimate-result strong{font:600 27px Manrope;letter-spacing:-.04em;color:#f1d19d;margin-bottom:7px}
+.estimate-result strong:last-child{font-size:32px;color:#fff;margin:0}
+.estimate-disclaimer{font-size:9px!important;line-height:1.85!important;color:#748594!important}
+.estimate-whatsapp{display:block;text-align:center;padding:14px;background:#e7bd79;color:#12324a;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.route-detail{align-items:start}
+.route-card-note{font-size:10px!important;line-height:1.8!important}
+.route-detail-copy h2{margin:14px 0 18px}
+.route-detail-copy h3{margin-top:28px}
+.route-detail-copy ol{padding-left:20px;color:#718391;font-size:11px;line-height:2}
+.route-directory-note,.route-coverage-note{font-size:10px;line-height:1.9;color:#6d8090}
+.route-coverage-note{margin-top:22px;padding:18px 20px;background:#fff;border-left:3px solid #d8b77d}
+@media(max-width:900px){.route-map-layout{grid-template-columns:1fr}.route-estimator{max-width:none}.route-map{height:390px}}
+@media(max-width:520px){.route-map-panel{padding:9px}.route-map{height:310px;min-height:260px}.route-estimator{padding:21px}.route-hero-actions .btn{width:100%;justify-content:center}.route-hero-proof{gap:12px}.estimate-result strong{font-size:24px}}
