@@ -14,19 +14,21 @@ const origins = ["Banjarnegara","Purbalingga","Banyumas","Cilacap","Kebumen"];
 const provinceRows = fs.readFileSync(path.join(root,"data/provinces.csv"),"utf8").trim().split(/\r?\n/).slice(1);
 const provinceNames = new Map(provinceRows.map(line=>{const [id,...name]=line.split(",");return [id,name.join(",")]}));
 const destinationRows = fs.readFileSync(path.join(root,"data/regencies.csv"),"utf8").trim().split(/\r?\n/).slice(1);
-const destinations = destinationRows.map(line=>{
+const allowedProvinceIds = new Set(["31","32","33","34","35","36","51"]);
+const allowedDestinationRows = destinationRows.filter(line=>allowedProvinceIds.has(line.split(",")[1]));
+const destinations = allowedDestinationRows.map(line=>{
   const [id,provinceId,...nameParts]=line.split(",");
   return [nameParts.join(","),provinceNames.get(provinceId)||"Indonesia"];
 });
-const regencyInfo = new Map(destinationRows.map(line=>{
+const regencyInfo = new Map(allowedDestinationRows.map(line=>{
   const [id,provinceId,...nameParts]=line.split(",");
   return [id,{name:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia"}];
 }));
 const districtRows = fs.readFileSync(path.join(root,"data/districts.csv"),"utf8").trim().split(/\r?\n/).slice(1);
 const regionSearchData = [
-  ...provinceRows.map(line=>{const [id,...nameParts]=line.split(",");const name=nameParts.join(",");return {id,name:"Provinsi "+name,localName:name,province:name,type:"Provinsi"};}),
-  ...destinationRows.map(line=>{const [id,provinceId,...nameParts]=line.split(",");return {id,name:nameParts.join(","),localName:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia",type:"Kabupaten/Kota"};}),
-  ...districtRows.map(line=>{const [id,regencyId,...nameParts]=line.split(",");const parent=regencyInfo.get(regencyId);const district=nameParts.join(",");return {id,name:"Kecamatan "+district+" — "+(parent?.name||"Indonesia"),localName:district,parent:parent?.name||"Indonesia",province:parent?.province||"Indonesia",type:"Kecamatan"};})
+  ...provinceRows.filter(line=>allowedProvinceIds.has(line.split(",")[0])).map(line=>{const [id,...nameParts]=line.split(",");const name=nameParts.join(",");return {id,name:"Provinsi "+name,localName:name,province:name,type:"Provinsi"};}),
+  ...allowedDestinationRows.map(line=>{const [id,provinceId,...nameParts]=line.split(",");return {id,name:nameParts.join(","),localName:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia",type:"Kabupaten/Kota"};}),
+  ...districtRows.filter(line=>regencyInfo.has(line.split(",")[1])).map(line=>{const [id,regencyId,...nameParts]=line.split(",");const parent=regencyInfo.get(regencyId);const district=nameParts.join(",");return {id,name:"Kecamatan "+district+" — "+(parent?.name||"Indonesia"),localName:district,parent:parent?.name||"Indonesia",province:parent?.province||"Indonesia",type:"Kecamatan"};})
 ];
 fs.mkdirSync(path.join(out,"assets"),{recursive:true});
 fs.writeFileSync(path.join(out,"assets","indonesia-regions.json"),JSON.stringify(regionSearchData));
@@ -266,9 +268,9 @@ for (const origin of origins) {
     const back = "/rute/"+slug(destination+"-ke-"+origin)+"/";
     return "<a href=\""+out+"\">"+escapeHtml(origin)+" → "+escapeHtml(destination)+"</a><a href=\""+back+"\">"+escapeHtml(destination)+" → "+escapeHtml(origin)+"</a>";
   }).join("");
-  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Semua rute travel PP dari <em>'+escapeHtml(origin)+'</em></h1><p>Daftar rute pergi dan pulang dari '+escapeHtml(origin)+' menuju seluruh kabupaten/kota di Indonesia, serta arah sebaliknya.</p></section><section class="section"><div class="section-heading"><h2>Pilih kota asal dan tujuan.</h2><p>Jadwal, cakupan layanan, dan tarif wajib dikonfirmasi admin.</p></div><div class="route-links">'+links+'</div></section>' + tourSection("Jawa Tengah",origin,"berbagai destinasi");
+  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Semua rute travel PP dari <em>'+escapeHtml(origin)+'</em></h1><p>Daftar rute pergi dan pulang dari '+escapeHtml(origin)+' menuju seluruh kabupaten/kota di Jawa, Jabodetabek, dan Bali, serta arah sebaliknya.</p></section><section class="section"><div class="section-heading"><h2>Pilih kota asal dan tujuan.</h2><p>Jadwal, cakupan layanan, dan tarif wajib dikonfirmasi admin.</p></div><div class="route-links">'+links+'</div></section>' + tourSection("Jawa Tengah",origin,"berbagai destinasi");
   const dir = path.join(out,"rute-dari",hubSlug); fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,"index.html"),page({title:"Semua Rute Travel PP dari "+origin+" | Mitra Abadi Transport",description:"Direktori rute dua arah dari "+origin+" ke berbagai kabupaten/kota di seluruh Indonesia, dan sebaliknya.",canonical:hubUrl,body:hubBody}));
+  fs.writeFileSync(path.join(dir,"index.html"),page({title:"Semua Rute Travel PP dari "+origin+" | Mitra Abadi Transport",description:"Direktori rute dua arah dari "+origin+" ke seluruh Jawa, Jabodetabek, dan Bali, serta arah sebaliknya.",canonical:hubUrl,body:hubBody}));
 }
 const privacyBody = `<section class="route-hero"><span class="eyebrow">INFORMASI</span><h1>Kebijakan <em>Privasi</em></h1><p>Kami menghargai informasi yang Anda sampaikan saat menghubungi Mitra Abadi Transport.</p></section><section class="section prose"><h2>Informasi yang Anda berikan</h2><p>Jika Anda menghubungi kami melalui WhatsApp, telepon, atau email, Anda dapat menyampaikan nama, nomor kontak, detail perjalanan, dan informasi lain yang diperlukan untuk menanggapi permintaan Anda.</p><h2>Penggunaan informasi</h2><p>Informasi digunakan untuk menanggapi pertanyaan, memeriksa permintaan layanan, dan membantu proses pemesanan. Jangan mengirimkan informasi sensitif yang tidak diperlukan.</p><h2>Kontak</h2><p>PT MBAREP JAYA TRANS — <a href="mailto:info@mitraabadi.biz.id">info@mitraabadi.biz.id</a>.</p></section>`;
 fs.mkdirSync(path.join(out,"kebijakan-privasi"),{recursive:true});
