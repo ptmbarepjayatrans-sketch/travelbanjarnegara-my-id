@@ -116,11 +116,35 @@ const homeBody = `
 <label><small>KOTA / AREA ASAL</small><select name="asal" required><option value="">Pilih asal</option><option>Banjarnegara</option><option>Purbalingga</option><option>Banyumas</option><option>Cilacap</option><option>Kebumen</option></select></label>
 <span class="ota-swap">⇄</span>
 <label><small>KOTA / AREA TUJUAN</small><select name="tujuan" required><option value="">Pilih tujuan</option><optgroup label="Jabodetabek"><option>Jakarta</option><option>Bogor</option><option>Depok</option><option>Tangerang</option><option>Bekasi</option></optgroup><optgroup label="Jawa Barat"><option>Bandung</option><option>Garut</option><option>Tasikmalaya</option><option>Cirebon</option><option>Pangandaran</option></optgroup><optgroup label="Jawa Tengah & DIY"><option>Semarang</option><option>Magelang</option><option>Yogyakarta</option><option>Solo</option><option>Purwokerto</option></optgroup><optgroup label="Jawa Timur"><option>Surabaya</option><option>Malang</option><option>Batu</option><option>Kediri</option><option>Banyuwangi</option></optgroup><optgroup label="Bali"><option>Denpasar</option><option>Ubud</option><option>Badung</option><option>Gianyar</option></optgroup></select></label>
-<label><small>TANGGAL BERANGKAT</small><input type="date" name="tanggal" required></label>
+<label><small>TANGGAL BERANGKAT</small><input type="date" name="tanggal" required></label><label><small>TANGGAL KEMBALI (OPSIONAL)</small><input type="date" name="tanggal_kembali"></label>
 <label><small>JUMLAH PENUMPANG</small><select name="penumpang"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option><option>5 orang</option><option>6–10 orang</option><option>11–15 orang</option><option>Lebih dari 15 orang</option></select></label>
 <button type="submit">Cari perjalanan <span>→</span></button>
 </form><p class="ota-search-note">Pencarian ini mengirim permintaan konsultasi. Jadwal, ketersediaan armada, rute layanan, dan harga dikonfirmasi admin.</p>
 </div></section>
+
+<section class="ota-benefits section reveal">
+ <div class="section-heading"><span class="eyebrow">PENGALAMAN PERJALANAN</span><h2>Mulai dari rencana, kami bantu sampai perjalanan siap.</h2><p>Alur konsultasi yang jelas untuk perjalanan pribadi, keluarga, dan rombongan.</p></div>
+ <div class="benefit-grid">
+  <article class="benefit-card"><span class="benefit-icon">⌖</span><b>Rute lebih terarah</b><p>Pilih area asal dan tujuan, lalu konsultasikan titik jemput dan titik antar.</p></article>
+  <article class="benefit-card"><span class="benefit-icon">◷</span><b>Rencana fleksibel</b><p>Ajukan tanggal pergi dan pulang, durasi, serta kebutuhan perjalanan.</p></article>
+  <article class="benefit-card"><span class="benefit-icon">♧</span><b>Pilihan kendaraan</b><p>Konsultasikan mobil keluarga, Hiace, ELF, hingga bus pariwisata.</p></article>
+  <article class="benefit-card"><span class="benefit-icon">♡</span><b>Bantuan personal</b><p>Diskusikan kebutuhan khusus langsung dengan admin sebelum menyetujui pesanan.</p></article>
+ </div>
+</section>
+<section class="popular-section section reveal"><div class="section-heading"><span class="eyebrow">INSPIRASI PERJALANAN</span><h2>Jelajahi tujuan populer di Pulau Jawa dan Bali.</h2><p>Pilih inspirasi tujuan untuk mulai menyusun perjalanan Anda.</p></div>
+<div class="popular-grid">
+ <a class="popular-card" href="#rute"><img src="${media.west}" alt="Bandung dan Jawa Barat" loading="lazy"><span>JAWA BARAT</span><b>Bandung & Lembang</b><small>Wisata kota dan pegunungan ↗</small></a>
+ <a class="popular-card" href="#paket-wisata"><img src="${media.central}" alt="Dieng Jawa Tengah" loading="lazy"><span>JAWA TENGAH</span><b>Dieng & Borobudur</b><small>Alam dan warisan budaya ↗</small></a>
+ <a class="popular-card" href="#paket-wisata"><img src="${media.east}" alt="Gunung Bromo Jawa Timur" loading="lazy"><span>JAWA TIMUR</span><b>Bromo & Malang</b><small>Petualangan dan keluarga ↗</small></a>
+ <a class="popular-card" href="#paket-wisata"><img src="${media.bali}" alt="Destinasi Bali" loading="lazy"><span>BALI</span><b>Ubud & Tanah Lot</b><small>Budaya dan panorama ↗</small></a>
+</div></section>
+<section class="booking-steps section reveal"><div class="section-heading"><span class="eyebrow">CARA PEMESANAN</span><h2>Empat langkah menuju perjalanan Anda.</h2></div><div class="steps-grid">
+ <article><i>01</i><b>Pilih perjalanan</b><p>Isi kota asal, tujuan, tanggal, dan jumlah penumpang.</p></article>
+ <article><i>02</i><b>Konsultasi admin</b><p>Kirim kebutuhan perjalanan dan titik penjemputan.</p></article>
+ <article><i>03</i><b>Terima penawaran</b><p>Periksa tarif final, armada, jadwal, dan ketentuan.</p></article>
+ <article><i>04</i><b>Konfirmasi pesanan</b><p>Lanjutkan sesuai instruksi resmi setelah semua detail disepakati.</p></article>
+</div></section>
+
 <section class="trust-strip"><span>MITRA PERJALANAN ANDA</span><b>Antar kota</b><b>Antar provinsi</b><b>Travel PP</b><b>Carter & rental</b></section>
 <section class="section" id="layanan"><div class="section-heading"><span class="eyebrow">LAYANAN KAMI</span><h2>Satu mitra untuk berbagai kebutuhan perjalanan.</h2><p>Ceritakan kebutuhan perjalanan Anda. Tim kami akan membantu memeriksa pilihan layanan, rute, jadwal, dan estimasi biaya.</p></div>
 <div class="service-grid"><article class="service-card"><span class="service-icon">↔</span><h3>Travel antar kota PP</h3><p>Permintaan perjalanan pulang-pergi dari kawasan BRALINGMASCAKEB ke berbagai kota tujuan.</p></article><article class="service-card"><span class="service-icon">⌖</span><h3>Antar-jemput door to door</h3><p>Ajukan lokasi jemput dan antar. Jangkauan serta titik layanan dikonfirmasi sebelum pemesanan.</p></article><article class="service-card"><span class="service-icon">▣</span><h3>Carter kendaraan</h3><p>Perjalanan privat untuk keluarga, rombongan, kebutuhan kerja, maupun agenda khusus.</p></article><article class="service-card"><span class="service-icon">✧</span><h3>Rental mobil & driver</h3><p>Permintaan kendaraan beserta pengemudi sesuai tujuan dan durasi penggunaan.</p></article><article class="service-card"><span class="service-icon">▤</span><h3>Hiace & ELF</h3><p>Opsi kendaraan untuk perjalanan grup, dengan jenis armada dan ketersediaan dikonfirmasi admin.</p></article><article class="service-card"><span class="service-icon">⌁</span><h3>Wisata & rombongan</h3><p>Bantuan transportasi untuk wisata, acara keluarga, kunjungan, dan perjalanan bersama.</p></article></div></section>
