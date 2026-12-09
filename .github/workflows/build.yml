@@ -44,3 +44,9 @@ jobs:
           name: travelbanjarnegara-my-id-dist
           path: dist/
           if-no-files-found: error
+      - name: Deploy production site to Cloudflare Pages
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler pages deploy dist --project-name=travelbanjarnegara-my-id --branch=main
