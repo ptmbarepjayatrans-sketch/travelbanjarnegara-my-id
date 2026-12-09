@@ -18,10 +18,16 @@ const destinations = destinationRows.map(line=>{
   const [id,provinceId,...nameParts]=line.split(",");
   return [nameParts.join(","),provinceNames.get(provinceId)||"Indonesia"];
 });
-const regionSearchData = destinationRows.map(line=>{
+const regencyInfo = new Map(destinationRows.map(line=>{
   const [id,provinceId,...nameParts]=line.split(",");
-  return {id,name:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia"};
-});
+  return [id,{name:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia"}];
+}));
+const districtRows = fs.readFileSync(path.join(root,"data/districts.csv"),"utf8").trim().split(/\\r?\\n/).slice(1);
+const regionSearchData = [
+  ...provinceRows.map(line=>{const [id,...nameParts]=line.split(",");const name=nameParts.join(",");return {id,name:"Provinsi "+name,province:name,type:"Provinsi"};}),
+  ...destinationRows.map(line=>{const [id,provinceId,...nameParts]=line.split(",");return {id,name:nameParts.join(","),province:provinceNames.get(provinceId)||"Indonesia",type:"Kabupaten/Kota"};}),
+  ...districtRows.map(line=>{const [id,regencyId,...nameParts]=line.split(",");const parent=regencyInfo.get(regencyId);const district=nameParts.join(",");return {id,name:"Kecamatan "+district+" — "+(parent?.name||"Indonesia"),province:parent?.province||"Indonesia",type:"Kecamatan"};})
+];
 fs.mkdirSync(path.join(out,"assets"),{recursive:true});
 fs.writeFileSync(path.join(out,"assets","indonesia-regions.json"),JSON.stringify(regionSearchData));
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
