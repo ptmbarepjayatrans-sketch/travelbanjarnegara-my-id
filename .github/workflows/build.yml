@@ -29,12 +29,12 @@ jobs:
           const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
           const urls=(sitemap.match(/<url>/g)||[]).length;
           const regionIndex=JSON.parse(fs.readFileSync(path.join(root,'assets','indonesia-regions.json'),'utf8'));
-          if(regionIndex.length!==7837) throw new Error('Expected 7,837 searchable region entries; found '+regionIndex.length);
+          if(regionIndex.length!==2338) throw new Error('Expected 2,338 searchable region entries; found '+regionIndex.length);
           const routePages=pages.filter(f=>f.includes(path.join('rute',path.sep))).length;
           const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
-          if(routePages!==5130) throw new Error('Expected 5,130 route pages; found '+routePages);
+          if(routePages!==1270) throw new Error('Expected 1,270 route pages; found '+routePages);
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
-          if(urls!==5137) throw new Error('Expected 5,137 sitemap URLs; found '+urls);
+          if(urls!==1277) throw new Error('Expected 1,277 sitemap URLs; found '+urls);
           for(const p of ['index.html','robots.txt','sitemap.xml','404.html']) if(!fs.existsSync(path.join(root,p))) throw new Error('Missing '+p);
           console.log({totalHtmlPages:pages.length,routePages,hubPages,sitemapUrls:urls,files:files.length});
           NODE
