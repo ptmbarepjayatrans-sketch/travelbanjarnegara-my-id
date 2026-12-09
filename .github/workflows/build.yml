@@ -40,7 +40,7 @@ jobs:
           const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
           if(routePages!==23140) throw new Error('Expected 23,140 dedicated route pages; found '+routePages);
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
-          if(urls!==23147) throw new Error('Expected 23,153 sitemap URLs; found '+urls);
+          if(urls!==23153) throw new Error('Expected 23,153 sitemap URLs; found '+urls);
           for(const p of ['index.html','robots.txt','sitemap.xml','404.html']) if(!fs.existsSync(path.join(root,p))) throw new Error('Missing '+p);
           console.log({totalHtmlPages:pages.length,routePages,hubPages,sitemapUrls:urls,files:files.length});
           NODE
