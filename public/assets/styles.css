@@ -772,3 +772,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .cta-visual-image span{bottom:8px}
  .mobile-bottom-nav a:nth-child(4){color:#254477}
 }
+
+/* Production polish: responsive navigation, readable forms, and consistent media */
+:root{--focus-ring:0 0 0 3px #0879c933}
+:where(a,button,input,select,textarea,[role="button"]):focus-visible{outline:0;box-shadow:var(--focus-ring);border-radius:6px}
+img{max-width:100%}
+.hero-agent-art img,.hero-art img{max-width:100%;height:auto}
+.fleet-card,.tour-card,.service-card,.popular-card,.benefit-card{min-width:0}
+.fleet-card>img,.tour-photo img,.popular-card img{background:#e8eef4}
+.booking-form input,.booking-form select,.booking-form textarea,.ota-search-form input,.ota-search-form select{min-height:46px}
+.booking-form button,.ota-search-form button,.btn,.nav-cta{min-height:46px}
+.route-map-wrap,#route-map{max-width:100%;overflow:hidden}
+.mobile-bottom-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.footer{padding-bottom:max(36px,calc(24px + env(safe-area-inset-bottom)))}
+@media(max-width:800px){
+ .site-header{position:sticky;top:0}
+ .nav{max-width:min(88vw,390px);height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain}
+ .nav a.nav-cta{display:flex;justify-content:center;margin-top:12px}
+ .hero{grid-template-columns:1fr;gap:24px;min-height:0;padding:58px 20px 92px}
+ .hero-copy{max-width:760px}
+ .hero-art.hero-photo{width:100%;min-height:250px}
+ .hero-agent-art img,.hero-art img{max-height:300px;object-fit:contain}
+ .ota-search-wrap{scroll-margin-top:84px}
+ .section,.fleet-section,.tour-section,.faq-section,.process-section{scroll-margin-top:86px}
+ .route-groups{grid-template-columns:1fr}
+ .route-detail-card{min-width:0}
+}
+@media(max-width:520px){
+ .ota-topline{gap:8px}
+ .ota-topline span:last-child{white-space:nowrap}
+ .site-header .brand img{width:min(180px,54vw)}
+ .hero h1{font-size:clamp(32px,9vw,46px);line-height:1.08}
+ .hero-proof{flex-wrap:wrap;gap:14px}
+ .hero-proof>span{min-width:calc(50% - 10px)}
+ .booking-form{gap:13px}
+ .booking-form label{min-width:0}
+ .route-map-wrap{border-radius:12px}
+ .mobile-bottom-nav a,.mobile-bottom-nav button{min-width:0}
+}
+@media(hover:none){
+ .service-card:hover,.fleet-card:hover,.tour-card:hover,.process-grid article:hover,.benefit-card:hover{transform:none;box-shadow:0 8px 25px #14243b0d}
+}
