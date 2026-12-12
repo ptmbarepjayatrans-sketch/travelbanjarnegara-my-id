@@ -175,7 +175,7 @@ if(routeMapElement){
     if(!Number.isFinite(routeDistanceKm))return;
     const passengers=Math.max(1,Number(passengerSelect?.value||1));
     const roundTripKm=routeDistanceKm*2;
-    /* Internal calculation basis only; never show the per-kilometre rate in page text. */
+    /* Tarif dasar final untuk seluruh rute: Rp650 per km per penumpang. */
     const perPerson=Math.round(roundTripKm*650);
     const groupTotal=perPerson*passengers;
     if(distanceOutput)distanceOutput.textContent=routeDistanceKm.toLocaleString("id-ID",{maximumFractionDigits:1})+" km sekali arah · "+roundTripKm.toLocaleString("id-ID",{maximumFractionDigits:1})+" km PP";
@@ -183,7 +183,7 @@ if(routeMapElement){
     if(totalOutput)totalOutput.textContent=rupiah(groupTotal);
     if(countOutput)countOutput.textContent=passengers+" penumpang";
     if(whatsappLink){
-      const message="Halo Mitra Abadi Transport, saya ingin konfirmasi penawaran perjalanan PP "+routeFrom+" ↔ "+routeTo+". Jarak peta perkiraan sekali arah: "+routeDistanceKm.toFixed(1)+" km. Jumlah penumpang: "+passengers+". Simulasi estimasi per orang: "+rupiah(perPerson)+". Simulasi total: "+rupiah(groupTotal)+". Mohon periksa alamat jemput/antar, jadwal, armada, biaya tambahan, dan harga final.";
+      const message="Halo Mitra Abadi Transport, saya ingin memesan perjalanan PP "+routeFrom+" ↔ "+routeTo+". Tarif dasar final Rp650 per km per penumpang. Jarak peta perkiraan sekali arah: "+routeDistanceKm.toFixed(1)+" km (PP "+roundTripKm.toFixed(1)+" km). Jumlah penumpang: "+passengers+". Tarif dasar per penumpang PP: "+rupiah(perPerson)+". Total tarif dasar: "+rupiah(groupTotal)+". Mohon hitungkan kembali berdasarkan alamat jemput/antar lengkap dan informasikan biaya tambahan seperti tol, parkir, atau penyeberangan sebelum saya menyetujui pesanan.";
       whatsappLink.href="https://wa.me/62882019270163?text="+encodeURIComponent(message);
     }
   };
