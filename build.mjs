@@ -317,11 +317,18 @@ for (const [routeSlug,route] of Object.entries(routeIndex)) {
 fs.writeFileSync(path.join(out,"assets","route-index.json"),JSON.stringify(routeIndex));
 fs.writeFileSync(path.join(out,"assets","route-template-meta.json"),JSON.stringify(routeTemplateMeta));
 const hubUrls = [];
+const hubRouteLinks = new Set();
 for (const origin of origins) {
   const hubSlug = slug(origin);
   const hubUrl = domain+"/rute-dari/"+hubSlug+"/";
   hubUrls.push(hubUrl);
-  const eligibleDestinations = routeDestinations.filter(([destination,province,districtParent]) => destination.replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase() && String(districtParent||"").replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase());
+  const originIndex = origins.findIndex(item => item.toLowerCase() === origin.toLowerCase());
+  const eligibleDestinations = routeDestinations.filter(([destination,province,districtParent]) => {
+    const destinationName = destination.replace(/^Kabupaten |^Kota /,"").toLowerCase();
+    const parentName = String(districtParent||"").replace(/^Kabupaten |^Kota /,"").toLowerCase();
+    const otherOriginIndex = origins.findIndex(item => item.toLowerCase() === destinationName);
+    return destinationName !== origin.toLowerCase() && parentName !== origin.toLowerCase() && (otherOriginIndex < 0 || originIndex < otherOriginIndex);
+  });
   const grouped = new Map();
   for (const [destination,province] of eligibleDestinations) {
     if (!grouped.has(province)) grouped.set(province, []);
@@ -331,6 +338,8 @@ for (const origin of origins) {
     const items = [...new Set(names)].map(destination => {
       const out = "/rute/"+slug(origin+"-ke-"+destination)+"/";
       const back = "/rute/"+slug(destination+"-ke-"+origin)+"/";
+      if (hubRouteLinks.has(out) || hubRouteLinks.has(back)) throw new Error("Duplicate route link across origin hubs: " + destination);
+      hubRouteLinks.add(out); hubRouteLinks.add(back);
       return "<a href=\"" + out + "\">" + escapeHtml(origin) + " → " + escapeHtml(destination) + "</a><a href=\"" + back + "\">" + escapeHtml(destination) + " → " + escapeHtml(origin) + "</a>";
     }).join("");
     return '<section class="route-hub-group"><h2>' + escapeHtml(province) + '</h2><div class="route-links">' + items + '</div></section>';
