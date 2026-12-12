@@ -61,7 +61,7 @@ jobs:
           if(!routeIndex['banjarnegara-ke-purbalingga']||!routeIndex['purbalingga-ke-banjarnegara']) throw new Error('Canonical inter-origin route pair missing');
           if(routeIndex['purbalingga-ke-kabupaten-banjarnegara']||routeIndex['kabupaten-banjarnegara-ke-purbalingga']) throw new Error('Duplicate prefixed inter-origin route alias remains');
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
-          if(urls!==23133) throw new Error('Expected 23,133 unique sitemap URLs; found '+urls);
+          if(urls!==23159) throw new Error('Expected 23,159 unique sitemap URLs; found '+urls);
           if(!fs.existsSync('functions/rute/[slug].js')) throw new Error('Cloudflare Pages dynamic route function missing');
           for(const [routeSlug,route] of Object.entries(routeIndex)){const reverse=routeIndex[route.reverseSlug];if(!reverse||reverse.from!==route.to||reverse.to!==route.from||reverse.reverseSlug!==routeSlug)throw new Error('Asymmetric reverse route: '+routeSlug);}
           const headers=fs.readFileSync(path.join(root,'_headers'),'utf8');
