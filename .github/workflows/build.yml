@@ -41,7 +41,10 @@ jobs:
           const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
           if(!routeTemplate.includes('id="route-map"')||!routeTemplate.includes('id="route-passengers"')) throw new Error('Dynamic route template missing map or fare estimator');
           if(!routeTemplate.includes('__FROM__')||!routeTemplate.includes('__ROUTE_SLUG__')) throw new Error('Dynamic route template placeholders missing');
-          if(!routeTemplate.includes('route-local-context')||!routeTemplate.includes('bagian-karakter-area-tujuan')) throw new Error('Route-specific guidance or table-of-contents anchors missing');
+          if(!routeTemplate.includes('route-local-context')) throw new Error('Route-specific guidance missing');
+          if(routeTemplate.includes('page-toc')||fs.readFileSync(path.join(root,'index.html'),'utf8').includes('page-toc')) throw new Error('Table of contents must be removed from all pages');
+          const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+          if(!home.includes('route-showcase')||!home.includes('route-map-visual')||!home.includes('banjarnegara-ke-jakarta')) throw new Error('Premium route showcase missing from homepage');
           if(!routeTemplate.includes('name="robots" content="noindex,nofollow"')) throw new Error('Internal route template must be noindex');
           if(Object.values(routeIndex).some(r=>!r.province||!r.fromType||!r.toType)) throw new Error('Route records missing region metadata');
           const {onRequest}=await import('./functions/rute/[slug].js');
@@ -54,7 +57,7 @@ jobs:
             const html=await response.text();
             if(response.status!==200||!html.includes('route-local-context')||!html.includes('application/ld+json')) throw new Error('Personalized route rendering failed for '+province);
             if(!html.includes('name="robots" content="index,follow"')||html.includes('__FROM__')||html.includes('__ROUTE_SLUG__')) throw new Error('Rendered route SEO metadata or placeholders are invalid for '+province);
-            if(!html.includes('id="bagian-karakter-area-tujuan"')||!html.includes('href="#bagian-karakter-area-tujuan"')) throw new Error('Route table-of-contents anchor mismatch for '+province);
+            if(html.includes('page-toc')) throw new Error('Table of contents must not render for '+province);
             if(!html.includes(route.from)||!html.includes(route.to)) throw new Error('Route names missing from rendered page for '+province);
           }
           if(routePages!==23120) throw new Error('Expected 23,120 canonical dynamic route records; found '+routePages);
