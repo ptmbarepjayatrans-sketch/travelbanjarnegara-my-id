@@ -58,6 +58,8 @@ jobs:
             if(!html.includes(route.from)||!html.includes(route.to)) throw new Error('Route names missing from rendered page for '+province);
           }
           if(routePages!==23140) throw new Error('Expected 23,140 dynamic route records; found '+routePages);
+          if(!routeIndex['banjarnegara-ke-purbalingga']||!routeIndex['purbalingga-ke-banjarnegara']) throw new Error('Canonical inter-origin route pair missing');
+          if(routeIndex['purbalingga-ke-kabupaten-banjarnegara']||routeIndex['kabupaten-banjarnegara-ke-purbalingga']) throw new Error('Duplicate prefixed inter-origin route alias remains');
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
           if(urls!==23153) throw new Error('Expected 23,153 sitemap URLs; found '+urls);
           if(!fs.existsSync('functions/rute/[slug].js')) throw new Error('Cloudflare Pages dynamic route function missing');
