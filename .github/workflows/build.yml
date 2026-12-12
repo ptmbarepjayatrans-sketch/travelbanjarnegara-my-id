@@ -57,11 +57,11 @@ jobs:
             if(!html.includes('id="bagian-karakter-area-tujuan"')||!html.includes('href="#bagian-karakter-area-tujuan"')) throw new Error('Route table-of-contents anchor mismatch for '+province);
             if(!html.includes(route.from)||!html.includes(route.to)) throw new Error('Route names missing from rendered page for '+province);
           }
-          if(routePages!==23140) throw new Error('Expected 23,140 dynamic route records; found '+routePages);
+          if(routePages!==23120) throw new Error('Expected 23,120 canonical dynamic route records; found '+routePages);
           if(!routeIndex['banjarnegara-ke-purbalingga']||!routeIndex['purbalingga-ke-banjarnegara']) throw new Error('Canonical inter-origin route pair missing');
           if(routeIndex['purbalingga-ke-kabupaten-banjarnegara']||routeIndex['kabupaten-banjarnegara-ke-purbalingga']) throw new Error('Duplicate prefixed inter-origin route alias remains');
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
-          if(urls!==23153) throw new Error('Expected 23,153 sitemap URLs; found '+urls);
+          if(urls!==23133) throw new Error('Expected 23,133 unique sitemap URLs; found '+urls);
           if(!fs.existsSync('functions/rute/[slug].js')) throw new Error('Cloudflare Pages dynamic route function missing');
           for(const [routeSlug,route] of Object.entries(routeIndex)){const reverse=routeIndex[route.reverseSlug];if(!reverse||reverse.from!==route.to||reverse.to!==route.from||reverse.reverseSlug!==routeSlug)throw new Error('Asymmetric reverse route: '+routeSlug);}
           const headers=fs.readFileSync(path.join(root,'_headers'),'utf8');
