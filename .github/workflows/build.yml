@@ -59,7 +59,10 @@ jobs:
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
           if(urls!==23153) throw new Error('Expected 23,153 sitemap URLs; found '+urls);
           if(!fs.existsSync('functions/rute/[slug].js')) throw new Error('Cloudflare Pages dynamic route function missing');
-          for(const p of ['index.html','robots.txt','sitemap.xml','404.html']) if(!fs.existsSync(path.join(root,p))) throw new Error('Missing '+p);
+          for(const [routeSlug,route] of Object.entries(routeIndex)){const reverse=routeIndex[route.reverseSlug];if(!reverse||reverse.from!==route.to||reverse.to!==route.from||reverse.reverseSlug!==routeSlug)throw new Error('Asymmetric reverse route: '+routeSlug);}
+          const headers=fs.readFileSync(path.join(root,'_headers'),'utf8');
+          if(!headers.includes('/_route-template.html')||!headers.includes('X-Robots-Tag: noindex, nofollow')) throw new Error('Internal route template noindex headers missing');
+          for(const p of ['index.html','robots.txt','sitemap.xml','_headers','404.html']) if(!fs.existsSync(path.join(root,p))) throw new Error('Missing '+p);
           if(files.length>=20000) throw new Error('Build still exceeds Cloudflare Pages 20,000-file limit: '+files.length);
           console.log({totalHtmlPages:pages.length,dynamicRouteRecords:routePages,hubPages,sitemapUrls:urls,files:files.length});
           NODE
