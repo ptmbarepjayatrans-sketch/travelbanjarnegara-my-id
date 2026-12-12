@@ -151,7 +151,7 @@ const withContents = (html) => {
   });
   if (!entries.length) return content;
   const nav = "<nav class=\"page-toc\" aria-label=\"Daftar isi\"><details open><summary>Daftar isi halaman <span>" + entries.length + " bagian</span></summary><ol>" + entries.map(item => "<li class=\"toc-" + item.tag + "\"><a href=\"#" + item.id + "\">" + escapeHtml(item.label) + "</a></li>").join("") + "</ol></details></nav>";
-  const sectionEnds = [...content.matchAll(/<\\/section>/gi)].map(match => match.index + match[0].length);
+  const sectionEnds = [...content.matchAll(/<\/section>/gi)].map(match => match.index + match[0].length);
   // Let the page introduce its subject first; the contents panel belongs after the second content section.
   const insertionPoint = sectionEnds[Math.min(1, sectionEnds.length - 1)];
   return insertionPoint ? content.slice(0, insertionPoint) + nav + content.slice(insertionPoint) : nav + content;
