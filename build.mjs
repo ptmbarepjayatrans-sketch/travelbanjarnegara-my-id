@@ -481,6 +481,12 @@ for (const [slugName,name,intro,h1,p1,h2,p2,h3,p3] of serviceDetails) {
   editorialPage("KATALOG LAYANAN",name,intro,[[h1,p1],[h2,p2],[h3,p3]],pathName);
   extraServiceUrls.push(pathName);
 }
+
+const profileDirectory = '<section class="section corporate-directory"><div class="section-heading"><span class="eyebrow">PUSAT INFORMASI PERUSAHAAN</span><h2>Jelajahi profil dan tata kelola perusahaan.</h2><p>Informasi perusahaan disusun dalam halaman khusus agar setiap topik mudah dibaca dan dirujuk.</p></div><div class="corporate-directory-grid">'+profileTopics.map(item=>'<a href="/profil/'+item[0]+'/"><span>'+escapeHtml(item[1])+'</span><b>'+escapeHtml(item[2])+'</b><i>↗</i></a>').join('')+'</div></section>';
+writeInfoPage("profil","Profil Perusahaan | PT MBAREP JAYA TRANS — Mitra Abadi Transport","Profil perusahaan, identitas badan usaha, visi misi, tata kelola, komitmen keselamatan, standar pelayanan, dan kebijakan Mitra Abadi Transport.",companyProfileBody+profileDirectory);
+const serviceDirectory = '<section class="section corporate-directory"><div class="section-heading"><span class="eyebrow">PUSAT INFORMASI LAYANAN</span><h2>Telusuri setiap kategori layanan.</h2><p>Setiap layanan memiliki panduan tersendiri mengenai informasi yang perlu disiapkan dan hal yang harus dikonfirmasi.</p></div><div class="corporate-directory-grid">'+serviceDetails.map(item=>'<a href="/layanan/'+item[0]+'/"><span>KATEGORI LAYANAN</span><b>'+escapeHtml(item[1])+'</b><i>↗</i></a>').join('')+'</div></section>';
+writeInfoPage("layanan","Layanan Transportasi & Perjalanan | Mitra Abadi Transport","Katalog layanan travel antarkota, door-to-door, charter, rental, Hiace, ELF, bus pariwisata, wisata, tiket, dan kebutuhan korporasi.",servicesBody+serviceDirectory);
+
 const extraInfoUrls=[...extraProfileUrls,...extraServiceUrls].map(x=>domain+"/"+x+"/");
 
 
