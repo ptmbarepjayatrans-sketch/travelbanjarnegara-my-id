@@ -164,7 +164,7 @@ function page({title,description,canonical,body,robots="index,follow"}) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${robots}"><link rel="canonical" href="${canonical}">
-<meta name="theme-color" content="#101827"><meta name="author" content="PT MBAREP JAYA TRANS"><meta property="og:locale" content="id_ID"><meta property="og:type" content="website"><meta property="og:site_name" content="${brand}">
+<meta name="theme-color" content="#168b8a"><meta name="author" content="PT MBAREP JAYA TRANS"><meta property="og:locale" content="id_ID"><meta property="og:type" content="website"><meta property="og:site_name" content="${brand}">
 <meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.svg"><link rel="preload" as="image" href="/assets/mitra-abadi-logo.svg"><link rel="stylesheet" href="${css}">
 <script defer src="${js}"></script>
@@ -179,12 +179,19 @@ function page({title,description,canonical,body,robots="index,follow"}) {
 }
 
 const homeBody = `
-<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> MITRA ABADI TRANSPORT · JAWA · BALI</span>
-<h1>PUSAT TRAVEL MURAH <em>untuk perjalanan PP Anda.</em></h1>
-<p>Temukan layanan travel pulang-pergi, carter, dan perjalanan wisata dengan pilihan kota atau wilayah asal serta tujuan di Jabodetabek, seluruh Pulau Jawa, dan Bali. Tentukan sendiri titik awal dan tujuan perjalanan Anda; rute, titik jemput, dan layanan akan dikonfirmasi sebelum pemesanan.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163?text=Halo%2C%20saya%20ingin%20konsultasi%20perjalanan%20travel%20PP." target="_blank" rel="noopener">Konsultasi perjalanan <span>↗</span></a><a class="btn btn-ghost" href="#rute">Jelajahi rute <span>↓</span></a></div>
-<div class="hero-proof"><span><b>PP</b><small>Perjalanan pulang-pergi</small></span><span><b>Door to door</b><small>Permintaan penjemputan</small></span><span><b>Konfirmasi</b><small>Jadwal & tarif oleh admin</small></span></div></div>
-<div class="hero-art hero-photo hero-agent-art"><img class="hero-agent" src="/assets/hero-travel-agent.svg" alt="Ilustrasi petugas layanan Mitra Abadi Transport bersama kendaraan dan koper" fetchpriority="high"><div class="photo-caption">PERJALANAN DIMULAI DARI SINI <small>Visual ilustrasi Mitra Abadi Transport</small></div><div class="floating-chip">✦ Rencanakan perjalanan PP</div></div></section>
+<section class="home-slider" aria-label="Poster layanan Mitra Abadi Transport">
+<div class="slider-track">
+<article class="slide is-active" style="--slide-image:url('${media.hiace}')">
+<div class="slide-copy"><span class="slide-kicker">MITRA ABADI TRANSPORT · PERJALANAN ANTARKOTA</span><p>Travel aman dan nyaman, rencana perjalanan lebih mudah.</p><h1>PUSAT TRAVEL MURAH <em>JAWA & BALI</em></h1><div class="slide-actions"><a href="#rute">Jelajahi rute <b>↗</b></a><a href="https://wa.me/62882019270163?text=Halo%20Mitra%20Abadi%2C%20saya%20ingin%20konsultasi%20travel." target="_blank" rel="noopener">Konsultasi WhatsApp</a></div></div>
+<div class="slide-art"><span class="slide-orbit"></span><span class="slide-stamp">TRAVEL<br>DOOR TO DOOR</span><div class="slide-photo"></div><span class="slide-caption">Rencanakan perjalanan Anda bersama kami</span></div><span class="slide-number">01 / 03</span></article>
+<article class="slide" style="--slide-image:url('${media.premio}')">
+<div class="slide-copy"><span class="slide-kicker">CARTER · RENTAL · PERJALANAN PRIVAT</span><p>Lebih leluasa untuk keluarga dan perjalanan bersama.</p><h2>CARTER & RENTAL <em>KENDARAAN</em></h2><div class="slide-actions"><a href="#armada">Lihat pilihan armada <b>↗</b></a><a href="https://wa.me/62882019270163?text=Halo%20Mitra%20Abadi%2C%20saya%20ingin%20konsultasi%20carter%20kendaraan." target="_blank" rel="noopener">Tanya ketersediaan</a></div></div>
+<div class="slide-art"><span class="slide-orbit"></span><span class="slide-stamp">PILIHAN<br>ARMADA</span><div class="slide-photo"></div><span class="slide-caption">Jenis kendaraan mengikuti kebutuhan perjalanan</span></div><span class="slide-number">02 / 03</span></article>
+<article class="slide" style="--slide-image:url('${media.bus}')">
+<div class="slide-copy"><span class="slide-kicker">WISATA · ROMBONGAN · PERJALANAN KERJA</span><p>Susun kebutuhan perjalanan dalam satu konsultasi.</p><h2>WISATA & <em>ROMBONGAN</em></h2><div class="slide-actions"><a href="#paket-wisata">Lihat inspirasi wisata <b>↗</b></a><a href="https://wa.me/62882019270163?text=Halo%20Mitra%20Abadi%2C%20saya%20ingin%20konsultasi%20transportasi%20rombongan." target="_blank" rel="noopener">Rencanakan perjalanan</a></div></div>
+<div class="slide-art"><span class="slide-orbit"></span><span class="slide-stamp">TRAVEL<br>BERSAMA</span><div class="slide-photo"></div><span class="slide-caption">Perjalanan keluarga, komunitas, dan kegiatan</span></div><span class="slide-number">03 / 03</span></article>
+</div><div class="slider-controls"><div class="slider-dots"><button class="active" aria-label="Poster 1" data-slide-to="0"></button><button aria-label="Poster 2" data-slide-to="1"></button><button aria-label="Poster 3" data-slide-to="2"></button></div><div class="slider-arrows"><button type="button" data-slide-prev aria-label="Poster sebelumnya">‹</button><button type="button" data-slide-next aria-label="Poster berikutnya">›</button></div><span class="slider-auto-label">SLIDE OTOMATIS</span></div>
+</section>
 <section class="ota-search-wrap" aria-label="Cari perjalanan">
 <div class="ota-search-card">
 <div class="ota-tabs"><span class="active">✦ Travel & Carter</span><a href="#paket-wisata">◎ Paket Wisata</a><a href="#armada">▣ Rental & Armada</a></div>
