@@ -315,12 +315,21 @@ for (const origin of origins) {
   const hubSlug = slug(origin);
   const hubUrl = domain+"/rute-dari/"+hubSlug+"/";
   hubUrls.push(hubUrl);
-  const links = routeDestinations.filter(([destination,province,districtParent]) => destination.replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase() && String(districtParent||"").replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase()).map(([destination]) => {
-    const out = "/rute/"+slug(origin+"-ke-"+destination)+"/";
-    const back = "/rute/"+slug(destination+"-ke-"+origin)+"/";
-    return "<a href=\""+out+"\">"+escapeHtml(origin)+" → "+escapeHtml(destination)+"</a><a href=\""+back+"\">"+escapeHtml(destination)+" → "+escapeHtml(origin)+"</a>";
+  const eligibleDestinations = routeDestinations.filter(([destination,province,districtParent]) => destination.replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase() && String(districtParent||"").replace(/^Kabupaten |^Kota /,"").toLowerCase() !== origin.toLowerCase());
+  const grouped = new Map();
+  for (const [destination,province] of eligibleDestinations) {
+    if (!grouped.has(province)) grouped.set(province, []);
+    grouped.get(province).push(destination);
+  }
+  const links = [...grouped.entries()].map(([province,names]) => {
+    const items = [...new Set(names)].map(destination => {
+      const out = "/rute/"+slug(origin+"-ke-"+destination)+"/";
+      const back = "/rute/"+slug(destination+"-ke-"+origin)+"/";
+      return "<a href=\"" + out + "\">" + escapeHtml(origin) + " → " + escapeHtml(destination) + "</a><a href=\"" + back + "\">" + escapeHtml(destination) + " → " + escapeHtml(origin) + "</a>";
+    }).join("");
+    return '<section class="route-hub-group"><h2>' + escapeHtml(province) + '</h2><div class="route-links">' + items + '</div></section>';
   }).join("");
-  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Jaringan rute PP yang terhubung dengan <em>'+escapeHtml(origin)+'</em></h1><p>Direktori rute dua arah yang dapat dimulai dari wilayah ini atau dari wilayah tujuan. Pilih pasangan kota, periksa peta, dan gunakan kalkulator estimasi pada halaman rute.</p></section><section class="section"><div class="section-heading"><h2>Pilih kota asal dan tujuan.</h2><p>Jadwal, cakupan layanan, dan tarif wajib dikonfirmasi admin.</p></div><div class="route-links">'+links+'</div></section>' + tourSection("Jawa Tengah",origin,"berbagai destinasi");
+  const hubBody = '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali</a><span class="eyebrow">DIREKTORI RUTE DUA ARAH</span><h1>Jaringan rute PP yang terhubung dengan <em>' + escapeHtml(origin) + '</em></h1><p>Direktori rute dua arah yang dapat dimulai dari wilayah ini atau dari wilayah tujuan. Daftar disusun menurut provinsi dan mencakup kabupaten/kota, kecamatan, serta halaman provinsi. Buka halaman rute untuk memeriksa peta, panduan wilayah, dan estimasi perjalanan.</p></section><section class="section"><div class="section-heading"><h2>Daftar seluruh rute berdasarkan provinsi.</h2><p>Gunakan daftar isi untuk menuju wilayah. Jadwal, cakupan layanan, armada, dan tarif wajib dikonfirmasi admin.</p></div>' + links + '</section>' + tourSection("Jawa Tengah",origin,"berbagai destinasi");
   const dir = path.join(out,"rute-dari",hubSlug); fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"index.html"),page({title:"Jaringan Rute Travel PP "+origin+" dan Wilayah Lain | Mitra Abadi Transport",description:"Direktori halaman rute travel PP dua arah yang menghubungkan "+origin+" dengan berbagai kabupaten, kota, kecamatan, dan provinsi di Jawa, Jabodetabek, serta Bali.",canonical:hubUrl,body:hubBody}));
 }
