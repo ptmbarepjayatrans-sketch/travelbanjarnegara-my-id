@@ -430,10 +430,10 @@ const dedupeRenderedImages = () => {
   }
   console.log("Unique image audit:", { htmlFiles: htmlFiles.length, uniqueImages: remaining.size, duplicateOrLegacyImagesReplaced: replaced });
 };
+const urls = [domain+"/",domain+"/kebijakan-privasi/",...infoUrls,...hubUrls,...routeUrls];
 dedupeRenderedImages();
 if (new Set(routeUrls).size !== routeUrls.length) throw new Error("Duplicate route URLs detected.");
 if (new Set(urls).size !== urls.length) throw new Error("Duplicate sitemap URLs detected.");
-const urls = [domain+"/",domain+"/kebijakan-privasi/",...infoUrls,...hubUrls,...routeUrls];
 fs.writeFileSync(path.join(out,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(out,"robots.txt"),`User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
 console.log(`Built ${urls.length} indexable URLs into dist/.`);
