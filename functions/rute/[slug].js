@@ -1,6 +1,6 @@
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const regionGuides = {
-  "DKI Jakarta": {
+  "Daerah Khusus Ibukota Jakarta": {
     summary: "Area perkotaan padat dengan banyak pilihan titik jemput seperti rumah, gedung, hotel, kantor, dan simpul transportasi. Alamat perlu menyebut nama gedung, pintu masuk, serta titik temu yang mudah dikenali.",
     checks: ["Cantumkan nama gedung, jalan, nomor, kelurahan, dan titik masuk atau lobi yang benar.", "Sediakan waktu cadangan untuk kepadatan lalu lintas dan pembatasan akses di area tertentu.", "Pastikan titik temu kendaraan tidak berada di area yang dilarang berhenti atau parkir."]
   },
@@ -16,7 +16,7 @@ const regionGuides = {
     summary: "Wilayah tujuan dapat berupa pusat kabupaten/kota, kecamatan, kawasan permukiman, maupun area wisata. Penentuan alamat rinci penting karena jarak antarkecamatan dan akses jalan dapat berbeda.",
     checks: ["Lengkapi nama kabupaten/kota, kecamatan, desa/kelurahan, serta patokan lokasi.", "Sampaikan kondisi akses jalan dan apakah kendaraan harus masuk hingga alamat atau bertemu di titik tertentu.", "Konfirmasikan waktu keberangkatan, titik istirahat, dan kebutuhan perjalanan pulang."]
   },
-  "DI Yogyakarta": {
+  "Daerah Istimewa Yogyakarta": {
     summary: "Area tujuan mencakup pusat kota, kawasan pendidikan, permukiman, dan wilayah wisata. Detail lokasi membantu menghindari salah titik antar, terutama pada kawasan dengan akses terbatas.",
     checks: ["Cantumkan nama kampus, hotel, objek wisata, jalan, atau titik temu secara spesifik.", "Periksa aturan akses kendaraan dan lokasi berhenti di kawasan ramai atau wisata.", "Sampaikan rencana singgah dan durasi kunjungan jika perjalanan mencakup beberapa lokasi."]
   },
