@@ -297,3 +297,120 @@ body{background:#fff;color:var(--ink)}
  .ota-search-wrap{padding:20px 15px}
 }
 @media(prefers-reduced-motion:reduce){.slide,.slide-photo{transition:none;animation:none}}
+
+
+/* Shakira-inspired visual direction: turquoise travel poster, rounded cards and soft shadows.
+   Brand assets and copy remain original to Mitra Abadi Transport. */
+:root{--paper:#fff;--surface:#fff;--ink:#172a2b;--muted:#657c7c;--line:#dcebea;--accent:#168b8a;--accent-dark:#087477;--night:#075f64;--lime:#c7f1e6;--display:Manrope,'DM Sans',sans-serif}
+body{background:#fff;color:var(--ink)}
+.ota-topline{display:none}
+.site-header{height:92px;padding:0 max(4vw,22px);background:#fff;border:0;box-shadow:0 5px 24px #075f6410}
+.site-header .brand img{width:225px;max-height:64px}
+.nav .nav-cta{background:#168b8a;border-radius:28px}
+.menu-toggle{border:0;color:#168b8a;font-size:30px;padding:6px;background:transparent}
+.hero,.route-hero{background:linear-gradient(115deg,#087c82 0%,#14aaa2 63%,#8de5d1 100%)}
+.home-slider{background:#0b9995}
+.slider-track{min-height:390px}
+.slide{min-height:390px;padding:36px max(5vw,24px) 48px;background:linear-gradient(115deg,#087c82 0%,#14aaa2 63%,#8de5d1 100%)}
+.slide:before{background:repeating-linear-gradient(135deg,transparent 0 54px,#ffffff0b 55px 56px),linear-gradient(90deg,#003f4318,transparent)}
+.slide-copy{max-width:600px}
+.slide-kicker{font-size:10px;letter-spacing:.12em}
+.slide-copy>p{margin:13px 0 8px;font-size:clamp(12px,1.4vw,16px)}
+.slide-copy h1,.slide-copy h2{font-size:clamp(30px,4.6vw,58px);letter-spacing:-.04em}
+.slide-actions a{border-radius:24px}
+.slide-art{min-height:285px}
+.slide-orbit{width:min(27vw,310px);border:7px solid #fff;box-shadow:0 14px 45px #004b4c38}
+.slide-photo{height:250px;width:min(100%,480px);background-size:contain;filter:drop-shadow(0 20px 16px #00484945)}
+.slide-stamp{width:90px;height:90px;border-color:#baf8e9}
+.slider-controls{bottom:13px}
+.ota-search-wrap{max-width:100%;margin:0;padding:60px max(5vw,24px) 65px;background:linear-gradient(180deg,#f5fbfa,#eaf7f5)}
+.ota-search-card{max-width:1180px;margin:auto;padding:46px clamp(24px,6vw,64px);border:0;border-radius:28px;background:linear-gradient(125deg,#268f8c,#78b8ad);box-shadow:0 22px 65px #168b8a20;color:#fff}
+.ota-tabs{border-color:#ffffff45}
+.ota-tabs a,.ota-tabs span{color:#e8fffb}
+.ota-tabs .active{color:#fff}
+.ota-search-form label{border:0;border-bottom:1px solid #ffffffa0;background:#ffffff14;border-radius:10px 10px 0 0}
+.ota-search-form label small{color:#e1fffa}
+.ota-search-form input,.ota-search-form select{color:#fff}
+.ota-search-form input::placeholder{color:#e0f7f2}
+.ota-search-form button{border-radius:24px;background:#fff;color:#087d80}
+.ota-search-note{color:#e6fffa}
+.section,.route-section,.tour-section,.fleet-section,.process-section,.faq-section{padding:82px max(5vw,24px);background:#fff}
+.section-heading{margin:0 auto 38px;text-align:center}
+.section-heading .eyebrow{color:#168b8a}
+.section-heading h2{color:#172a2b;font-size:clamp(30px,4vw,44px)}
+.service-grid,.benefit-grid{gap:18px;border:0}
+.service-card,.benefit-card{min-height:210px;padding:24px;border:1px solid #e1efed;border-radius:22px;background:#fff;box-shadow:0 9px 28px #075f640c}
+.service-card:hover,.benefit-card:hover{background:#f3fbf9;transform:translateY(-4px)}
+.service-icon,.benefit-icon{color:#168b8a}
+.popular-card,.tour-card{border-radius:22px;box-shadow:0 12px 30px #075f6418}
+.popular-card img,.tour-photo img{filter:none;opacity:.88}
+.tour-section{background:#eff8f6}
+.tour-card{overflow:hidden;border-radius:22px;box-shadow:0 10px 28px #075f6412}
+.tour-photo{height:210px}
+.tour-copy{padding:22px}
+.route-section{background:linear-gradient(135deg,#075f64,#087f80);color:#fff}
+.origin-panel{border-radius:22px;background:#bdeee1}
+.destination-panel{border:1px solid #ffffff28;border-radius:22px;background:#ffffff12}
+.destination-tags span{border-radius:20px}
+.fleet-card{border:1px solid #dfedeb;border-radius:22px;box-shadow:0 10px 30px #075f6410}
+.fleet-card>img{filter:none;height:205px}
+.process-grid article,.booking-form,.route-map-panel,.route-estimator,.contact-card{border:1px solid #dfedeb;border-radius:20px;box-shadow:0 8px 25px #075f640c}
+.cta-section{background:linear-gradient(120deg,#087d80,#24b4a5);border-radius:28px;margin:24px;overflow:hidden}
+.footer{background:#075f64}
+.page-toc details{border-radius:16px;border:1px solid #dcebea;border-left:4px solid #168b8a}
+.mobile-bottom-nav{box-shadow:0 -6px 24px #075f6410}
+.mobile-bottom-nav a.active,.mobile-bottom-nav .nav-feature{color:#168b8a}
+.whatsapp-float{position:fixed;z-index:60;right:18px;bottom:86px;display:flex;align-items:center;gap:10px;padding:10px 15px;border:2px solid #fff;border-radius:30px;background:#19b99a;color:#fff;font-size:11px;font-weight:900;box-shadow:0 8px 25px #075f6438;animation:waPulse 2.8s ease-in-out infinite}
+.whatsapp-float:before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff35}
+@keyframes waPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.reveal{transition:opacity .65s ease,transform .65s ease}
+@media(max-width:680px){
+ .site-header{height:68px;padding:0 18px}
+ .site-header .brand img{width:180px}
+ .nav{top:68px;background:#fff}
+ .menu-toggle{display:block;font-size:28px}
+ .slider-track{min-height:310px}
+ .slide{grid-template-columns:1.05fr .95fr;min-height:310px;padding:25px 17px 42px;gap:2px}
+ .slide-copy{align-self:center;min-width:0}
+ .slide-kicker{font-size:7px;letter-spacing:.08em}
+ .slide-copy>p{margin:9px 0 5px;font-size:9px;line-height:1.5}
+ .slide-copy h1,.slide-copy h2{font-size:clamp(20px,6.1vw,34px);line-height:1.05;margin:0 0 10px;letter-spacing:-.04em}
+ .slide-actions{gap:5px}
+ .slide-actions a{padding:8px 9px;font-size:8px;gap:4px}
+ .slide-art{min-height:185px;margin:0;align-self:center}
+ .slide-orbit{width:clamp(115px,38vw,190px);border-width:5px}
+ .slide-photo{height:150px;width:100%;background-size:contain}
+ .slide-stamp{width:55px;height:55px;left:-2%;top:0;font-size:7px;border-width:3px}
+ .slide-caption{font-size:6px;right:-2px;bottom:0;padding:5px 7px}
+ .slide-number{left:18px;bottom:10px;font-size:8px}
+ .slider-controls{right:15px;bottom:8px}
+ .slider-arrows button{width:23px;height:23px;font-size:16px}
+ .slider-dots button{width:6px;height:6px}
+ .slider-dots button.active{width:18px}
+ .slider-auto-label{display:none}
+ .ota-search-wrap{padding:34px 16px 42px}
+ .ota-search-card{padding:26px 20px;border-radius:22px}
+ .ota-search-form{grid-template-columns:1fr 1fr}
+ .ota-search-form label{padding:9px 8px}
+ .ota-search-form button{grid-column:1/-1}
+ .ota-tabs{gap:10px}
+ .ota-tabs a,.ota-tabs span{font-size:8px}
+ .section,.route-section,.tour-section,.fleet-section,.process-section,.faq-section{padding:58px 18px}
+ .section-heading{margin-bottom:28px}
+ .service-grid,.benefit-grid,.popular-grid,.tour-grid,.fleet-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .service-card,.benefit-card{padding:16px;min-height:175px;border-radius:17px}
+ .service-card h3{font-size:13px}
+ .service-card p,.benefit-card p{font-size:10px}
+ .popular-card{min-height:210px;border-radius:16px}
+ .tour-card,.fleet-card{border-radius:17px}
+ .tour-photo{height:145px}
+ .tour-copy{padding:14px}
+ .tour-copy h3{font-size:13px}
+ .tour-copy p{font-size:10px;min-height:0}
+ .route-groups{grid-template-columns:1fr}
+ .cta-section{margin:12px;padding:42px 22px;border-radius:20px}
+ .whatsapp-float{right:12px;bottom:76px;padding:9px 12px;font-size:9px}
+ .mobile-bottom-nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.slide-copy h1,.slide-copy h2{font-size:20px}.slide-actions a{font-size:7px;padding:7px}.service-grid,.benefit-grid,.popular-grid,.tour-grid,.fleet-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}.reveal{transition:none}}
