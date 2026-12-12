@@ -805,3 +805,5 @@ body{background:#fbfaf7;color:#172b28}
 @keyframes luxGlow{0%,100%{box-shadow:0 0 0 0 #c6a66b22}50%{box-shadow:0 0 0 9px #c6a66b00}}
 .nav .nav-cta,.slide-actions a:first-child{animation:luxGlow 4.5s ease-in-out infinite}
 @media(max-width:760px){.home-slider{padding:8px 10px}.slider-track{border-radius:20px}.slide:before{background:linear-gradient(180deg,#09231f66 0%,#09231fef 68%),var(--slide-image) center top/cover no-repeat}.slide-art{min-height:180px}.slide-photo{max-width:72%;height:145px}.route-hero{background-position:60% center}.booking-section:before{height:155px}}
+
+body{padding-bottom:0!important}
