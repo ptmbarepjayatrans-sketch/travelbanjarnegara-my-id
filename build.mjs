@@ -308,6 +308,12 @@ for (const origin of origins) {
     makeRoutePage(destination, origin, "Jawa Tengah");
   }
 }
+for (const [routeSlug,route] of Object.entries(routeIndex)) {
+  const reverse = routeIndex[route.reverseSlug];
+  if (!reverse || reverse.from !== route.to || reverse.to !== route.from || reverse.reverseSlug !== routeSlug) {
+    throw new Error("Missing or asymmetric reverse route: " + routeSlug);
+  }
+}
 fs.writeFileSync(path.join(out,"assets","route-index.json"),JSON.stringify(routeIndex));
 fs.writeFileSync(path.join(out,"assets","route-template-meta.json"),JSON.stringify(routeTemplateMeta));
 const hubUrls = [];
@@ -444,4 +450,22 @@ if (new Set(routeUrls).size !== routeUrls.length) throw new Error("Duplicate rou
 if (new Set(urls).size !== urls.length) throw new Error("Duplicate sitemap URLs detected.");
 fs.writeFileSync(path.join(out,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(out,"robots.txt"),`User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
+fs.writeFileSync(path.join(out,"_headers"),`/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/_route-template.html
+  X-Robots-Tag: noindex, nofollow
+
+/assets/route-index.json
+  X-Robots-Tag: noindex, nofollow
+
+/assets/route-template-meta.json
+  X-Robots-Tag: noindex, nofollow
+
+/assets/indonesia-regions.json
+  X-Robots-Tag: noindex, nofollow
+`);
 console.log(`Built ${urls.length} indexable URLs into dist/.`);
