@@ -297,7 +297,7 @@ const makeRoutePage = (from, to, province) => {
     .replaceAll(slug(to+"-ke-"+from), "__REVERSE_SLUG__");
   const templateTitle = title.replaceAll(from, "__FROM__").replaceAll(to, "__TO__");
   const templateDescription = description.replaceAll(from, "__FROM__").replaceAll(to, "__TO__").replaceAll(province, "__PROVINCE__");
-  fs.writeFileSync(path.join(out,"_route-template.html"),page({title:templateTitle,description:templateDescription,canonical:domain+"/rute/__ROUTE_SLUG__/",body:templateBody}));
+  fs.writeFileSync(path.join(out,"_route-template.html"),page({title:templateTitle,description:templateDescription,canonical:domain+"/rute/__ROUTE_SLUG__/",body:templateBody,robots:"noindex,nofollow"}));
 };
 for (const origin of origins) {
   for (const [destination,province,districtParent] of routeDestinations) {
