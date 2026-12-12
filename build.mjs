@@ -167,7 +167,7 @@ function page({title,description,canonical,body,robots="index,follow"}) {
 <meta name="robots" content="${robots}"><link rel="canonical" href="${canonical}">
 <meta name="theme-color" content="#168b8a"><meta name="author" content="PT MBAREP JAYA TRANS"><meta property="og:locale" content="id_ID"><meta property="og:type" content="website"><meta property="og:site_name" content="${brand}">
 <meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}">
-<link rel="icon" href="/assets/central-java.jpg" type="image/jpeg"><link rel="apple-touch-icon" href="/assets/central-java.jpg"><link rel="stylesheet" href="${css}">
+<link rel="icon" href="${media.central}" type="image/jpeg"><link rel="apple-touch-icon" href="${media.central}"><link rel="stylesheet" href="${css}">
 <script defer src="${js}"></script>
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"TravelAgency","name":brand,"legalName":"PT MBAREP JAYA TRANS","url":domain,"email":"info@mitraabadi.biz.id","telephone":"+62882019270163","description":"Layanan konsultasi travel pulang-pergi, carter kendaraan, rental mobil, dan transportasi wisata dengan pilihan rute di Jabodetabek, Pulau Jawa, dan Bali.","address":{"@type":"PostalAddress","streetAddress":"Berta Kalibangkang RT 04/01, Susukan","addressLocality":"Banjarnegara","addressRegion":"Jawa Tengah","postalCode":"53475","addressCountry":"ID"},"areaServed":["Jabodetabek","Banten","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Bali"]})}</script>
 </head><body>
