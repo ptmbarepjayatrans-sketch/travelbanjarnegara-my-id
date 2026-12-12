@@ -259,3 +259,28 @@ document.addEventListener("click", async (event) => {
     button.textContent = "Tekan lama untuk menyalin";
   }
 });
+
+
+/* Accessible rotating homepage poster slider */
+const slides=[...document.querySelectorAll(".home-slider .slide")];
+if(slides.length){
+ let active=0, timer=null;
+ const dots=[...document.querySelectorAll("[data-slide-to]")];
+ const show=index=>{
+   active=(index+slides.length)%slides.length;
+   slides.forEach((slide,i)=>slide.classList.toggle("is-active",i===active));
+   dots.forEach((dot,i)=>{dot.classList.toggle("active",i===active);dot.setAttribute("aria-current",i===active?"true":"false")});
+ };
+ const stop=()=>{if(timer)window.clearInterval(timer);timer=null};
+ const start=()=>{stop();if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=window.setInterval(()=>show(active+1),6000)};
+ dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
+ document.querySelector("[data-slide-prev]")?.addEventListener("click",()=>{show(active-1);start()});
+ document.querySelector("[data-slide-next]")?.addEventListener("click",()=>{show(active+1);start()});
+ const slider=document.querySelector(".home-slider");
+ slider?.addEventListener("mouseenter",stop);
+ slider?.addEventListener("mouseleave",start);
+ slider?.addEventListener("focusin",stop);
+ slider?.addEventListener("focusout",start);
+ document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+ show(0);start();
+}
