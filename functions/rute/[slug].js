@@ -86,8 +86,13 @@ export async function onRequest(context) {
     }
   };
   const safeSchema = JSON.stringify(schema).replace(/</g, "\\u003c");
-  const enrichedHtml = html.replace("</section><section class=\\"route-faq-section section\\">", "</section><section class=\\"route-faq-section section\\">")
-    .replace("</head>", '<script type="application/ld+json">' + safeSchema + '</script></head>');
+  const contextStart = html.indexOf('<section class="section route-local-context" id="panduan-wilayah">');
+  const contextEnd = contextStart >= 0 ? html.indexOf("</section>", contextStart) + 10 : -1;
+  if (contextStart < 0 || contextEnd <= contextStart) {
+    return new Response("Template panduan rute tidak lengkap.", { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+  const htmlWithContext = html.slice(0, contextStart) + buildRouteContext(route) + html.slice(contextEnd);
+  const enrichedHtml = htmlWithContext.replace("</head>", '<script type="application/ld+json">' + safeSchema + '</script></head>');
   return new Response(enrichedHtml, {
     status: 200,
     headers: {
