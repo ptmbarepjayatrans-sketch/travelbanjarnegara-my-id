@@ -44,7 +44,7 @@ jobs:
           if(!routeTemplate.includes('route-local-context')) throw new Error('Route-specific guidance missing');
           if(routeTemplate.includes('page-toc')||fs.readFileSync(path.join(root,'index.html'),'utf8').includes('page-toc')) throw new Error('Table of contents must be removed from all pages');
           const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-          if(!home.includes('route-showcase')||!home.includes('route-map-visual')||!home.includes('banjarnegara-ke-jakarta')) throw new Error('Premium route showcase missing from homepage');
+          if(!home.includes('route-showcase')||!home.includes('route-map-visual')||!home.includes('banjarnegara-ke-kota-administrasi-jakarta-pusat')) throw new Error('Premium route showcase missing from homepage');
           if(!routeTemplate.includes('name="robots" content="noindex,nofollow"')) throw new Error('Internal route template must be noindex');
           if(Object.values(routeIndex).some(r=>!r.province||!r.fromType||!r.toType)) throw new Error('Route records missing region metadata');
           const {onRequest}=await import('./functions/rute/[slug].js');
