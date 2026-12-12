@@ -59,7 +59,6 @@ const media = {
   west: "https://www.indonesia.travel/contentassets/a0592e3f2b9e42c9945d8a5cecfa51cb/west-java3.jpg",
   bali: "https://www.indonesia.travel/contentassets/69618939055341c09d8be3d22090361c/bali.webp",
   tanahlot: "https://gezeyenler.com/uploads/post/9019bb5afd2b1bc433943d6e60003cbf.jpg?v=1579421823",
-  transfer: "https://wientransfer.com/img/uploads/vienna-airport-to-bratislava-5-reasons-to-book-a-private-airpor.png",
   coachInterior: "https://sewamobilmurahbali.com/wp-content/uploads/luxury-bus-interior.jpg",
   coachExterior: "https://www.newarmada.co.id/storage/product/product_detail_galleries/01HPNS1Y2PHT5H3NH8W947CMH6.jpg",
   hiaceReference: "https://sinartaxi.com/assets/Toyota-Hiace-Commuter.png"
