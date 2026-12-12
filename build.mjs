@@ -69,6 +69,15 @@ const media = {
   coachExterior: "https://ik.imagekit.io/tvlk/image/imageResource/2024/09/04/1725434151333-00a64651065130fa3ea672e9bc454530.jpeg?tr=dpr-3",
   coachInterior: "https://melalibalitransport.com/images/cars/hiace-commuter/3.jpg"
 };
+const routePhotoFor = region => {
+  const value=String(region||"").toLowerCase();
+  if(value.includes("jakarta")||value.includes("banten")) return media.jakarta;
+  if(value.includes("barat")) return media.bandung;
+  if(value.includes("yogyakarta")) return media.yogyakarta;
+  if(value.includes("timur")) return media.east;
+  if(value.includes("bali")) return media.bali;
+  return media.central;
+};
 const tourCatalog = {
   "DKI Jakarta": [
     ["Wisata Kota Tua & Monas","Kawasan Kota Tua, Monas, dan ikon ibu kota.",media.jakarta,"Jelajah kota"],
@@ -290,7 +299,7 @@ const makeRoutePage = (from, to, province) => {
   const description = "Informasi rute perjalanan pulang-pergi (PP) "+from+" dan "+to+", "+province+". Lihat peta rute, estimasi jarak jalan, kalkulator biaya perjalanan, pilihan armada, dan konsultasi Mitra Abadi Transport.";
   const whatsapp = encodeURIComponent("Halo Mitra Abadi Transport, saya ingin konsultasi perjalanan PP "+from+" ↔ "+to+". Mohon konfirmasi jarak, titik jemput/antar, jadwal, pilihan armada, dan penawaran final.");
   const body = [
-    '<section class="route-hero"><a class="back-link" href="/#rute">← Kembali ke jaringan rute</a><span class="eyebrow">RUTE PERJALANAN PULANG-PERGI · JAWA & BALI</span><h1>Travel PP <em>'+escapeHtml(from)+' ↔ '+escapeHtml(to)+'</em></h1><p>Rencanakan perjalanan dua arah antara '+escapeHtml(from)+' dan '+escapeHtml(to)+'. Anda dapat memulai dari salah satu wilayah, menentukan tanggal pergi dan pulang, lalu meminta konfirmasi layanan dari Mitra Abadi Transport.</p><div class="route-hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163?text='+whatsapp+'" target="_blank" rel="noopener">Konsultasi rute ini ↗</a><a class="btn btn-ghost" href="/rute/'+slug(to+"-ke-"+from)+'/">Lihat halaman arah sebaliknya</a></div><div class="route-hero-proof"><span>PP dua arah</span><span>Peta rute jalan</span><span>Estimasi per penumpang</span></div></section>',
+    '<section class="route-hero"><img class="route-hero-photo" src="'+escapeHtml(routePhotoFor(province))+'" alt="Foto referensi destinasi '+escapeHtml(province)+'" loading="lazy"><a class="back-link" href="/#rute">← Kembali ke jaringan rute</a><span class="eyebrow">RUTE PERJALANAN PULANG-PERGI · JAWA & BALI</span><h1>Travel PP <em>'+escapeHtml(from)+' ↔ '+escapeHtml(to)+'</em></h1><p>Rencanakan perjalanan dua arah antara '+escapeHtml(from)+' dan '+escapeHtml(to)+'. Anda dapat memulai dari salah satu wilayah, menentukan tanggal pergi dan pulang, lalu meminta konfirmasi layanan dari Mitra Abadi Transport.</p><div class="route-hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163?text='+whatsapp+'" target="_blank" rel="noopener">Konsultasi rute ini ↗</a><a class="btn btn-ghost" href="/rute/'+slug(to+"-ke-"+from)+'/">Lihat halaman arah sebaliknya</a></div><div class="route-hero-proof"><span>PP dua arah</span><span>Peta rute jalan</span><span>Estimasi per penumpang</span></div></section>',
     '<section class="route-map-section section" id="peta-rute"><div class="section-heading"><span class="eyebrow">PETA & JARAK PERJALANAN</span><h2>Lihat jalur perjalanan di peta.</h2><p>Peta mencari rute jalan berdasarkan pusat wilayah asal dan tujuan. Jarak aktual dapat berubah mengikuti alamat jemput, alamat antar, kondisi jalan, dan penyeberangan.</p></div><div class="route-map-layout"><div class="route-map-panel"><div id="route-map" class="route-map" role="img" aria-label="Peta rute perjalanan dari '+escapeHtml(from)+' ke '+escapeHtml(to)+'"></div><div class="route-address-fields"><label for="route-origin-address">Alamat/titik jemput yang lebih tepat</label><input id="route-origin-address" type="text" value="'+escapeHtml(from)+'" placeholder="Contoh: nama jalan, kecamatan, kota"><label for="route-destination-address">Alamat/titik tujuan yang lebih tepat</label><input id="route-destination-address" type="text" value="'+escapeHtml(to)+'" placeholder="Contoh: nama jalan, kecamatan, kota"></div><div class="map-actions"><button type="button" class="map-calculate-btn" id="calculate-route">Tampilkan peta & hitung jarak</button><a id="open-google-maps" href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'&travelmode=driving" target="_blank" rel="noopener">Buka petunjuk Google Maps ↗</a></div><p id="route-map-status" class="map-status" aria-live="polite">Tekan tombol untuk memuat peta dan menghitung jarak jalan perkiraan.</p></div>',
     '<aside class="route-estimator" id="kalkulator-tarif"><span class="eyebrow">KALKULATOR ESTIMASI</span><h2>Perkiraan biaya perjalanan.</h2><p><strong>Tarif tetap: Rp650 per km per penumpang.</strong> Kalkulator menghitung jarak perjalanan pergi-pulang berdasarkan jalur jalan yang ditemukan pada peta.</p><label for="route-passengers">Jumlah penumpang</label><select id="route-passengers"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option><option value="6">6 orang</option><option value="7">7 orang</option><option value="8">8 orang</option><option value="9">9 orang</option><option value="10">10 orang</option><option value="11">11 orang</option><option value="12">12 orang</option><option value="13">13 orang</option><option value="14">14 orang</option><option value="15">15 orang</option><option value="16">16 orang</option><option value="20">20 orang</option><option value="25">25 orang</option><option value="30">30 orang</option><option value="40">40 orang</option><option value="50">50 orang</option></select><p class="estimate-trip-note">Perhitungan otomatis untuk perjalanan pulang-pergi (pergi dan kembali).</p><div class="estimate-distance"><span>Jarak jalan sekali arah</span><b id="route-distance">Belum dihitung</b></div><div class="estimate-result"><small>TARIF FINAL PER PENUMPANG (PP)</small><strong id="estimate-person">—</strong><small>TOTAL UNTUK <span id="estimate-count">1 penumpang</span></small><strong id="estimate-total">—</strong></div><p class="estimate-disclaimer">Tarif dasar final adalah Rp650 per km per penumpang. Nilai pada kalkulator dihitung dari jarak jalan PP yang ditemukan antara pusat wilayah, sehingga jumlah akhir mengikuti jarak alamat jemput dan antar yang sebenarnya. Tol, parkir, penyeberangan, waktu tunggu, dan kebutuhan khusus tidak termasuk tarif dasar dan diinformasikan terpisah sebelum pemesanan.</p><a class="estimate-whatsapp" id="estimate-whatsapp" href="https://wa.me/62882019270163?text='+whatsapp+'" target="_blank" rel="noopener">Kirim rincian perjalanan ↗</a></aside></div></section>',
     '<section class="section route-detail"><div class="route-detail-card"><span>RUTE PERGI</span><b>'+escapeHtml(from)+'</b><i>↔</i><span>RUTE PULANG</span><b>'+escapeHtml(to)+'</b><p class="route-card-note">Kedua arah dapat diminta dalam satu rencana perjalanan PP. Titik awal dan akhir perjalanan dapat disesuaikan setelah dikonfirmasi admin.</p></div><div class="route-detail-copy"><span class="eyebrow">INFORMASI LENGKAP RUTE</span><h2>Perjalanan dua arah yang direncanakan dengan jelas.</h2><p>Halaman ini membantu Anda memeriksa gambaran perjalanan antara '+escapeHtml(from)+' dan '+escapeHtml(to)+'. Anda bebas menentukan wilayah mana yang menjadi titik awal. Untuk layanan door-to-door, sampaikan alamat atau titik jemput dan tujuan yang lebih spesifik saat konsultasi.</p><h3>Hal yang dapat Anda konsultasikan</h3><ul><li>Tanggal dan perkiraan jam keberangkatan untuk perjalanan pergi maupun pulang.</li><li>Alamat penjemputan dan pengantaran, termasuk titik temu jika akses kendaraan terbatas.</li><li>Jumlah penumpang, ukuran bagasi, kebutuhan anak atau lansia, dan barang bawaan.</li><li>Pilihan layanan reguler, carter privat, kendaraan keluarga, Hiace, ELF, atau bus pariwisata untuk rombongan.</li><li>Kebutuhan perjalanan tambahan seperti wisata, singgah beberapa lokasi, atau perjalanan dengan durasi tertentu.</li></ul><h3>Area layanan dan akses</h3><p>Rute ini berada dalam direktori wilayah Jabodetabek, Banten, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur, dan Bali. Peta menampilkan jalur jalan perkiraan dari pusat wilayah; jangkauan penjemputan dan akses akhir tetap perlu diperiksa berdasarkan alamat sebenarnya.</p><h3>Pilihan armada</h3><p>Untuk perjalanan keluarga dan grup tersedia pilihan konsultasi kendaraan seperti Avanza, Calya, Luxio, APV, Innova Zenix/Reborn, Hiace Commuter, Hiace Premio, dan ELF Microbus. Bus pariwisata 50 seat Jetbus 5 serta medium bus terutama untuk kebutuhan wisata atau rombongan. Jenis unit, kapasitas, dan ketersediaan aktual harus dikonfirmasi sebelum pemesanan.</p><h3>Bagaimana proses pemesanan?</h3><ol><li>Isi kebutuhan perjalanan dan titik jemput/antar.</li><li>Admin memeriksa cakupan, akses, jadwal, serta ketersediaan kendaraan.</li><li>Anda menerima penawaran dan rincian ketentuan perjalanan.</li><li>Pesanan dilanjutkan setelah Anda menyetujui detail dan instruksi resmi.</li></ol><p><b>Informasi penting:</b> halaman ini bukan konfirmasi jadwal, kursi, atau kendaraan. Estimasi kalkulator bukan harga final dan dapat berubah setelah pemeriksaan alamat serta kebutuhan perjalanan.</p><a class="text-link" href="https://wa.me/62882019270163?text='+whatsapp+'" target="_blank" rel="noopener">Diskusikan kebutuhan perjalanan melalui WhatsApp ↗</a></div></section>',
@@ -501,43 +510,7 @@ const extraInfoUrls=[...extraProfileUrls,...extraServiceUrls].map(x=>domain+"/"+
 
 
 const infoUrls = [...['profil','layanan','armada','pembayaran','kontak','faq'].map(x=>domain+'/'+x+'/'),...extraInfoUrls];
-const dedupeRenderedImages = () => {
-  const seen = new Set();
-  let replaced = 0;
-  const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    const full = path.join(dir, entry.name);
-    return entry.isDirectory() ? walk(full) : (/\.html$/i.test(entry.name) ? [full] : []);
-  });
-  const htmlFiles = walk(out);
-  for (const file of htmlFiles) {
-    let html = fs.readFileSync(file, "utf8");
-    html = html.replace(/<img\b[^>]*>/gi, tag => {
-      const src = tag.match(/\bsrc="([^"]+)"/i)?.[1];
-      if (!src || /mitra-abadi-logo\.svg/i.test(src)) return tag;
-      const alt = tag.match(/\balt="([^"]*)"/i)?.[1] || "Ilustrasi perjalanan";
-      if (src.includes("travelbanjarnegara.biz.id") || seen.has(src)) {
-        replaced++;
-        return "<div class=\"unique-visual-placeholder\" role=\"img\" aria-label=\"" + escapeHtml(alt) + "\"><span>" + escapeHtml(alt) + "</span></div>";
-      }
-      seen.add(src);
-      return tag;
-    });
-    fs.writeFileSync(file, html);
-  }
-  const remaining = new Set();
-  for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, "utf8");
-    for (const match of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)) {
-      const src = match[1];
-      if (/mitra-abadi-logo\.svg/i.test(src)) continue;
-      if (remaining.has(src)) throw new Error("Duplicate image source remains: " + src);
-      remaining.add(src);
-    }
-  }
-  console.log("Unique image audit:", { htmlFiles: htmlFiles.length, uniqueImages: remaining.size, duplicateOrLegacyImagesReplaced: replaced });
-};
 const urls = [domain+"/",domain+"/kebijakan-privasi/",...infoUrls,...hubUrls,...routeUrls];
-dedupeRenderedImages();
 if (new Set(routeUrls).size !== routeUrls.length) throw new Error("Duplicate route URLs detected.");
 if (new Set(urls).size !== urls.length) throw new Error("Duplicate sitemap URLs detected.");
 fs.writeFileSync(path.join(out,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
