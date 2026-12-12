@@ -140,20 +140,21 @@ const tourSection = (region, from, to) => {
 const withContents = (html) => {
   const used = new Set();
   const entries = [];
-  const content = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
+  const content = html.replace(/<(h2|h3|summary)([^>]*)>([\s\S]*?)<\/\1>/gi, (match, tag, attrs, inner) => {
     const label = inner.replace(/<[^>]*>/g, " ").replace(/&[^;]+;/g, " ").replace(/\s+/g, " ").trim();
     if (!label) return match;
     let id = "bagian-" + slug(label);
     if (used.has(id)) id += "-" + (entries.length + 1);
     used.add(id);
-    entries.push({ id, label });
-    return "<h2" + attrs.replace(/\s+id=(["']).*?\1/i, "") + " id=\"" + id + "\">" + inner + "</h2>";
+    entries.push({ id, label, tag: tag.toLowerCase() });
+    return "<" + tag + attrs.replace(/\s+id=(["']).*?\1/i, "") + " id=\"" + id + "\">" + inner + "</" + tag + ">";
   });
-  if (entries.length < 2) return content;
-  const nav = "<nav class=\"page-toc\" aria-label=\"Daftar isi\"><details open><summary>Daftar isi halaman <span>" + entries.length + " bagian</span></summary><ol>" + entries.map(item => "<li><a href=\"#" + item.id + "\">" + escapeHtml(item.label) + "</a></li>").join("") + "</ol></details></nav>";
+  if (!entries.length) return content;
+  const nav = "<nav class=\"page-toc\" aria-label=\"Daftar isi\"><details open><summary>Daftar isi halaman <span>" + entries.length + " bagian</span></summary><ol>" + entries.map(item => "<li class=\"toc-" + item.tag + "\"><a href=\"#" + item.id + "\">" + escapeHtml(item.label) + "</a></li>").join("") + "</ol></details></nav>";
   const firstEnd = content.indexOf("</section>");
   return firstEnd >= 0 ? content.slice(0, firstEnd + 10) + nav + content.slice(firstEnd + 10) : nav + content;
 };
+
 function page({title,description,canonical,body,robots="index,follow"}) {
   return `<!doctype html>
 <html lang="id">
