@@ -223,3 +223,77 @@ main{min-height:65vh}
 .corporate-directory-grid i{position:absolute;right:17px;top:18px;font-style:normal;color:var(--accent)}
 @media(max-width:680px){.corporate-directory-grid{grid-template-columns:1fr 1fr}.corporate-directory-grid a{min-height:100px;padding:15px 34px 15px 13px}.corporate-directory-grid b{font-size:11px}}
 @media(max-width:420px){.corporate-directory-grid{grid-template-columns:1fr}}
+
+
+/* Mitra Abadi Transport — turquoise travel showcase redesign */
+:root{--paper:#fff;--surface:#fff;--ink:#172b31;--muted:#63777b;--line:#dcebea;--accent:#168b8a;--accent-dark:#0d686b;--night:#087d80;--lime:#b9f0e6;--display:Manrope,'DM Sans',sans-serif}
+body{background:#fff;color:var(--ink)}
+.ota-topline{background:#087d80;color:#e7ffff}
+.ota-topline a{color:#fff}
+.site-header{height:82px;background:#fff;border-bottom:1px solid #e7f0ef;box-shadow:0 3px 20px #07585a0b}
+.nav .nav-cta{background:#168b8a;border-radius:28px}
+.menu-toggle{color:#168b8a;border-color:#d5e9e7;border-radius:10px}
+.hero{background:#087d80}
+.home-slider{position:relative;overflow:hidden;background:#078b8a;color:#fff}
+.slider-track{position:relative;min-height:440px}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:20px;min-height:440px;padding:54px max(6vw,24px) 62px;opacity:0;visibility:hidden;transform:translateX(2%);transition:opacity .65s ease,transform .8s ease,visibility .65s;background:linear-gradient(115deg,#087b80 0%,#14a9a0 64%,#7ce2cc 100%)}
+.slide.is-active{position:relative;opacity:1;visibility:visible;transform:translateX(0)}
+.slide:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 54px,#ffffff0b 55px 56px);pointer-events:none}
+.slide-copy{position:relative;z-index:2;max-width:650px}
+.slide-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#d4fff4}
+.slide-copy>p{margin:22px 0 9px;font-size:clamp(13px,1.5vw,18px);font-weight:600;color:#e6fffa}
+.slide-copy h1,.slide-copy h2{margin:0 0 24px;font:800 clamp(34px,5.3vw,66px)/1.02 var(--display);letter-spacing:-.055em;text-shadow:0 3px 15px #004e5030}
+.slide-copy h1 em,.slide-copy h2 em{display:block;color:#d2fff1;font-style:normal}
+.slide-actions{display:flex;gap:10px;flex-wrap:wrap}
+.slide-actions a{display:inline-flex;align-items:center;gap:15px;padding:12px 16px;background:#fff;color:#087d80;border-radius:30px;font-size:11px;font-weight:800;box-shadow:0 8px 22px #004f5030}
+.slide-actions a+ a{background:#ffffff1a;color:#fff;border:1px solid #ffffff8c;box-shadow:none}
+.slide-art{position:relative;min-height:310px;display:grid;place-items:center}
+.slide-orbit{position:absolute;width:min(29vw,330px);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#d4fff4,#ffffff);border:8px solid #ffffffd9;box-shadow:0 12px 45px #004b4c38}
+.slide-photo{position:relative;z-index:1;width:min(100%,500px);height:260px;background-image:var(--slide-image);background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 18px 14px #00484955);animation:vehicleFloat 5s ease-in-out infinite}
+.slide-stamp{position:absolute;z-index:3;left:2%;top:8%;display:grid;place-items:center;width:94px;height:94px;border-radius:50%;background:#fff;color:#087d80;border:4px solid #baf8e9;text-align:center;font-size:10px;font-weight:900;line-height:1.3;box-shadow:0 8px 22px #005a5a30}
+.slide-caption{position:absolute;z-index:3;right:0;bottom:0;padding:9px 13px;border-radius:20px;background:#ffffffd9;color:#087d80;font-size:9px;font-weight:800}
+.slide-number{position:absolute;left:max(6vw,24px);bottom:18px;font-size:10px;letter-spacing:.16em;color:#d5fff6}
+.slider-controls{position:absolute;z-index:5;right:max(6vw,24px);bottom:17px;display:flex;align-items:center;gap:14px}
+.slider-dots,.slider-arrows{display:flex;align-items:center;gap:7px}
+.slider-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff70;cursor:pointer}
+.slider-dots button.active{width:25px;border-radius:8px;background:#fff}
+.slider-arrows button{width:29px;height:29px;border:1px solid #ffffff90;border-radius:50%;background:#ffffff18;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.slider-auto-label{font-size:8px;letter-spacing:.12em;color:#d8fff7}
+.ota-search-wrap{margin:0 auto 24px;padding-top:28px}
+.ota-search-card{border-radius:22px;border:1px solid #dcebea;box-shadow:0 18px 50px #0b747412}
+.ota-search-form button{border-radius:30px;background:#168b8a}
+.section,.route-section,.tour-section,.fleet-section,.process-section,.faq-section{background:#fff}
+.section-heading h2,.split-section h2,.cta-section h2{color:#142f34}
+.eyebrow{color:#168b8a}
+.trust-strip{background:#e3f8f4;color:#087d80}
+.service-grid,.benefit-grid{border-color:#e0efed}
+.service-card,.benefit-card{border-color:#e0efed;border-radius:0}
+.service-card:hover,.benefit-card:hover{background:#f1fbf9}
+.popular-card,.tour-card{border-radius:18px}
+.popular-card img,.tour-photo img{filter:none}
+.fleet-card,.booking-form,.faq-list details{border-radius:16px}
+.cta-section{background:linear-gradient(120deg,#087d80,#29b5a7)}
+.mobile-bottom-nav{background:#fff;border-top:1px solid #dcebea}
+.mobile-bottom-nav a.active,.mobile-bottom-nav .nav-feature{color:#168b8a}
+.footer{background:#075f63;color:#eafffa}
+.footer a{color:#eafffa}
+@keyframes vehicleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:760px){
+ .site-header{height:72px;padding:0 20px}
+ .site-header .brand img{width:185px}
+ .slide{grid-template-columns:1fr;min-height:520px;padding:45px 25px 74px;gap:0}
+ .slider-track{min-height:520px}
+ .slide-copy{align-self:start}
+ .slide-copy>p{margin-top:15px}
+ .slide-copy h1,.slide-copy h2{font-size:clamp(35px,9vw,52px);margin-bottom:12px}
+ .slide-art{min-height:210px;margin-top:-3px}
+ .slide-orbit{width:205px}
+ .slide-photo{height:190px;width:100%}
+ .slide-stamp{width:74px;height:74px;font-size:8px;left:0;top:2%}
+ .slide-caption{right:0;bottom:-5px;font-size:8px}
+ .slide-number{bottom:16px;left:25px}
+ .slider-controls{right:22px;bottom:12px;gap:8px}
+ .slider-auto-label{display:none}
+ .ota-search-wrap{padding:20px 15px}
+}
+@media(prefers-reduced-motion:reduce){.slide,.slide-photo{transition:none;animation:none}}
