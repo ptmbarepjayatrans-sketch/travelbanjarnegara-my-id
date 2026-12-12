@@ -213,7 +213,7 @@ if(routeMapElement){
       routeDistanceKm=route.distance/1000;
       if(window.routePolyline)mapInstance.removeLayer(window.routePolyline);
       if(window.routeMarkers)window.routeMarkers.forEach(marker=>mapInstance.removeLayer(marker));
-      window.routePolyline=L.geoJSON(route.geometry,{style:{color:"#0b6fae",weight:6,opacity:.88}}).addTo(mapInstance);
+      window.routePolyline=L.geoJSON(route.geometry,{style:{color:"#0b6fae",weight:6,opacity:.88,renderer:L.canvas()}}).addTo(mapInstance);
       window.routeMarkers=[
         L.marker([origin.lat,origin.lon]).addTo(mapInstance).bindPopup("Asal: "+routeFrom),
         L.marker([destination.lat,destination.lon]).addTo(mapInstance).bindPopup("Tujuan: "+routeTo)
