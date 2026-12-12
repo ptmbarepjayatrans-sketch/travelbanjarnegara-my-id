@@ -414,3 +414,39 @@ body{background:#fff;color:var(--ink)}
 }
 @media(max-width:380px){.slide-copy h1,.slide-copy h2{font-size:20px}.slide-actions a{font-size:7px;padding:7px}.service-grid,.benefit-grid,.popular-grid,.tour-grid,.fleet-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}.reveal{transition:none}}
+
+
+/* Animated editorial poster rail, inspired by the supplied travel-site layout. */
+.service-poster-slider{padding:76px max(5vw,24px) 58px;background:linear-gradient(180deg,#f0faf8,#fff)}
+.poster-slider-head{max-width:1180px;margin:0 auto 26px}
+.poster-slider-head .eyebrow{color:#168b8a;font-size:10px;font-weight:900;letter-spacing:.18em}
+.poster-slider-head h2{margin:10px 0;color:#173536;font-size:clamp(28px,4vw,42px);letter-spacing:-.045em}
+.poster-slider-head p{margin:0;color:#648080;font-size:14px}
+.poster-viewport{max-width:1180px;margin:auto;overflow:hidden;border-radius:24px}
+.poster-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 9px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 10px;scroll-behavior:smooth}
+.poster-track::-webkit-scrollbar{display:none}
+.service-poster{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:265px;padding:30px 34px;overflow:hidden;border-radius:24px;color:#fff;scroll-snap-align:start;box-shadow:0 14px 35px #075f641c}
+.poster-travel{background:linear-gradient(125deg,#08767d,#17aaa0 65%,#86e1ca)}
+.poster-charter{background:linear-gradient(125deg,#075e69,#138c92 62%,#65c8b7)}
+.poster-fleet{background:linear-gradient(125deg,#0d7778,#3ab9a8 60%,#b2e8cf)}
+.poster-tour{background:linear-gradient(125deg,#08666b,#239c91 58%,#8bd7bd)}
+.poster-tag{position:relative;z-index:2;font-size:9px;font-weight:900;letter-spacing:.16em;color:#d8fff5}
+.service-poster strong{position:relative;z-index:2;max-width:75%;margin:13px 0 8px;font-size:clamp(30px,4vw,48px);line-height:.98;letter-spacing:-.055em}
+.service-poster strong em{display:block;font-style:normal;color:#d5fff1}
+.service-poster small{position:relative;z-index:2;max-width:65%;font-size:12px;line-height:1.6;color:#effffb}
+.service-poster b{position:relative;z-index:2;margin-top:18px;font-size:10px;letter-spacing:.04em}
+.poster-orbit{position:absolute;z-index:-1;right:-7%;top:8%;width:210px;aspect-ratio:1;border:12px solid #ffffff38;border-radius:50%;background:linear-gradient(145deg,#ffffff36,#ffffff05);box-shadow:inset 0 0 0 18px #ffffff10;animation:posterOrbit 12s linear infinite}
+.poster-road{position:absolute;z-index:-1;right:8%;bottom:-42px;width:48%;height:155px;border:16px solid #ffffff24;border-bottom:0;border-radius:150px 150px 0 0;transform:rotate(-18deg)}
+.poster-slider-controls{max-width:1180px;margin:13px auto 0;display:flex;justify-content:flex-end;align-items:center;gap:12px;color:#66817f;font-size:10px;font-weight:800;letter-spacing:.12em}
+.poster-slider-controls button{width:34px;height:34px;border:1px solid #b7d9d4;border-radius:50%;background:#fff;color:#087d80;font-size:23px;line-height:1;cursor:pointer}
+@keyframes posterOrbit{to{transform:rotate(360deg)}}
+@media(max-width:680px){
+ .service-poster-slider{padding:52px 17px 40px}
+ .poster-track{grid-auto-columns:86%;gap:12px}
+ .service-poster{min-height:220px;padding:23px;border-radius:20px}
+ .service-poster strong{font-size:34px;max-width:78%}
+ .service-poster small{font-size:10px;max-width:68%}
+ .poster-orbit{width:155px;border-width:8px}
+ .poster-road{height:115px;right:0}
+}
+@media(prefers-reduced-motion:reduce){.poster-orbit{animation:none}.poster-track{scroll-behavior:auto}}
