@@ -966,3 +966,11 @@ a{transition:color .2s ease}
 .route-context-grid ul{padding-left:20px;margin:0}
 .route-context-note{margin:20px 0 0;padding:14px 18px;border-left:3px solid #b99b67;background:#f7f4ec;color:#667386;font-size:.88rem;line-height:1.7}
 @media(max-width:820px){.route-context-grid{grid-template-columns:1fr}.route-context-grid article{padding:19px}.route-local-context{padding-top:34px;padding-bottom:34px}}
+
+
+.route-hub-group{margin:26px 0;padding:24px;border:1px solid rgba(177,145,87,.2);border-radius:20px;background:#fff}
+.route-hub-group h2{margin:0 0 18px;color:#152337;font-size:1.22rem}
+.route-hub-group .route-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+.route-hub-group .route-links a{display:block;padding:11px 13px;border:1px solid #ece8df;border-radius:10px;color:#425166;text-decoration:none;font-size:.88rem;line-height:1.5;transition:background .2s,border-color .2s}
+.route-hub-group .route-links a:hover{background:#f7f4ec;border-color:#c9b184;color:#152337}
+@media(max-width:700px){.route-hub-group{padding:16px}.route-hub-group .route-links{grid-template-columns:1fr}}
