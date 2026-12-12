@@ -741,3 +741,15 @@ h1,h2,h3,h4{color:#153e38;line-height:1.15;overflow-wrap:break-word}
 }
 @media(max-width:390px){.slider-track,.slide{min-height:610px}.slide-copy h1,.slide-copy h2{font-size:34px}.ota-search-form{grid-template-columns:1fr}.ota-search-form button{grid-column:auto}.footer{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+
+/* Photo-led content pass: real editorial imagery across every major homepage section. */
+.route-map-visual{isolation:isolate}.route-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48;filter:saturate(.82)}
+.route-map-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#e8f6edaa,#d5eee4a8);z-index:0}.route-map-visual .map-grid,.route-map-visual svg,.route-map-visual .map-label,.route-map-visual .map-route-chip{z-index:1}
+.service-card{position:relative;overflow:hidden;padding:0 0 20px!important}.service-photo{display:block;width:100%;height:145px;object-fit:cover;margin:0 0 16px;filter:saturate(.9)}.service-card h3,.service-card p,.service-card .service-icon{margin-left:19px;margin-right:19px}.service-card .service-icon{display:inline-flex;margin-top:0}.service-card h3{margin-top:0}
+.process-grid article{overflow:hidden;padding:0 0 18px!important}.process-photo{width:100%;height:135px;object-fit:cover;display:block;margin-bottom:14px}.process-grid article>span,.process-grid article h3,.process-grid article p{margin-left:17px;margin-right:17px}
+.benefit-card{overflow:hidden;padding:0 0 18px!important}.benefit-photo{display:block;width:100%;height:125px;object-fit:cover;margin-bottom:14px}.benefit-card .benefit-icon,.benefit-card>b,.benefit-card>p{margin-left:17px;margin-right:17px}
+.service-poster{isolation:isolate;overflow:hidden}.service-poster:before{z-index:0}.poster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;mix-blend-mode:screen;z-index:0;transition:transform .8s,opacity .5s}.service-poster:hover .poster-image{transform:scale(1.08);opacity:.42}.service-poster>*:not(.poster-image){z-index:1;position:relative}
+.tour-photo{position:relative;overflow:hidden}.tour-photo img{display:block;width:100%;height:100%;min-height:170px;object-fit:cover}.tour-photo>span{position:absolute;left:12px;bottom:12px}.fleet-photo-card>img{width:100%;height:205px;object-fit:cover}
+.booking-section{position:relative}.booking-section:before{content:"";display:block;height:190px;margin:0 auto 28px;max-width:1300px;border-radius:22px;background:linear-gradient(90deg,#092f2bd9,#092f2b22),url("${media.transfer}") center 45%/cover no-repeat;box-shadow:0 16px 36px #123d321c}
+@media(max-width:760px){.service-photo{height:112px}.process-photo{height:110px}.benefit-photo{height:100px}.route-photo{opacity:.4}.booking-section:before{height:145px;margin-bottom:20px;border-radius:15px}}
