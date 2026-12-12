@@ -212,12 +212,7 @@ const homeBody = `
  <a class="popular-card" href="#paket-wisata"><img src="${media.east}" alt="Gunung Bromo Jawa Timur" loading="lazy"><span>JAWA TIMUR</span><b>Bromo & Malang</b><small>Petualangan dan keluarga ↗</small></a>
  <a class="popular-card" href="#paket-wisata"><img src="${media.bali}" alt="Destinasi Bali" loading="lazy"><span>BALI</span><b>Ubud & Tanah Lot</b><small>Budaya dan panorama ↗</small></a>
 </div></section>
-<section class="booking-steps section reveal"><div class="section-heading"><span class="eyebrow">CARA PEMESANAN</span><h2>Empat langkah menuju perjalanan Anda.</h2></div><div class="steps-grid">
- <article><i>01</i><b>Pilih perjalanan</b><p>Isi kota asal, tujuan, tanggal, dan jumlah penumpang.</p></article>
- <article><i>02</i><b>Konsultasi admin</b><p>Kirim kebutuhan perjalanan dan titik penjemputan.</p></article>
- <article><i>03</i><b>Terima penawaran</b><p>Periksa tarif final, armada, jadwal, dan ketentuan.</p></article>
- <article><i>04</i><b>Konfirmasi pesanan</b><p>Lanjutkan sesuai instruksi resmi setelah semua detail disepakati.</p></article>
-</div></section>
+
 
 <section class="trust-strip"><span>MITRA PERJALANAN ANDA</span><b>Antar kota</b><b>Antar provinsi</b><b>Travel PP</b><b>Carter & rental</b></section>
 <section class="section" id="layanan"><div class="section-heading"><span class="eyebrow">LAYANAN KAMI</span><h2>Satu mitra untuk berbagai kebutuhan perjalanan.</h2><p>Ceritakan kebutuhan perjalanan Anda. Tim kami akan membantu memeriksa pilihan layanan, rute, jadwal, dan estimasi biaya.</p></div>
