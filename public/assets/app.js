@@ -284,3 +284,32 @@ if(slides.length){
  document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
  show(0);start();
 }
+
+
+/* Accessible poster carousel: manual navigation plus gentle auto-advance. */
+(()=>{
+ const track=document.querySelector(".poster-track");
+ const cards=track?[...track.querySelectorAll(".service-poster")]:[];
+ const count=document.querySelector("[data-poster-count]");
+ const prev=document.querySelector("[data-poster-prev]");
+ const next=document.querySelector("[data-poster-next]");
+ if(!track||cards.length<2)return;
+ let active=0,timer=null;
+ const update=()=>{
+   const left=track.scrollLeft;
+   active=cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-track.offsetLeft-left)<Math.abs(cards[best].offsetLeft-track.offsetLeft-left)?i:best,0);
+   if(count)count.textContent=String(active+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
+ };
+ const go=step=>{active=(active+step+cards.length)%cards.length;track.scrollTo({left:cards[active].offsetLeft-track.offsetLeft,behavior:"smooth"});if(count)count.textContent=String(active+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0")};
+ const stop=()=>{if(timer)clearInterval(timer);timer=null};
+ const start=()=>{stop();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>go(1),6500)};
+ prev?.addEventListener("click",()=>{go(-1);start()});
+ next?.addEventListener("click",()=>{go(1);start()});
+ track.addEventListener("scroll",()=>{if(!timer)update()},{passive:true});
+ track.addEventListener("mouseenter",stop);
+ track.addEventListener("mouseleave",start);
+ track.addEventListener("focusin",stop);
+ track.addEventListener("focusout",start);
+ document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+ update();start();
+})();
