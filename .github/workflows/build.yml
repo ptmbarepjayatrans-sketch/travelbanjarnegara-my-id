@@ -46,7 +46,7 @@ jobs:
           const {onRequest}=await import('./functions/rute/[slug].js');
           const assetFiles={'/assets/route-index.json':'dist/assets/route-index.json','/assets/route-template-meta.json':'dist/assets/route-template-meta.json','/_route-template.html':'dist/_route-template.html'};
           const env={ASSETS:{fetch:async request=>{const file=assetFiles[new URL(request.url).pathname];return file?new Response(fs.readFileSync(file)):new Response('Not found',{status:404});}}};
-          for(const province of ['DKI Jakarta','Jawa Barat','Bali']){
+          for(const province of ['Daerah Khusus Ibukota Jakarta','Jawa Barat','Bali']){
             const [routeSlug,route]=Object.entries(routeIndex).find(([,value])=>value.province===province)||[];
             if(!routeSlug) throw new Error('Missing route test fixture for '+province);
             const response=await onRequest({request:new Request('https://travelbanjarnegara.my.id/rute/'+routeSlug+'/'),env,params:{slug:routeSlug}});
