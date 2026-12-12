@@ -272,7 +272,7 @@ if(slides.length){
    dots.forEach((dot,i)=>{dot.classList.toggle("active",i===active);dot.setAttribute("aria-current",i===active?"true":"false")});
  };
  const stop=()=>{if(timer)window.clearInterval(timer);timer=null};
- const start=()=>{stop();if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=window.setInterval(()=>show(active+1),6000)};
+ const start=()=>{stop();timer=window.setInterval(()=>show(active+1),6000)};
  dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
  document.querySelector("[data-slide-prev]")?.addEventListener("click",()=>{show(active-1);start()});
  document.querySelector("[data-slide-next]")?.addEventListener("click",()=>{show(active+1);start()});
@@ -302,7 +302,7 @@ if(slides.length){
  };
  const go=step=>{active=(active+step+cards.length)%cards.length;track.scrollTo({left:cards[active].offsetLeft-track.offsetLeft,behavior:"smooth"});if(count)count.textContent=String(active+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0")};
  const stop=()=>{if(timer)clearInterval(timer);timer=null};
- const start=()=>{stop();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>go(1),6500)};
+ const start=()=>{stop();timer=setInterval(()=>go(1),6500)};
  prev?.addEventListener("click",()=>{go(-1);start()});
  next?.addEventListener("click",()=>{go(1);start()});
  track.addEventListener("scroll",()=>{if(!timer)update()},{passive:true});
