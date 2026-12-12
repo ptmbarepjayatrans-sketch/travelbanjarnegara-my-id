@@ -45,8 +45,8 @@ fs.mkdirSync(path.join(out,"assets"),{recursive:true});
 fs.writeFileSync(path.join(out,"assets","indonesia-regions.json"),JSON.stringify(regionSearchData));
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const css = "/assets/corporate.css";
-const js = "/assets/app.js";
+const css = "/assets/corporate.css?v=20261212-3";
+const js = "/assets/app.js?v=20261212-3";
 
 const media = {
   hiace: "https://d1g6w7sntckt92.cloudfront.net/public/tam_assets/1786612658_Sticky%20HiRes.png",
