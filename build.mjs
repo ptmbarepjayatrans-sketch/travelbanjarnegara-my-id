@@ -303,9 +303,16 @@ for (const origin of origins) {
   for (const [destination,province,districtParent] of routeDestinations) {
     const normalizedDestination = destination.replace(/^Kabupaten |^Kota /,"");
     const normalizedParent = String(districtParent||"").replace(/^Kabupaten |^Kota /,"");
-    if (normalizedDestination.toLowerCase() === origin.toLowerCase() || normalizedParent.toLowerCase() === origin.toLowerCase()) continue;
+    const isOriginAlias = origins.some(item => item.toLowerCase() === normalizedDestination.toLowerCase());
+    if (isOriginAlias || normalizedParent.toLowerCase() === origin.toLowerCase()) continue;
     makeRoutePage(origin, destination, province);
     makeRoutePage(destination, origin, "Jawa Tengah");
+  }
+}
+for (let i=0;i<origins.length;i++) {
+  for (let j=i+1;j<origins.length;j++) {
+    makeRoutePage(origins[i],origins[j],"Jawa Tengah");
+    makeRoutePage(origins[j],origins[i],"Jawa Tengah");
   }
 }
 for (const [routeSlug,route] of Object.entries(routeIndex)) {
@@ -326,14 +333,16 @@ for (const origin of origins) {
   const eligibleDestinations = routeDestinations.filter(([destination,province,districtParent]) => {
     const destinationName = destination.replace(/^Kabupaten |^Kota /,"").toLowerCase();
     const parentName = String(districtParent||"").replace(/^Kabupaten |^Kota /,"").toLowerCase();
-    const otherOriginIndex = origins.findIndex(item => item.toLowerCase() === destinationName);
-    return destinationName !== origin.toLowerCase() && parentName !== origin.toLowerCase() && (otherOriginIndex < 0 || originIndex < otherOriginIndex);
+    const isOriginAlias = origins.some(item => item.toLowerCase() === destinationName);
+    return !isOriginAlias && destinationName !== origin.toLowerCase() && parentName !== origin.toLowerCase();
   });
   const grouped = new Map();
   for (const [destination,province] of eligibleDestinations) {
     if (!grouped.has(province)) grouped.set(province, []);
     grouped.get(province).push(destination);
   }
+  if (!grouped.has("Jawa Tengah")) grouped.set("Jawa Tengah", []);
+  grouped.get("Jawa Tengah").push(...origins.slice(originIndex+1));
   const links = [...grouped.entries()].map(([province,names]) => {
     const items = [...new Set(names)].map(destination => {
       const out = "/rute/"+slug(origin+"-ke-"+destination)+"/";
