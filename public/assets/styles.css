@@ -956,3 +956,13 @@ a{transition:color .2s ease}
 .page-toc li.toc-h3,.page-toc li.toc-summary{margin-left:12px}
 .page-toc li.toc-summary a{font-size:.86rem;color:#667386}
 .page-toc li.toc-summary::marker{color:#b89a68}
+
+
+.route-local-context{max-width:1180px;margin:0 auto;padding-top:52px;padding-bottom:52px}
+.route-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.route-context-grid article{padding:24px;border:1px solid rgba(177,145,87,.22);border-radius:18px;background:linear-gradient(145deg,#fff,#f8f6f0);box-shadow:0 12px 32px rgba(16,24,39,.045)}
+.route-context-grid h3{margin:0 0 12px;color:#152337;font-size:1.08rem}
+.route-context-grid p,.route-context-grid li{color:#536174;font-size:.94rem;line-height:1.75}
+.route-context-grid ul{padding-left:20px;margin:0}
+.route-context-note{margin:20px 0 0;padding:14px 18px;border-left:3px solid #b99b67;background:#f7f4ec;color:#667386;font-size:.88rem;line-height:1.7}
+@media(max-width:820px){.route-context-grid{grid-template-columns:1fr}.route-context-grid article{padding:19px}.route-local-context{padding-top:34px;padding-bottom:34px}}
