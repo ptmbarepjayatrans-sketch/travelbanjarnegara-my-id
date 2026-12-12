@@ -21,6 +21,7 @@ jobs:
         run: |
           node --check build.mjs
           node --check public/assets/app.js
+          node --check 'functions/rute/[slug].js'
       - name: Verify generated pages and sitemap
         run: |
           node --input-type=module <<'NODE'
@@ -40,6 +41,20 @@ jobs:
           const hubPages=pages.filter(f=>f.includes(path.join('rute-dari',path.sep))).length;
           if(!routeTemplate.includes('id="route-map"')||!routeTemplate.includes('id="route-passengers"')) throw new Error('Dynamic route template missing map or fare estimator');
           if(!routeTemplate.includes('__FROM__')||!routeTemplate.includes('__ROUTE_SLUG__')) throw new Error('Dynamic route template placeholders missing');
+          if(!routeTemplate.includes('route-local-context')||!routeTemplate.includes('bagian-karakter-area-tujuan')) throw new Error('Route-specific guidance or table-of-contents anchors missing');
+          if(Object.values(routeIndex).some(r=>!r.province||!r.fromType||!r.toType)) throw new Error('Route records missing region metadata');
+          const {onRequest}=await import('./functions/rute/[slug].js');
+          const assetFiles={'/assets/route-index.json':'dist/assets/route-index.json','/assets/route-template-meta.json':'dist/assets/route-template-meta.json','/_route-template.html':'dist/_route-template.html'};
+          const env={ASSETS:{fetch:async request=>{const file=assetFiles[new URL(request.url).pathname];return file?new Response(fs.readFileSync(file)):new Response('Not found',{status:404});}}};
+          for(const province of ['DKI Jakarta','Jawa Barat','Bali']){
+            const [routeSlug,route]=Object.entries(routeIndex).find(([,value])=>value.province===province)||[];
+            if(!routeSlug) throw new Error('Missing route test fixture for '+province);
+            const response=await onRequest({request:new Request('https://travelbanjarnegara.my.id/rute/'+routeSlug+'/'),env,params:{slug:routeSlug}});
+            const html=await response.text();
+            if(response.status!==200||!html.includes('route-local-context')||!html.includes('application/ld+json')) throw new Error('Personalized route rendering failed for '+province);
+            if(!html.includes('id="bagian-karakter-area-tujuan"')||!html.includes('href="#bagian-karakter-area-tujuan"')) throw new Error('Route table-of-contents anchor mismatch for '+province);
+            if(!html.includes(route.from)||!html.includes(route.to)) throw new Error('Route names missing from rendered page for '+province);
+          }
           if(routePages!==23140) throw new Error('Expected 23,140 dynamic route records; found '+routePages);
           if(hubPages!==5) throw new Error('Expected 5 origin hubs; found '+hubPages);
           if(urls!==23153) throw new Error('Expected 23,153 sitemap URLs; found '+urls);
