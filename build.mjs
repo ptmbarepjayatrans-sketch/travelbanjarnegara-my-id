@@ -6,6 +6,7 @@ const out = path.join(root, "dist");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(path.join(root, "public"), out, { recursive: true });
+fs.cpSync(path.join(root, "gambar-lokal"), path.join(out, "gambar-lokal"), { recursive: true });
 
 const brand = "Mitra Abadi Transport";
 const domain = "https://travelbanjarnegara.my.id";
@@ -45,15 +46,15 @@ fs.mkdirSync(path.join(out,"assets"),{recursive:true});
 fs.writeFileSync(path.join(out,"assets","indonesia-regions.json"),JSON.stringify(regionSearchData));
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const css = "/assets/corporate.css?v=20261213-2";
-const js = "/assets/app.js?v=20261213-2";
-const faviconDataUri = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEaUlEQVR42u1bW0wUVxj+ZpiFLgoBaQBFoGIUlG1dL7g1FWJZIkFBjbeHtkltU9OmTYyJ+uCDGkOiMaYvNj5pYi+kxjStDbABTa0SsNQbUsqtWmmD0rUXmooaLsu6PiDjnrnsmVm0e2Y5/9Oef875Z75vvv8/Z3fPEeyzswOYxCaZHXCuspxpQO49tab6C0YUwDroiZAhRit4o8+uqwC9wWYlxgpovefWJEArCOvAw8WgIkA50GrAaUQo8UjhFhHvmSO7WQM7vXTbQS0MoWoBoYDgjnrgx4Fr3SzSFurZ9LBJZiqm98yR3SwCVyqA9pznKstlEkSj0mcdvJIIZYrqKVo0Ki2rgA9Fgi4BoXLfiuD1SAjGNo5ZxCQ3MdqkbzYVuAI4AZwATgAngBMwiU0Kd2Br1S5MT0kkfB09d1H80VHN/jYpBi2f70Rq8lTCf7mzFxU7junep/n4duRkpBC+6sZ2bD1wij0F5Oeko2B+lua11a/NV4Gn2ZJ5mSrwAFDqykPilBfYTIEtq5dq+t8pd5mOtcnt1PTHxUpYU+hgk4A1hfmYlhhP+HKzU/GqI9tUHJsUg3VFL5smJ2IE+Eb9AIBYm4Q3ShcT196tcKn60WylKxdJCXa53fLLHfz3YFBuu/KzkJWezA4Bnoud8ue3VxVAFAQAwBR7LDYWL5Cv1TZ1hCX/b863ob65W24LgkDEjTgBX569hqERHwAgKz0ZxUvmAAA2u52Yao8b+3bZP4D6H7upsZIS7CgpmCu3A4EAaps6UNPYTpJU7GSHgHv3h/BtQ7uqGAYXxaq6q/D7H1FjrV/xCmxSjNy+0nUb3v4BNFy/hXsPh2R/TkYKFudlslMET9Rckj+7l87FJrcTeS+lAQBG/Y9QVX81LPlXP3nzvlE/6pu7nmkxfKYEtN7sQ+uNvrHAgoCPt62Vr9U1d+Fu/31qjNkZL2JR7kxC/p6gulHTSNaQdUUOQi0RnwZP1F4i5mstfyjbXEK+0Wvdd/DHPwNy+0LLrxgISoPkxHiiXvxvS2E9O93wM/ZvLSOmsJu3/8bFn36jjhUEARteX6BaDf5ZV0lNmTpFakRMAcMjozh5toXwfea5YmjsMkc2MtOSTN9TuWaI+LfBTz2XEQiM/eM2OOzDqe+uGyt+JQvDup9NisHaIgcbKQAAv3v/RfqqvabGxMVKqFieT/g+OPQVTl9o0+y/771SfLhh+dPa4V5oWGlM/h5QtmweEuLj5PbDwRHVlBdsX3/fpqoVs2ZMsy4Byvnc80MnBod9uv3be7y40fvXhNcEYaeA863DYY2raepAWtkelf/NvV+YjlX4/if8JzFOACeAE8AJ4ARwAjgBnABOACfgORBgdK8dy0bb6CUC2vvnotG09kNSU8DKKjCyzU+kMWVVEpTg9ZQtKiURDUqgvflgrCFPjOjtGh8nhEXgWs8WCpNEKxrKAcF78lkjgHZQQsv4oSl+bI5yctTq6wLaCxMnGsDK4A0pwGqKeC6Hp6PZHgN3Mrn4Zc3trQAAAABJRU5ErkJggg==";
+const css = "/assets/corporate.css?v=20261213-3";
+const js = "/assets/app.js?v=20261213-3";
+const faviconDataUri = "/gambar-lokal/07_Favicon_Mitra_Abadi_Transport.png";
 
 const media = {
-  hiace: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2019_Toyota_HiAce_Commuter.jpg/1280px-2019_Toyota_HiAce_Commuter.jpg",
-  premio: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Toyota_HiAce_Premio_in_Melasti_Beach%2C_Bali_%2825-03-2026%29.jpg/1280px-Toyota_HiAce_Premio_in_Melasti_Beach_%2825-03-2026%29.jpg",
-  elf: "https://gambarmobil.com/foto/isuzu/402750-isuzu-elf-nlr-microbus-16-20-kursi-mobil-baru-1b6ae311-b764-40d0-b617-e35225ede7a6.jpg",
-  bus: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Terakota_Pariwisata_Jetbus5.jpg/1280px-Terakota_Pariwisata_Jetbus5.jpg",
+  hiace: "/gambar-lokal/hiace-commuter.webp",
+  premio: "/gambar-lokal/hiace-premio.webp",
+  elf: "/gambar-lokal/02_Isuzu_ELF_Mitra_Abadi_Transport.png",
+  bus: "/gambar-lokal/01_Bus_Pariwisata_50_Seat_Mitra_Abadi_Transport.png",
   mediumBus: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/AKDP_medium_Mojokerto%E2%80%93Joyoboyo_di_Terminal_Kertajaya_%28April_2023%29.jpg/1280px-AKDP_medium_Mojokerto%E2%80%93Joyoboyo_di_Terminal_Kertajaya_%28April_2023%29.jpg",
   plane: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pesawat.jpg/1280px-Pesawat.jpg",
   ferry: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Kapal_motor_penyeberangan_Nuha_-_Sorowako.JPG/960px-Kapal_motor_penyeberangan_Nuha_-_Sorowako.JPG",
@@ -63,18 +64,34 @@ const media = {
   west: "https://www.indonesia.travel/contentassets/a0592e3f2b9e42c9945d8a5cecfa51cb/west-java3.jpg",
   bali: "https://www.indonesia.travel/contentassets/69618939055341c09d8be3d22090361c/bali.webp",
   tanahlot: "https://a.cdn-hotels.com/gdcs/production76/d1989/926e43ee-a607-42e5-9525-5a0d61b42acf.jpg",
-  hiaceReference: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2019_Toyota_HiAce_Commuter.jpg/1280px-2019_Toyota_HiAce_Commuter.jpg",
+  hiaceReference: "/gambar-lokal/hiace-commuter.webp",
   jakarta: "https://palpos.disway.id/upload/large/243b09ec1e74086acd778f0d9a685733.jpg",
   bandung: "https://files.indonesia.pl/2024/09/_shutterstock_2305150759-1024x680.jpg",
   yogyakarta: "https://www.mysantika.com/_ipx/f_webp/https%3A/production-santika.ap-south-1.linodeobjects.com/media/images/destination/9465598a-e6ca-4127-83a0-4765777484e6.jpg",
   semarang: "https://authentic-indonesia.com/wp-content/uploads/2024/08/5-Old-Town-Attractions-in-Central-Java.jpg",
   surabaya: "https://cdn-assets.jawapos.com/images/1/2026/03/19/tempat-wisata-di-surabaya-yang-layak-dijelajahi-saat-liburan-freepika-mededkov-a1aos.webp",
-  zenix: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/2022_Toyota_Kijang_Innova_Zenix_V_%28Indonesia%29_front_view.jpg/1280px-2022_Toyota_Kijang_Innova_Zenix_V_%28Indonesia%29_front_view.jpg",
-  reborn: "https://blue.kumparan.com/image/upload/fl_progressive%2Cfl_lossy%2Cc_fill%2Cf_auto%2Cq_auto%3Abest%2Cw_640/v1634025439/fb74e4cc1ae45ad2fab95deff41dc33ba35f03bb600c94e1b3ba68e31e428712.jpg",
-  avanza: "https://imgcdnused.carbay.com/car_image/22023/1677993230669.jpeg",
-  calya: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/2022_Toyota_Calya_G_%28Indonesia%29_front_view.jpg/1280px-2022_Toyota_Calya_G_%28Indonesia%29_front_view.jpg",
-  luxio: "https://apollo.olx.co.id/v1/files/69ccda800d9d0-ID/image",
-  apv: "https://apollo.olx.co.id/v1/files/69dc7cec31636-ID/image",
+  zenix: "/gambar-lokal/innova-zenix.webp",
+  reborn: "/gambar-lokal/innova-reborn.webp",
+  avanza: "/gambar-lokal/avanza.webp",
+  calya: "/gambar-lokal/05_Toyota_Calya_Mitra_Abadi_Transport.png",
+  luxio: "/gambar-lokal/03_Daihatsu_Luxio_Mitra_Abadi_Transport.png",
+  apv: "/gambar-lokal/04_Suzuki_APV_Mitra_Abadi_Transport.png",
+  xenia: "/gambar-lokal/daihatsu-xenia.webp",
+  brv: "/gambar-lokal/honda-brv.webp",
+  sigra: "/gambar-lokal/sigra.webp",
+  xl7: "/gambar-lokal/suzuki-xl7.webp",
+  heroPoster: "/gambar-lokal/01-hero-utama.png",
+  travelPoster: "/gambar-lokal/02-pusat-travel-murah.png",
+  doorPoster: "/gambar-lokal/03-layanan-door-to-door.png",
+  intercityPoster: "/gambar-lokal/04-travel-antar-kota.png",
+  charterPoster: "/gambar-lokal/05-carter-kendaraan.png",
+  rentalPoster: "/gambar-lokal/06-rental-mobil.png",
+  tourismPoster: "/gambar-lokal/07-wisata-indonesia.png",
+  ticketPoster: "/gambar-lokal/08-tiket-pesawat-dan-kapal.png",
+  groupPoster: "/gambar-lokal/09-transportasi-rombongan.png",
+  companyPoster: "/gambar-lokal/10-branding-perusahaan.png",
+  companyLogo: "/gambar-lokal/06_Logo_Transparan_Mitra_Abadi_Transport.png",
+  localFavicon: "/gambar-lokal/07_Favicon_Mitra_Abadi_Transport.png",
   transfer: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Customer_service_agent.jpg/500px-Customer_service_agent.jpg",
   parcel: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Parcel_package_boxes_in_Salacgr%C4%ABva.jpg/1280px-Parcel_package_boxes_in_Salacgr%C4%ABva.jpg",
   coachExterior: "https://ik.imagekit.io/tvlk/image/imageResource/2024/09/04/1725434151333-00a64651065130fa3ea672e9bc454530.jpeg?tr=dpr-3",
@@ -204,6 +221,13 @@ const homeBody = `
 <div class="slide-copy"><span class="slide-kicker">WISATA · ROMBONGAN · PERJALANAN KERJA</span><p>Susun kebutuhan perjalanan dalam satu konsultasi.</p><h2>WISATA & <em>ROMBONGAN</em></h2><div class="slide-actions"><a href="#paket-wisata">Lihat inspirasi wisata <b>↗</b></a><a href="https://wa.me/62882019270163?text=Halo%20Mitra%20Abadi%2C%20saya%20ingin%20konsultasi%20transportasi%20rombongan." target="_blank" rel="noopener">Rencanakan perjalanan</a></div></div>
 <div class="slide-art"><span class="slide-orbit"></span><span class="slide-stamp">TRAVEL<br>BERSAMA</span><div class="slide-photo"></div><span class="slide-caption">Perjalanan keluarga, komunitas, dan kegiatan</span></div><span class="slide-number">03 / 03</span></article>
 </div><div class="slider-controls"><div class="slider-dots"><button class="active" aria-label="Poster 1" data-slide-to="0"></button><button aria-label="Poster 2" data-slide-to="1"></button><button aria-label="Poster 3" data-slide-to="2"></button></div><div class="slider-arrows"><button type="button" data-slide-prev aria-label="Poster sebelumnya">‹</button><button type="button" data-slide-next aria-label="Poster berikutnya">›</button></div><span class="slider-auto-label">SLIDE OTOMATIS</span></div>
+</section>
+<section class="home-poster-showcase section" aria-label="Materi promosi Mitra Abadi Transport">
+ <div class="section-heading"><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Inspirasi perjalanan, dalam satu tampilan.</h2><p>Materi visual layanan yang dapat membantu Anda mengenali pilihan perjalanan dan kebutuhan transportasi.</p></div>
+ <div class="home-poster-grid">
+  <a class="home-poster-card" href="/layanan/"><img src="${media.heroPoster}" alt="Poster utama Mitra Abadi Transport" loading="lazy"><span>Kenali layanan perjalanan ↗</span></a>
+  <a class="home-poster-card" href="/rute/"><img src="${media.travelPoster}" alt="Poster pusat travel murah Mitra Abadi Transport" loading="lazy"><span>Jelajahi pilihan rute ↗</span></a>
+ </div>
 </section>
 <section class="ota-search-wrap" aria-label="Cari perjalanan">
 <div class="ota-search-card">
@@ -428,7 +452,7 @@ const writeInfoPage = (slugName,title,description,body) => {
   fs.mkdirSync(d,{recursive:true});
   fs.writeFileSync(path.join(d,"index.html"),page({title,description,canonical:u,body}));
 };
-const companyProfileBody = '<section class="route-hero"><span class="eyebrow">PT MBAREP JAYA TRANS · MITRA ABADI TRANSPORT</span><h1>Solusi perjalanan <em>aman, nyaman, dan terpercaya.</em></h1><p>Mitra Abadi Transport adalah brand layanan perjalanan yang dikelola PT MBAREP JAYA TRANS, berbasis di Banjarnegara, Jawa Tengah. Kami membantu kebutuhan travel antarkota, perjalanan keluarga, charter kendaraan, rental mobil, transportasi rombongan, dan wisata melalui armada operasional serta jaringan mitra yang dikonfirmasi sebelum layanan.</p><div class="route-hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163" target="_blank" rel="noopener">Hubungi layanan resmi ↗</a><a class="btn btn-ghost" href="/kontak/">Lihat kontak & alamat</a></div></section><section class="section route-detail"><div class="route-detail-copy"><span class="eyebrow">IDENTITAS PERUSAHAAN</span><h2>Profil badan usaha</h2><div class="company-facts"><p><b>Nama badan hukum</b><br>PT MBAREP JAYA TRANS</p><p><b>Brand komersial</b><br>Mitra Abadi Transport</p><p><b>Kantor operasional</b><br>Berta Kalibangkang RT 04/01, Susukan, Banjarnegara, Jawa Tengah 53475, Indonesia</p><p><b>Email resmi</b><br><a href="mailto:info@mitraabadi.biz.id">info@mitraabadi.biz.id</a></p><p><b>WhatsApp & telepon</b><br><a href="https://wa.me/62882019270163">0882-0192-70163</a></p><p><b>NIB</b><br>0909250016272</p><p><b>Sertifikat pendaftaran perseroan</b><br>AHU-046941.AH.01.30.Tahun 2025</p><p><b>Bidang usaha terdaftar</b><br>KBLI 49221, 77100, 79121, 79129, dan 79990</p><p><b>Jam layanan</b><br>Permintaan dapat dikirim 24 jam melalui kanal resmi. Waktu respons, jadwal, dan ketersediaan layanan dikonfirmasi admin.</p></div><h2>Visi perusahaan</h2><p>Menjadi penyedia layanan transportasi darat dan perjalanan wisata dengan standar keselamatan, kenyamanan, pelayanan transparan, serta jaringan operasional yang dapat dikonfirmasi.</p><h2>Misi pelayanan</h2><ul><li>Membantu pelanggan memilih moda perjalanan sesuai jumlah penumpang dan kebutuhan.</li><li>Mengutamakan pemeriksaan kondisi kendaraan, kebersihan kabin, dan keselamatan perjalanan.</li><li>Menyampaikan secara jelas perbedaan armada operasional dan unit jaringan mitra.</li><li>Memberikan informasi pemesanan, biaya, dan ketentuan sebelum pelanggan menyetujui layanan.</li><li>Melayani kebutuhan individu, keluarga, sekolah, instansi, dan rombongan perusahaan.</li></ul><h2>Komitmen operasional</h2><ul><li><b>Kondisi kendaraan:</b> pemeriksaan ban, rem, lampu, AC, dokumen, dan kebersihan perlu dilakukan sebelum unit bertugas.</li><li><b>Pengemudi:</b> detail penugasan dan kesesuaian kebutuhan dibicarakan saat konfirmasi.</li><li><b>Transparansi unit:</b> armada perusahaan dan kendaraan mitra diinformasikan sesuai penugasan aktual.</li><li><b>Penjemputan:</b> alamat rumah, kantor, hotel, bandara, atau stasiun dapat diajukan untuk pemeriksaan akses.</li></ul></div></section><section class="cta-section"><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Perjalanan Anda dimulai dari konsultasi yang jelas.</h2><p>Sampaikan kebutuhan, tanggal, jumlah penumpang, dan titik jemput kepada admin resmi.</p><a class="btn btn-light" href="https://wa.me/62882019270163" target="_blank" rel="noopener">Konsultasi sekarang ↗</a></section>';
+const companyProfileBody = '<section class="route-hero"><span class="eyebrow">PT MBAREP JAYA TRANS · MITRA ABADI TRANSPORT</span><h1>Solusi perjalanan <em>aman, nyaman, dan terpercaya.</em></h1><p>Mitra Abadi Transport adalah brand layanan perjalanan yang dikelola PT MBAREP JAYA TRANS, berbasis di Banjarnegara, Jawa Tengah. Kami membantu kebutuhan travel antarkota, perjalanan keluarga, charter kendaraan, rental mobil, transportasi rombongan, dan wisata melalui armada operasional serta jaringan mitra yang dikonfirmasi sebelum layanan.</p><div class="route-hero-actions"><a class="btn btn-primary" href="https://wa.me/62882019270163" target="_blank" rel="noopener">Hubungi layanan resmi ↗</a><a class="btn btn-ghost" href="/kontak/">Lihat kontak & alamat</a></div></section><section class="profile-brand-visual"><div class="profile-brand-logo"><img src="${media.companyLogo}" alt="Logo Mitra Abadi Transport" loading="lazy"></div><div class="profile-brand-poster"><img src="${media.companyPoster}" alt="Materi visual branding Mitra Abadi Transport" loading="lazy"><p>Materi grafis identitas perusahaan. Elemen dekoratif pada poster bukan sertifikat, penilaian pihak ketiga, atau ulasan pelanggan.</p></div></section><section class="section route-detail"><div class="route-detail-copy"><span class="eyebrow">IDENTITAS PERUSAHAAN</span><h2>Profil badan usaha</h2><div class="company-facts"><p><b>Nama badan hukum</b><br>PT MBAREP JAYA TRANS</p><p><b>Brand komersial</b><br>Mitra Abadi Transport</p><p><b>Kantor operasional</b><br>Berta Kalibangkang RT 04/01, Susukan, Banjarnegara, Jawa Tengah 53475, Indonesia</p><p><b>Email resmi</b><br><a href="mailto:info@mitraabadi.biz.id">info@mitraabadi.biz.id</a></p><p><b>WhatsApp & telepon</b><br><a href="https://wa.me/62882019270163">0882-0192-70163</a></p><p><b>NIB</b><br>0909250016272</p><p><b>Sertifikat pendaftaran perseroan</b><br>AHU-046941.AH.01.30.Tahun 2025</p><p><b>Bidang usaha terdaftar</b><br>KBLI 49221, 77100, 79121, 79129, dan 79990</p><p><b>Jam layanan</b><br>Permintaan dapat dikirim 24 jam melalui kanal resmi. Waktu respons, jadwal, dan ketersediaan layanan dikonfirmasi admin.</p></div><h2>Visi perusahaan</h2><p>Menjadi penyedia layanan transportasi darat dan perjalanan wisata dengan standar keselamatan, kenyamanan, pelayanan transparan, serta jaringan operasional yang dapat dikonfirmasi.</p><h2>Misi pelayanan</h2><ul><li>Membantu pelanggan memilih moda perjalanan sesuai jumlah penumpang dan kebutuhan.</li><li>Mengutamakan pemeriksaan kondisi kendaraan, kebersihan kabin, dan keselamatan perjalanan.</li><li>Menyampaikan secara jelas perbedaan armada operasional dan unit jaringan mitra.</li><li>Memberikan informasi pemesanan, biaya, dan ketentuan sebelum pelanggan menyetujui layanan.</li><li>Melayani kebutuhan individu, keluarga, sekolah, instansi, dan rombongan perusahaan.</li></ul><h2>Komitmen operasional</h2><ul><li><b>Kondisi kendaraan:</b> pemeriksaan ban, rem, lampu, AC, dokumen, dan kebersihan perlu dilakukan sebelum unit bertugas.</li><li><b>Pengemudi:</b> detail penugasan dan kesesuaian kebutuhan dibicarakan saat konfirmasi.</li><li><b>Transparansi unit:</b> armada perusahaan dan kendaraan mitra diinformasikan sesuai penugasan aktual.</li><li><b>Penjemputan:</b> alamat rumah, kantor, hotel, bandara, atau stasiun dapat diajukan untuk pemeriksaan akses.</li></ul></div></section><section class="cta-section"><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Perjalanan Anda dimulai dari konsultasi yang jelas.</h2><p>Sampaikan kebutuhan, tanggal, jumlah penumpang, dan titik jemput kepada admin resmi.</p><a class="btn btn-light" href="https://wa.me/62882019270163" target="_blank" rel="noopener">Konsultasi sekarang ↗</a></section>';
 const serviceItems = [
 ["Travel antar kota","Perjalanan antarkota dengan permintaan titik jemput dan antar sesuai cakupan yang dikonfirmasi."],
 ["Travel keluarga","Pilihan perjalanan untuk keluarga, anak-anak, dan lansia dengan kebutuhan khusus dibicarakan sebelum berangkat."],
@@ -452,30 +476,33 @@ const serviceItems = [
 ["Transportasi rombongan & korporasi","Koordinasi kebutuhan transportasi kegiatan kantor, sekolah, acara, dan perjalanan grup."]
 ];
 const serviceHighlights = [
-["Travel antar kota & PP","Permintaan perjalanan antarkota dengan titik jemput dan antar yang dikonfirmasi.",media.hiaceReference],
-["Carter & rental kendaraan","Pilihan kendaraan privat untuk keluarga, perjalanan dinas, dan agenda khusus.",media.zenix],
-["Hiace & ELF Microbus","Pilihan kendaraan untuk keluarga, grup, wisata, dan kegiatan rombongan.",media.elf],
-["Bus pariwisata","Big Bus Jetbus 5 dan Medium Bus melalui jaringan mitra sesuai ketersediaan.",media.bus],
-["Tiket pesawat","Bantuan konsultasi kebutuhan tiket pesawat; jadwal dan harga mengikuti penyedia.",media.plane],
-["Tiket kapal & penyeberangan","Bantuan konsultasi tiket kapal dan penyeberangan sesuai rute serta jadwal operator.",media.ferry],
-["Wisata & rombongan","Transportasi untuk wisata keluarga, sekolah, komunitas, dan perusahaan.",media.borobudur],
-["Pengiriman paket antarkota","Permintaan pengiriman paket setelah pemeriksaan jenis barang, ukuran, dan tujuan.",media.parcel]
+["Layanan door-to-door","Permintaan penjemputan dan pengantaran dari alamat yang disepakati setelah pemeriksaan akses.",media.doorPoster],
+["Travel antar kota & PP","Perjalanan antarkota dengan titik jemput, tujuan, dan jadwal yang dikonfirmasi.",media.intercityPoster],
+["Carter kendaraan","Pilihan kendaraan privat untuk keluarga, perjalanan dinas, dan agenda khusus.",media.charterPoster],
+["Rental mobil","Permintaan sewa kendaraan dengan atau tanpa pengemudi sesuai konfirmasi admin.",media.rentalPoster],
+["Wisata Indonesia","Konsultasi transportasi wisata keluarga, sekolah, komunitas, dan rombongan.",media.tourismPoster],
+["Tiket pesawat & kapal","Bantuan konsultasi tiket pesawat dan kapal; harga serta ketersediaan mengikuti penyedia.",media.ticketPoster],
+["Transportasi rombongan","Koordinasi kebutuhan perjalanan grup, kegiatan sekolah, wisata, dan acara perusahaan.",media.groupPoster]
 ];
 const servicesBody = '<section class="route-hero"><span class="eyebrow">KATALOG LAYANAN RESMI</span><h1>Pilih layanan perjalanan <em>sesuai kebutuhan Anda.</em></h1><p>Setiap permintaan diperiksa berdasarkan tanggal, lokasi, jumlah penumpang, durasi, jenis kendaraan, dan ketersediaan armada atau mitra.</p></section><section class="section"><div class="section-heading"><span class="eyebrow">LAYANAN MITRA ABADI</span><h2>Beragam kebutuhan, satu kontak layanan.</h2><p>Berikut kategori utama yang dapat dikonsultasikan. Layanan dan unit tidak otomatis tersedia sebelum admin mengonfirmasi.</p></div><div class="service-grid">'+serviceHighlights.map((x,i)=>'<article class="service-card"><img class="service-photo" src="'+escapeHtml(x[2])+'" alt="Foto referensi '+escapeHtml(x[0])+'" loading="lazy"><span class="eyebrow">'+String(i+1).padStart(2,"0")+' · LAYANAN</span><h3>'+escapeHtml(x[0])+'</h3><p>'+escapeHtml(x[1])+'</p><a class="text-link" href="https://wa.me/62882019270163?text='+encodeURIComponent("Halo Mitra Abadi Transport, saya ingin konsultasi "+x[0]+". Mohon info layanan dan ketersediaan.")+'" target="_blank" rel="noopener">Konsultasi layanan ↗</a></article>').join("")+'</div><p class="tour-disclaimer">Foto pada katalog layanan adalah ilustrasi kategori layanan. Jadwal, tarif, operator, tiket, armada, dan ketersediaan dikonfirmasi admin atau penyedia terkait.</p></section>';
 const fleetItems = [
-["Toyota Hiace Commuter","14–15 penumpang","Armada perusahaan","Perjalanan jarak jauh dan rombongan dengan kabin lega.","hiace-commuter.png"],
-["Toyota Hiace Premio","11–14 penumpang","Armada perusahaan","Pilihan kabin premium untuk perjalanan keluarga, dinas, dan wisata.","hiace-premio.png"],
-["Toyota Innova Zenix","Hingga 7 penumpang","Sesuai unit terkonfirmasi","MPV modern untuk keluarga dan perjalanan bisnis.","innova-zenix.png"],
-["Toyota Innova Reborn","Hingga 7 penumpang","Sesuai unit terkonfirmasi","MPV untuk perjalanan antarkota dan kebutuhan keluarga.","innova-reborn.png"],
-["Isuzu ELF Microbus","Sesuai konfigurasi kursi","Sesuai unit terkonfirmasi","Microbus untuk wisata, sekolah, ziarah, dan rombongan.","isuzu-elf.png"],
-["Bus Pariwisata Jetbus 5","50 kursi","Jaringan mitra","Big Bus untuk wisata dan rombongan skala besar.","bus-50-seat.png"],
-["Medium Bus","31–35 kursi","Jaringan mitra","Transportasi rombongan wisata dan kegiatan.","bus-50-seat.png"],
-["Toyota Avanza","Sesuai konfigurasi unit","Pilihan kendaraan","MPV keluarga untuk kebutuhan perjalanan kecil.","toyota-avanza.png"],
-["Toyota Calya","Sesuai konfigurasi unit","Pilihan kendaraan","Kendaraan kompak untuk perjalanan ringan.","toyota-calya.png"],
-["Daihatsu Luxio","Sesuai konfigurasi unit","Pilihan kendaraan","Pilihan minivan keluarga sesuai ketersediaan.","daihatsu-luxio.png"],
-["Suzuki APV","Sesuai konfigurasi unit","Pilihan kendaraan","Kendaraan serbaguna untuk keluarga atau grup kecil.","suzuki-apv.png"]
+["Toyota Hiace Commuter","14–15 penumpang","Armada perusahaan","Perjalanan antarkota dan rombongan dengan kabin lega."],
+["Toyota Hiace Premio","11–14 penumpang","Armada perusahaan","Pilihan kabin premium untuk keluarga, dinas, dan wisata."],
+["Toyota Innova Zenix","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","MPV modern untuk keluarga dan perjalanan bisnis."],
+["Toyota Innova Reborn","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","MPV untuk perjalanan antarkota dan kebutuhan keluarga."],
+["Isuzu ELF Microbus","Sesuai konfigurasi kursi","Sesuai unit terkonfirmasi","Microbus untuk wisata, sekolah, ziarah, dan rombongan."],
+["Bus Pariwisata Jetbus 5","50 kursi","Jaringan mitra","Big Bus untuk wisata dan rombongan skala besar."],
+["Medium Bus","31–35 kursi","Jaringan mitra","Transportasi rombongan wisata dan kegiatan."],
+["Toyota Avanza","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","MPV keluarga untuk kebutuhan perjalanan kecil."],
+["Toyota Calya","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","Kendaraan kompak untuk perjalanan ringan."],
+["Daihatsu Luxio","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","Pilihan minivan keluarga sesuai kebutuhan."],
+["Suzuki APV","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","Kendaraan serbaguna untuk keluarga atau grup kecil."],
+["Daihatsu Xenia","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","MPV keluarga untuk kebutuhan perjalanan."],
+["Honda BR-V","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","SUV keluarga untuk perjalanan privat."],
+["Daihatsu Sigra","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","Kendaraan kompak untuk perjalanan keluarga."],
+["Suzuki XL7","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","SUV keluarga untuk kebutuhan perjalanan privat."]
 ];
-const fleetPhotoSet=[media.hiaceReference,media.premio,media.zenix,media.reborn,media.elf,media.bus,media.mediumBus,media.avanza,media.calya,media.luxio,media.apv];
+const fleetPhotoSet=[media.hiaceReference,media.premio,media.zenix,media.reborn,media.elf,media.bus,media.mediumBus,media.avanza,media.calya,media.luxio,media.apv,media.xenia,media.brv,media.sigra,media.xl7];
 const fleetBody = '<section class="route-hero"><span class="eyebrow">KATALOG ARMADA</span><h1>Pilihan kendaraan <em>untuk setiap perjalanan.</em></h1><p>Jenis kendaraan, kapasitas aktual, tahun unit, fasilitas, status armada, dan ketersediaan wajib dikonfirmasi admin untuk tanggal perjalanan Anda.</p></section><section class="section"><div class="fleet-grid">'+fleetItems.map((x,index)=>'<article class="fleet-card fleet-graphic-card"><img class="fleet-photo" src="'+escapeHtml(fleetPhotoSet[index]||media.hiaceReference)+'" alt="Foto referensi kendaraan kategori '+escapeHtml(x[0])+'" loading="lazy"><div><span class="eyebrow">'+escapeHtml(x[2])+'</span><h3>'+escapeHtml(x[0])+'</h3><b>'+escapeHtml(x[1])+'</b><p>'+escapeHtml(x[3])+'</p><a class="text-link" href="https://wa.me/62882019270163?text='+encodeURIComponent("Halo Mitra Abadi Transport, saya ingin cek ketersediaan "+x[0]+".")+'" target="_blank" rel="noopener">Cek ketersediaan ↗</a></div></article>').join("")+'</div><p class="tour-disclaimer">Foto kendaraan pada katalog adalah foto referensi/ilustrasi. Foto tidak menjamin unit yang akan ditugaskan sama persis. Unit dan fasilitas aktual dikonfirmasi admin.</p></section>';
 const paymentBody = '<section class="route-hero"><span class="eyebrow">INFORMASI TRANSAKSI RESMI</span><h1>Metode pembayaran <em>Mitra Abadi Transport.</em></h1><p>Informasi pembayaran untuk domain ini harus diverifikasi langsung melalui kanal resmi sebelum transaksi. Jangan menggunakan nomor rekening, QRIS, atau akun pembayaran dari halaman atau domain lain tanpa konfirmasi tertulis admin.</p></section><section class="section prose"><h2>Prosedur pembayaran yang aman</h2><ol><li>Hubungi admin resmi dan minta rincian pesanan serta tagihan final.</li><li>Minta instruksi pembayaran yang secara khusus dikonfirmasi untuk pesanan Anda.</li><li>Periksa nama penerima, nomor rekening atau merchant, serta nominal pada aplikasi sebelum menyetujui transaksi.</li><li>Simpan bukti transaksi dan kirim kepada admin melalui percakapan resmi.</li><li>Tunggu konfirmasi bahwa pembayaran telah diterima dan diverifikasi.</li></ol><h2>Perlindungan pelanggan</h2><ul><li>Jangan transfer apabila nama penerima tidak cocok dengan instruksi terverifikasi.</li><li>Jangan membagikan PIN, OTP, kata sandi, atau kode keamanan.</li><li>Jangan membayar ke rekening pribadi atau pihak ketiga yang tidak dikonfirmasi admin.</li><li>Jika menerima perubahan rekening mendadak, hubungi admin melalui nomor resmi yang sudah Anda kenal.</li></ul><h2>Konfirmasi pembayaran</h2><p>Halaman ini tidak menampilkan nomor rekening atau QRIS agar tidak terjadi penggunaan data lama atau data yang berasal dari proyek/domain lain. Mintalah rincian yang berlaku langsung kepada admin.</p><a class="btn btn-primary" href="https://wa.me/62882019270163?text='+encodeURIComponent("Halo Mitra Abadi Transport, mohon kirimkan instruksi pembayaran resmi untuk pesanan saya.")+'" target="_blank" rel="noopener">Minta instruksi pembayaran resmi ↗</a></section>';
 const contactBody = '<section class="route-hero"><span class="eyebrow">KONTAK RESMI · PT MBAREP JAYA TRANS</span><h1>Hubungi tim <em>Mitra Abadi Transport.</em></h1><p>Untuk konsultasi travel, charter, rental, armada wisata, pengiriman paket, tiket, atau konfirmasi pembayaran, gunakan saluran resmi berikut.</p></section><section class="section"><div class="contact-grid"><article class="contact-card"><h3>WhatsApp & Telepon</h3><p><a href="https://wa.me/62882019270163">0882-0192-70163</a></p><a class="btn btn-primary" href="https://wa.me/62882019270163" target="_blank" rel="noopener">Chat WhatsApp ↗</a></article><article class="contact-card"><h3>Email resmi</h3><p><a href="mailto:info@mitraabadi.biz.id">info@mitraabadi.biz.id</a></p><a class="text-link" href="mailto:info@mitraabadi.biz.id">Kirim email ↗</a></article><article class="contact-card"><h3>Alamat operasional</h3><p>Berta Kalibangkang RT 04/01, Susukan, Banjarnegara, Jawa Tengah 53475, Indonesia</p><p>Plus Code: GC6Q+FHR</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=GC6Q%2BFHR%20Berta%20Kalibangkang%20Banjarnegara" target="_blank" rel="noopener">Lihat lokasi di Maps ↗</a></article><article class="contact-card"><h3>Jam layanan</h3><p>Permintaan konsultasi dan pemesanan dapat dikirim 24 jam setiap hari. Respons admin, jadwal, dan ketersediaan kendaraan mengikuti konfirmasi.</p></article></div></section>';
