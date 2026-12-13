@@ -350,7 +350,10 @@ if(slides.length){
  const returning=document.querySelector('#booking-form input[name="pulang"]');
  if(!departure||!returning)return;
  const sync=()=>{
-  returning.min=departure.value||"";
+  const now=new Date();
+  const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+  departure.min=today;
+  returning.min=departure.value||today;
   if(returning.value&&departure.value&&returning.value<departure.value){
    returning.value="";
    returning.setCustomValidity("Tanggal kembali tidak boleh sebelum tanggal berangkat.");
