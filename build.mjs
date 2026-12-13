@@ -629,7 +629,7 @@ const walkFiles = dir => fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry 
 });
 const referencedLocalImages = new Set();
 const missingLocalImages = new Set();
-const localImagePattern = /\\/gambar-lokal\\/[A-Za-z0-9._-]+/g;
+const localImagePattern = /\/gambar-lokal\/[A-Za-z0-9._-]+/g;
 for (const file of walkFiles(out).filter(file => /\.(html|css|js)$/i.test(file))) {
   const source=fs.readFileSync(file,"utf8");
   for (const match of source.matchAll(localImagePattern)) {
