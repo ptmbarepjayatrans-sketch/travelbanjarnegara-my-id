@@ -313,3 +313,49 @@ if(slides.length){
  document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
  update();start();
 })();
+
+
+/* Homepage fare estimator: transparent base tariff, Rp650/km/passenger. */
+(()=>{
+ const distance=document.querySelector("#fare-distance");
+ const passengers=document.querySelector("#fare-passengers");
+ const trip=document.querySelector("#fare-trip-type");
+ const total=document.querySelector("#fare-total");
+ const detail=document.querySelector("#fare-detail");
+ if(!distance||!passengers||!trip||!total||!detail)return;
+ const money=value=>"Rp"+Math.round(value).toLocaleString("id-ID");
+ const update=()=>{
+  const km=Number(distance.value);
+  const pax=Math.max(1,Number(passengers.value||1));
+  if(!Number.isFinite(km)||km<=0){
+   total.textContent="Masukkan jarak";
+   detail.textContent="Isi jarak sekali jalan untuk menghitung estimasi tarif dasar.";
+   return;
+  }
+  const multiplier=trip.value==="pp"?2:1;
+  const distanceTotal=km*multiplier;
+  const perPerson=Math.round(distanceTotal*650);
+  const groupTotal=perPerson*pax;
+  total.textContent=money(groupTotal);
+  detail.textContent=distanceTotal.toLocaleString("id-ID",{maximumFractionDigits:1})+" km total · "+pax+" penumpang · "+money(perPerson)+" per penumpang.";
+ };
+ [distance,passengers,trip].forEach(control=>control.addEventListener("input",update));
+ [passengers,trip].forEach(control=>control.addEventListener("change",update));
+ update();
+})();
+
+/* Keep booking return date on or after departure date. */
+(()=>{
+ const departure=document.querySelector('#booking-form input[name="pergi"]');
+ const returning=document.querySelector('#booking-form input[name="pulang"]');
+ if(!departure||!returning)return;
+ const sync=()=>{
+  returning.min=departure.value||"";
+  if(returning.value&&departure.value&&returning.value<departure.value){
+   returning.value="";
+   returning.setCustomValidity("Tanggal kembali tidak boleh sebelum tanggal berangkat.");
+  }else returning.setCustomValidity("");
+ };
+ departure.addEventListener("change",sync);
+ returning.addEventListener("change",sync);
+})();
