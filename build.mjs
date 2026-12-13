@@ -7,6 +7,8 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(path.join(root, "public"), out, { recursive: true });
 fs.cpSync(path.join(root, "gambar-lokal"), path.join(out, "gambar-lokal"), { recursive: true });
+// Exclude a mislabeled near-duplicate: this PNG depicts a Luxio, not an Isuzu ELF.
+fs.rmSync(path.join(out, "gambar-lokal/02_Isuzu_ELF_Mitra_Abadi_Transport.png"), { force: true });
 
 const brand = "Mitra Abadi Transport";
 const domain = "https://travelbanjarnegara.my.id";
@@ -51,10 +53,10 @@ const js = "/assets/app.js?v=20261213-3";
 const faviconDataUri = "/gambar-lokal/07_Favicon_Mitra_Abadi_Transport.png";
 
 const media = {
-  hiace: "/gambar-lokal/hiace-commuter.webp",
-  premio: "/gambar-lokal/hiace-premio.webp",
-  elf: "/gambar-lokal/02_Isuzu_ELF_Mitra_Abadi_Transport.png",
-  bus: "/gambar-lokal/01_Bus_Pariwisata_50_Seat_Mitra_Abadi_Transport.png",
+  hiace: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2019_Toyota_HiAce_Commuter.jpg/1280px-2019_Toyota_HiAce_Commuter.jpg",
+  premio: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Toyota_HiAce_Premio_in_Melasti_Beach%2C_Bali_%2825-03-2026%29.jpg/1280px-Toyota_HiAce_Premio_in_Melasti_Beach%2C_Bali_%2825-03-2026%29.jpg",
+  elf: "https://gambarmobil.com/foto/isuzu/402750-isuzu-elf-nlr-microbus-16-20-kursi-mobil-baru-1b6ae311-b764-40d0-b617-e35225ede7a6.jpg",
+  bus: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Terakota_Pariwisata_Jetbus5.jpg/1280px-Terakota_Pariwisata_Jetbus5.jpg",
   mediumBus: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/AKDP_medium_Mojokerto%E2%80%93Joyoboyo_di_Terminal_Kertajaya_%28April_2023%29.jpg/1280px-AKDP_medium_Mojokerto%E2%80%93Joyoboyo_di_Terminal_Kertajaya_%28April_2023%29.jpg",
   plane: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pesawat.jpg/1280px-Pesawat.jpg",
   ferry: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Kapal_motor_penyeberangan_Nuha_-_Sorowako.JPG/960px-Kapal_motor_penyeberangan_Nuha_-_Sorowako.JPG",
@@ -226,7 +228,7 @@ const homeBody = `
  <div class="section-heading"><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Inspirasi perjalanan, dalam satu tampilan.</h2><p>Materi visual layanan yang dapat membantu Anda mengenali pilihan perjalanan dan kebutuhan transportasi.</p></div>
  <div class="home-poster-grid">
   <a class="home-poster-card" href="/layanan/"><img src="${media.heroPoster}" alt="Poster utama Mitra Abadi Transport" loading="lazy"><span>Kenali layanan perjalanan ↗</span></a>
-  <a class="home-poster-card" href="/rute/"><img src="${media.travelPoster}" alt="Poster pusat travel murah Mitra Abadi Transport" loading="lazy"><span>Jelajahi pilihan rute ↗</span></a>
+  <a class="home-poster-card" href="/#rute"><img src="${media.travelPoster}" alt="Poster pusat travel murah Mitra Abadi Transport" loading="lazy"><span>Jelajahi pilihan rute ↗</span></a>
  </div>
 </section>
 <section class="ota-search-wrap" aria-label="Cari perjalanan">
@@ -502,7 +504,7 @@ const fleetItems = [
 ["Daihatsu Sigra","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","Kendaraan kompak untuk perjalanan keluarga."],
 ["Suzuki XL7","Sesuai konfigurasi unit","Sesuai unit terkonfirmasi","SUV keluarga untuk kebutuhan perjalanan privat."]
 ];
-const fleetPhotoSet=[media.hiaceReference,media.premio,media.zenix,media.reborn,media.elf,media.bus,media.mediumBus,media.avanza,media.calya,media.luxio,media.apv,media.xenia,media.brv,media.sigra,media.xl7];
+const fleetPhotoSet=[media.hiaceReference,"/gambar-lokal/hiace-premio.webp",media.zenix,media.reborn,media.elf,"/gambar-lokal/01_Bus_Pariwisata_50_Seat_Mitra_Abadi_Transport.png",media.mediumBus,media.avanza,media.calya,media.luxio,media.apv,media.xenia,media.brv,media.sigra,media.xl7];
 const fleetBody = '<section class="route-hero"><span class="eyebrow">KATALOG ARMADA</span><h1>Pilihan kendaraan <em>untuk setiap perjalanan.</em></h1><p>Jenis kendaraan, kapasitas aktual, tahun unit, fasilitas, status armada, dan ketersediaan wajib dikonfirmasi admin untuk tanggal perjalanan Anda.</p></section><section class="section"><div class="fleet-grid">'+fleetItems.map((x,index)=>'<article class="fleet-card fleet-graphic-card"><img class="fleet-photo" src="'+escapeHtml(fleetPhotoSet[index]||media.hiaceReference)+'" alt="Foto referensi kendaraan kategori '+escapeHtml(x[0])+'" loading="lazy"><div><span class="eyebrow">'+escapeHtml(x[2])+'</span><h3>'+escapeHtml(x[0])+'</h3><b>'+escapeHtml(x[1])+'</b><p>'+escapeHtml(x[3])+'</p><a class="text-link" href="https://wa.me/62882019270163?text='+encodeURIComponent("Halo Mitra Abadi Transport, saya ingin cek ketersediaan "+x[0]+".")+'" target="_blank" rel="noopener">Cek ketersediaan ↗</a></div></article>').join("")+'</div><p class="tour-disclaimer">Foto kendaraan pada katalog adalah foto referensi/ilustrasi. Foto tidak menjamin unit yang akan ditugaskan sama persis. Unit dan fasilitas aktual dikonfirmasi admin.</p></section>';
 const paymentBody = '<section class="route-hero"><span class="eyebrow">INFORMASI TRANSAKSI RESMI</span><h1>Metode pembayaran <em>Mitra Abadi Transport.</em></h1><p>Informasi pembayaran untuk domain ini harus diverifikasi langsung melalui kanal resmi sebelum transaksi. Jangan menggunakan nomor rekening, QRIS, atau akun pembayaran dari halaman atau domain lain tanpa konfirmasi tertulis admin.</p></section><section class="section prose"><h2>Prosedur pembayaran yang aman</h2><ol><li>Hubungi admin resmi dan minta rincian pesanan serta tagihan final.</li><li>Minta instruksi pembayaran yang secara khusus dikonfirmasi untuk pesanan Anda.</li><li>Periksa nama penerima, nomor rekening atau merchant, serta nominal pada aplikasi sebelum menyetujui transaksi.</li><li>Simpan bukti transaksi dan kirim kepada admin melalui percakapan resmi.</li><li>Tunggu konfirmasi bahwa pembayaran telah diterima dan diverifikasi.</li></ol><h2>Perlindungan pelanggan</h2><ul><li>Jangan transfer apabila nama penerima tidak cocok dengan instruksi terverifikasi.</li><li>Jangan membagikan PIN, OTP, kata sandi, atau kode keamanan.</li><li>Jangan membayar ke rekening pribadi atau pihak ketiga yang tidak dikonfirmasi admin.</li><li>Jika menerima perubahan rekening mendadak, hubungi admin melalui nomor resmi yang sudah Anda kenal.</li></ul><h2>Konfirmasi pembayaran</h2><p>Halaman ini tidak menampilkan nomor rekening atau QRIS agar tidak terjadi penggunaan data lama atau data yang berasal dari proyek/domain lain. Mintalah rincian yang berlaku langsung kepada admin.</p><a class="btn btn-primary" href="https://wa.me/62882019270163?text='+encodeURIComponent("Halo Mitra Abadi Transport, mohon kirimkan instruksi pembayaran resmi untuk pesanan saya.")+'" target="_blank" rel="noopener">Minta instruksi pembayaran resmi ↗</a></section>';
 const contactBody = '<section class="route-hero"><span class="eyebrow">KONTAK RESMI · PT MBAREP JAYA TRANS</span><h1>Hubungi tim <em>Mitra Abadi Transport.</em></h1><p>Untuk konsultasi travel, charter, rental, armada wisata, pengiriman paket, tiket, atau konfirmasi pembayaran, gunakan saluran resmi berikut.</p></section><section class="section"><div class="contact-grid"><article class="contact-card"><h3>WhatsApp & Telepon</h3><p><a href="https://wa.me/62882019270163">0882-0192-70163</a></p><a class="btn btn-primary" href="https://wa.me/62882019270163" target="_blank" rel="noopener">Chat WhatsApp ↗</a></article><article class="contact-card"><h3>Email resmi</h3><p><a href="mailto:info@mitraabadi.biz.id">info@mitraabadi.biz.id</a></p><a class="text-link" href="mailto:info@mitraabadi.biz.id">Kirim email ↗</a></article><article class="contact-card"><h3>Alamat operasional</h3><p>Berta Kalibangkang RT 04/01, Susukan, Banjarnegara, Jawa Tengah 53475, Indonesia</p><p>Plus Code: GC6Q+FHR</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=GC6Q%2BFHR%20Berta%20Kalibangkang%20Banjarnegara" target="_blank" rel="noopener">Lihat lokasi di Maps ↗</a></article><article class="contact-card"><h3>Jam layanan</h3><p>Permintaan konsultasi dan pemesanan dapat dikirim 24 jam setiap hari. Respons admin, jadwal, dan ketersediaan kendaraan mengikuti konfirmasi.</p></article></div></section>';
