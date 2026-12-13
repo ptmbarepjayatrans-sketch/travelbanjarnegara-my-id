@@ -7,6 +7,7 @@ const key = fs.readFileSync(path.join("public", "mitraabadi-indexnow-20261213-7f
 const keyLocation = base + "/mitraabadi-indexnow-20261213-7f3c91a2.txt";
 const sitemapUrl = base + "/sitemap.xml";
 const endpoint = "https://api.indexnow.org/indexnow";
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function getSitemapUrls(url) {
   const response = await fetch(url);
@@ -21,6 +22,20 @@ async function getSitemapUrls(url) {
   return locations;
 }
 
+let keyVerified = false;
+for (let attempt = 1; attempt <= 6; attempt++) {
+  const response = await fetch(keyLocation, { cache: "no-store" });
+  const content = response.ok ? (await response.text()).trim() : "";
+  if (response.ok && content === key) {
+    keyVerified = true;
+    console.log("IndexNow key file reachable and matches the published key.");
+    break;
+  }
+  console.log("Waiting for public key file propagation: attempt " + attempt + "/6; HTTP " + response.status + ".");
+  await wait(10000);
+}
+if (!keyVerified) throw new Error("IndexNow key file is not reachable or its contents do not match.");
+
 const urls = [...new Set(await getSitemapUrls(sitemapUrl))];
 if (urls.some(url => !url.startsWith(base + "/"))) throw new Error("Ada URL di luar host utama.");
 const batches = [];
@@ -28,21 +43,27 @@ for (let i = 0; i < urls.length; i += 10000) batches.push(urls.slice(i, i + 1000
 
 let accepted = 0;
 for (let i = 0; i < batches.length; i++) {
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host,
-      key,
-      keyLocation,
-      urlList: batches[i]
-    })
-  });
-  const message = await response.text();
-  if (response.status !== 200 && response.status !== 202) {
+  let success = false;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ host, key, keyLocation, urlList: batches[i] })
+    });
+    const message = await response.text();
+    if (response.status === 200 || response.status === 202) {
+      accepted += batches[i].length;
+      console.log("IndexNow batch " + (i + 1) + "/" + batches.length + " accepted: " + batches[i].length + " URLs; HTTP " + response.status + ".");
+      success = true;
+      break;
+    }
+    if (response.status === 403 && message.includes("SiteVerificationNotCompleted") && attempt < 6) {
+      console.log("IndexNow is still verifying site ownership; retry " + attempt + "/6.");
+      await wait(15000);
+      continue;
+    }
     throw new Error("IndexNow batch " + (i + 1) + " ditolak: HTTP " + response.status + " " + message);
   }
-  accepted += batches[i].length;
-  console.log("IndexNow batch " + (i + 1) + "/" + batches.length + " diterima: " + batches[i].length + " URL; HTTP " + response.status + ".");
+  if (!success) throw new Error("IndexNow batch " + (i + 1) + " belum diterima.");
 }
 console.log("IndexNow accepted " + accepted + " URLs for participating search engines. This does not submit URLs to Google.");
