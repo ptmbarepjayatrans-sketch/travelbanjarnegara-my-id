@@ -1155,3 +1155,11 @@ img{
   .editorial-image-panel h2{font-size:24px}
   .editorial-image-panel p{font-size:11px}
 }
+
+
+/* Do not use cropped decorative background photos behind any hero. The foreground image remains fully visible. */
+.route-hero{
+  background-image:linear-gradient(112deg,#09231f 0%,#103c33 62%,#174f43 100%)!important;
+  background-size:auto!important;background-position:center!important;
+}
+.route-hero-photo{object-fit:contain!important;mask-image:none!important}
