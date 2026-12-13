@@ -901,3 +901,75 @@ body{padding-bottom:0!important}
 @media(max-width:900px){.area-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.area-editorial-card.area-wide{grid-column:span 2}}
 @media(max-width:600px){.area-showcase{padding:52px 14px}.area-editorial-grid{gap:10px}.area-editorial-card{min-height:195px;border-radius:15px}.area-content{padding:14px}.area-content b{font-size:21px}.area-content em{font-size:9px}.area-content small{font-size:8px}.area-content strong{font-size:9px}.area-editorial-card.area-wide{min-height:210px}}
 @media(prefers-reduced-motion:reduce){.area-editorial-card img{transition:none}.area-editorial-card:hover img{transform:none}}
+
+
+/* MOBILE FIT FIX — prevent the document from shifting horizontally while preserving inner carousels. */
+@media(max-width:760px){
+ html,body{width:100%;max-width:100%;overflow-x:clip}
+ body{position:relative}
+ main{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+ main>section,.section,.tour-section,.fleet-section,.process-section,.faq-section,.route-section,.route-showcase,.area-showcase,.cta-section{max-width:100%;min-width:0}
+ .ota-topline{height:auto;min-height:36px;width:100%;padding:7px 13px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:space-between;line-height:1.45;overflow:hidden}
+ .ota-topline>span:first-child{flex:1 1 100%;white-space:normal;overflow-wrap:anywhere;font-size:9px}
+ .ota-topline>span:last-child{font-size:9px;white-space:normal}
+ .site-header{width:100%;max-width:100%;min-width:0;gap:8px;padding-left:13px;padding-right:13px}
+ .site-header>.brand{min-width:0;max-width:calc(100% - 58px);gap:7px}
+ .brand-wordmark b{font-size:12px;white-space:nowrap}
+ .brand-wordmark small{letter-spacing:.2em}
+ .menu-toggle{flex:0 0 auto}
+ .home-slider{width:100%;max-width:100%;min-width:0;margin:0;padding:8px 10px}
+ .slider-track{width:100%;max-width:100%;min-width:0;min-height:0;overflow:hidden}
+ .slide{width:100%;max-width:100%;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr);padding:25px 17px 45px;gap:0;overflow:hidden}
+ .slide-copy,.slide-art{width:100%;max-width:100%;min-width:0}
+ .slide-copy h1,.slide-copy h2{max-width:100%;font-size:clamp(30px,8.5vw,43px);overflow-wrap:anywhere;word-break:normal}
+ .slide-copy>p{max-width:100%;overflow-wrap:anywhere}
+ .slide-actions{max-width:100%;flex-wrap:wrap}
+ .slide-actions a{max-width:100%;white-space:normal;text-align:center}
+ .slide-art{min-height:165px;overflow:hidden}
+ .slide-photo{max-width:72%;height:135px}
+ .slider-controls{max-width:100%;min-width:0;flex-wrap:wrap}
+ .ota-search-wrap{width:100%;max-width:100%;min-width:0;margin-top:-28px;padding:0 12px}
+ .ota-search-card{width:100%;max-width:100%;min-width:0;padding:14px}
+ .ota-tabs{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+ .ota-search-form{width:100%;max-width:100%;min-width:0}
+ .ota-search-form>*{min-width:0}
+ .section,.tour-section,.fleet-section,.process-section,.faq-section,.route-section{width:100%;padding-left:15px;padding-right:15px}
+ .section-heading,.section-heading h2,.section-heading p{max-width:100%;overflow-wrap:anywhere}
+ .service-grid,.benefit-grid,.popular-grid,.tour-grid,.fleet-grid,.process-grid,.route-feature-grid,.area-editorial-grid,.route-context-grid{width:100%;max-width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .service-card,.benefit-card,.popular-card,.tour-card,.fleet-card,.process-grid article,.route-feature-card,.area-editorial-card{min-width:0;max-width:100%}
+ .route-groups,.route-detail,.route-map-layout,.fare-layout,.corporate-section{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+ .route-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route-feature-copy{min-width:0;flex-wrap:wrap}
+ .route-feature-copy h3,.route-feature-copy p{overflow-wrap:anywhere}
+ .booking-form{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+ .booking-form>*{min-width:0;max-width:100%}
+ .booking-form input,.booking-form select,.booking-form textarea{min-width:0;max-width:100%}
+ .fare-layout,.fare-calc-card,.fare-copy{min-width:0;max-width:100%}
+ .fare-calc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fare-calc-fields label,.fare-calc-fields input,.fare-calc-fields select{min-width:0;max-width:100%}
+ .footer{width:100%;max-width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:15px;padding-right:15px}
+ .footer>div,.footer p,.copyright,.photo-credits{min-width:0;overflow-wrap:anywhere}
+ .cta-with-image{width:100%;max-width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ .cta-illustration{width:100%;max-width:100%;height:180px;object-fit:cover}
+ .area-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .area-editorial-card.area-wide{grid-column:1/-1}
+ .whatsapp-float{max-width:calc(100vw - 24px);white-space:normal}
+}
+@media(max-width:390px){
+ .site-header{padding-left:10px;padding-right:10px}
+ .brand-mark{width:35px;height:35px;flex:0 0 35px}
+ .brand-wordmark b{font-size:11px}
+ .home-slider{padding-left:8px;padding-right:8px}
+ .slide{padding-left:14px;padding-right:14px}
+ .slide-copy h1,.slide-copy h2{font-size:clamp(28px,8.3vw,34px)}
+ .slide-actions a{flex:1 1 100%}
+ .ota-search-wrap{padding-left:9px;padding-right:9px}
+ .service-grid,.benefit-grid,.popular-grid,.tour-grid,.fleet-grid,.process-grid,.route-feature-grid,.area-editorial-grid{grid-template-columns:minmax(0,1fr)}
+ .area-editorial-card,.area-editorial-card.area-wide{grid-column:auto;min-height:190px}
+ .route-links{grid-template-columns:minmax(0,1fr)}
+ .fare-calc-fields{grid-template-columns:minmax(0,1fr)}
+ .fare-trip-field{grid-column:auto}
+ .footer{grid-template-columns:minmax(0,1fr)}
+ .footer>div:first-child,.copyright{grid-column:auto}
+ .whatsapp-float{right:10px;bottom:10px}
+}
