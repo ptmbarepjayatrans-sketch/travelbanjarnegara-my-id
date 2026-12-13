@@ -12,7 +12,7 @@ async function getSitemapUrls(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error("Tidak dapat membaca sitemap " + url + ": HTTP " + response.status);
   const xml = await response.text();
-  const locations = [...xml.matchAll(/<loc>([^<]+)</loc>/g)].map(match => match[1].trim());
+  const locations = [...xml.matchAll(new RegExp("<loc>([^<]+)</loc>", "g"))].map(match => match[1].trim());
   if (!locations.length) throw new Error("Sitemap kosong atau format tidak dikenali: " + url);
   if (xml.includes("<sitemapindex")) {
     const nested = await Promise.all(locations.map(getSitemapUrls));
