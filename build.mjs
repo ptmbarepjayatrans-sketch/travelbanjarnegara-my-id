@@ -629,7 +629,26 @@ const walkFiles = dir => fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry 
 });
 const referencedLocalImages = new Set();
 const missingLocalImages = new Set();
-const localImagePattern = /\\/gambar-lokal\\/[A-Za-z0-9._~!console.log(`Built ${urls.length} indexable URLs into dist/.`);'()*+,;=:@%/-]+/g;
+const localImagePattern = /\/gambar-lokal\/[A-Za-z0-9._~!$&'()*+,;=:@%/-]+/g;
+for (const file of walkFiles(out).filter(file => /\.(html|css|js)$/i.test(file))) {
+  const source=fs.readFileSync(file,"utf8");
+  for (const match of source.matchAll(localImagePattern)) {
+    const urlPath=match[0].split(/[?#]/,1)[0];
+    const relativePath=decodeURIComponent(urlPath.replace(/^\//,""));
+    const imageName=path.basename(relativePath);
+    referencedLocalImages.add(imageName);
+    if (!fs.existsSync(path.join(out,relativePath))) missingLocalImages.add(urlPath);
+  }
+}
+if (missingLocalImages.size) {
+  throw new Error("Missing local image assets: "+[...missingLocalImages].join(", "));
+}
+const intentionallyExcludedImages = new Set(["02_Isuzu_ELF_Mitra_Abadi_Transport.png"]);
+const unusedLocalImages = imageFiles.filter(name => !referencedLocalImages.has(name) && !intentionallyExcludedImages.has(name));
+if (unusedLocalImages.length) console.warn("Local images not yet placed on a page: "+unusedLocalImages.join(", "));
+console.log(\`Verified \${referencedLocalImages.size} referenced local image assets; no broken /gambar-lokal/ paths.\`);
+
+console.log(`Built ${urls.length} indexable URLs into dist/.`);'()*+,;=:@%/-]+/g;
 for (const file of walkFiles(out).filter(file => /\\.(html|css|js)$/i.test(file))) {
   const source=fs.readFileSync(file,"utf8");
   for (const match of source.matchAll(localImagePattern)) {
