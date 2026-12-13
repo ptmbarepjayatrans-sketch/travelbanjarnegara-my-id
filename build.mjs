@@ -62,10 +62,10 @@ const js = "/assets/app.js?v=20261213-3";
 const faviconDataUri = "/gambar-lokal/07_Favicon_Mitra_Abadi_Transport.png";
 
 const media = {
-  hiace: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2019_Toyota_HiAce_Commuter.jpg/1280px-2019_Toyota_HiAce_Commuter.jpg",
-  premio: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Toyota_HiAce_Premio_in_Melasti_Beach%2C_Bali_%2825-03-2026%29.jpg/1280px-Toyota_HiAce_Premio_in_Melasti_Beach%2C_Bali_%2825-03-2026%29.jpg",
+  hiace: "/gambar-lokal/hiace-commuter.webp",
+  premio: "/gambar-lokal/hiace-premio.webp",
   elf: "https://gambarmobil.com/foto/isuzu/402750-isuzu-elf-nlr-microbus-16-20-kursi-mobil-baru-1b6ae311-b764-40d0-b617-e35225ede7a6.jpg",
-  bus: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Terakota_Pariwisata_Jetbus5.jpg/1280px-Terakota_Pariwisata_Jetbus5.jpg",
+  bus: "/gambar-lokal/01_Bus_Pariwisata_50_Seat_Mitra_Abadi_Transport.png",
   mediumBus: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/AKDP_medium_Mojokerto%E2%80%93Joyoboyo_di_Terminal_Kertajaya_%28April_2023%29.jpg/1280px-AKDP_medium_Mojokerto%E2%80%93Joyoboyo_di_Terminal_Kertajaya_%28April_2023%29.jpg",
   plane: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pesawat.jpg/1280px-Pesawat.jpg",
   ferry: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Kapal_motor_penyeberangan_Nuha_-_Sorowako.JPG/960px-Kapal_motor_penyeberangan_Nuha_-_Sorowako.JPG",
@@ -257,10 +257,10 @@ const homeBody = `
 <section class="service-poster-slider" aria-label="Poster layanan Mitra Abadi Transport">
 <div class="poster-slider-head"><span class="eyebrow">PILIH KEBUTUHAN PERJALANAN</span><h2>Satu layanan, banyak cara untuk berangkat.</h2><p>Geser poster untuk melihat pilihan layanan dan mulai konsultasi.</p></div>
 <div class="poster-viewport"><div class="poster-track">
-<a class="service-poster poster-travel" href="/layanan/travel-antarkota/"><img class="poster-image" src="${media.hiaceReference}" alt="Foto referensi travel" loading="lazy"><span class="poster-tag">PERJALANAN ANTARKOTA</span><strong>Travel <em>PP</em></strong><small>Rencanakan perjalanan pergi dan pulang sesuai kebutuhan.</small><b>Jelajahi layanan ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
-<a class="service-poster poster-charter" href="/layanan/charter-mobil/"><img class="poster-image" src="${media.premio}" alt="Foto referensi charter" loading="lazy"><span class="poster-tag">PRIVAT & KELUARGA</span><strong>Carter <em>Kendaraan</em></strong><small>Pilihan perjalanan privat untuk keluarga, kerja, dan rombongan.</small><b>Jelajahi layanan ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
-<a class="service-poster poster-fleet" href="/armada/"><img class="poster-image" src="${media.elf}" alt="Foto referensi fleet" loading="lazy"><span class="poster-tag">PILIHAN KENDARAAN</span><strong>Hiace <em>& ELF</em></strong><small>Konsultasikan jenis armada dan kapasitas yang dibutuhkan.</small><b>Lihat pilihan armada ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
-<a class="service-poster poster-tour" href="/layanan/transportasi-wisata/"><img class="poster-image" src="${media.bus}" alt="Foto referensi tour" loading="lazy"><span class="poster-tag">WISATA & ROMBONGAN</span><strong>Jelajah <em>Indonesia</em></strong><small>Susun kebutuhan transportasi untuk agenda wisata bersama.</small><b>Jelajahi layanan ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
+<a class="service-poster poster-travel" href="/layanan/travel-antarkota/"><img class="poster-image" src="${media.doorPoster}" alt="Poster layanan travel door-to-door" loading="lazy"><span class="poster-tag">PERJALANAN ANTARKOTA</span><strong>Travel <em>PP</em></strong><small>Rencanakan perjalanan pergi dan pulang sesuai kebutuhan.</small><b>Jelajahi layanan ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
+<a class="service-poster poster-charter" href="/layanan/charter-mobil/"><img class="poster-image" src="${media.charterPoster}" alt="Poster layanan carter kendaraan" loading="lazy"><span class="poster-tag">PRIVAT & KELUARGA</span><strong>Carter <em>Kendaraan</em></strong><small>Pilihan perjalanan privat untuk keluarga, kerja, dan rombongan.</small><b>Jelajahi layanan ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
+<a class="service-poster poster-fleet" href="/armada/"><img class="poster-image" src="${media.groupPoster}" alt="Poster transportasi rombongan" loading="lazy"><span class="poster-tag">PILIHAN KENDARAAN</span><strong>Hiace <em>& ELF</em></strong><small>Konsultasikan jenis armada dan kapasitas yang dibutuhkan.</small><b>Lihat pilihan armada ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
+<a class="service-poster poster-tour" href="/layanan/transportasi-wisata/"><img class="poster-image" src="${media.tourismPoster}" alt="Poster layanan wisata Indonesia" loading="lazy"><span class="poster-tag">WISATA & ROMBONGAN</span><strong>Jelajah <em>Indonesia</em></strong><small>Susun kebutuhan transportasi untuk agenda wisata bersama.</small><b>Jelajahi layanan ↗</b><i class="poster-orbit"></i><i class="poster-road"></i></a>
 </div></div>
 <div class="poster-slider-controls"><button type="button" data-poster-prev aria-label="Poster sebelumnya">‹</button><span data-poster-count>01 / 04</span><button type="button" data-poster-next aria-label="Poster berikutnya">›</button></div>
 </section>
@@ -645,7 +645,7 @@ if (missingLocalImages.size) {
 }
 const intentionallyExcludedImages = new Set(["02_Isuzu_ELF_Mitra_Abadi_Transport.png"]);
 const unusedLocalImages = imageFiles.filter(name => !referencedLocalImages.has(name) && !intentionallyExcludedImages.has(name));
-if (unusedLocalImages.length) console.warn("Local images not yet placed on a page: "+unusedLocalImages.join(", "));
+if (unusedLocalImages.length) throw new Error("Unplaced local image assets: "+unusedLocalImages.join(", "));
 console.log("Verified "+referencedLocalImages.size+" referenced local image assets; no broken /gambar-lokal/ paths.");
 
 console.log(`Built ${urls.length} indexable URLs into dist/.`);
