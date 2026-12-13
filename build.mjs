@@ -1,8 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const root = process.cwd();
 const out = path.join(root, "dist");
+const localImageDir = path.join(root, "gambar-lokal");
+const imageFiles = fs.readdirSync(localImageDir).filter(name => /\.(png|jpe?g|webp|avif|gif)$/i.test(name));
+const seenImageHashes = new Map();
+for (const name of imageFiles) {
+  const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(localImageDir, name))).digest("hex");
+  if (seenImageHashes.has(digest)) throw new Error(`Duplicate image content: ${name} duplicates ${seenImageHashes.get(digest)}`);
+  seenImageHashes.set(digest, name);
+}
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(path.join(root, "public"), out, { recursive: true });
