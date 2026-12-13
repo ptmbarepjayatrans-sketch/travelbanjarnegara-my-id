@@ -27,7 +27,7 @@ for (const url of urls) {
   if (parsed.search || parsed.hash || parsed.username || parsed.password) {
     throw new Error("Build SEO: URL sitemap tidak boleh berisi query, fragment, atau kredensial: " + url);
   }
-  if (/[\\s<>]/.test(url)) throw new Error("Build SEO: URL tidak valid: " + url);
+  if (/[\s<>]/.test(url)) throw new Error("Build SEO: URL tidak valid: " + url);
   if (parsed.pathname !== "/" && !parsed.pathname.endsWith("/")) {
     throw new Error("Build SEO: URL harus memakai format path kanonis dengan garis miring akhir: " + url);
   }
