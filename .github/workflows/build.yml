@@ -22,6 +22,8 @@ jobs:
           node --check build.mjs
           node --check public/assets/app.js
           node --check 'functions/rute/[slug].js'
+          node --check seo-postbuild.mjs
+          node --check indexnow-submit.mjs
       - name: Verify generated pages and sitemap
         run: |
           node --input-type=module <<'NODE'
