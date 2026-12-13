@@ -26,6 +26,7 @@
         if (name.includes("bus")) return "/layanan/bus-pariwisata/";
         return "/layanan/charter-mobil/";
       }
+      if (card?.matches(".editorial-image-panel")) return window.location.pathname.startsWith("/profil/") ? "/profil/" : "/layanan/";
       if (card?.matches(".profile-brand-logo")) return "/#tentang";
       if (card?.matches(".profile-brand-poster")) return "/layanan/";
       if (card?.matches(".tour-card")) return "/layanan/transportasi-wisata/";
