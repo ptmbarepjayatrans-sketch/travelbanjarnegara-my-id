@@ -19,8 +19,18 @@ const urls = [...new Set(found)].sort();
 if (urls.length !== found.length) throw new Error("Build SEO: ditemukan URL duplikat di sitemap.");
 
 for (const url of urls) {
-  if (!url.startsWith(domain + "/")) throw new Error("Build SEO: URL di luar domain utama: " + url);
-  if (/[\s<>]/.test(url)) throw new Error("Build SEO: URL tidak valid: " + url);
+  let parsed;
+  try { parsed = new URL(url); } catch { throw new Error("Build SEO: URL tidak dapat diparse: " + url); }
+  if (parsed.protocol !== "https:" || parsed.hostname !== "travelbanjarnegara.my.id") {
+    throw new Error("Build SEO: URL harus memakai HTTPS dan domain utama: " + url);
+  }
+  if (parsed.search || parsed.hash || parsed.username || parsed.password) {
+    throw new Error("Build SEO: URL sitemap tidak boleh berisi query, fragment, atau kredensial: " + url);
+  }
+  if (/[\\s<>]/.test(url)) throw new Error("Build SEO: URL tidak valid: " + url);
+  if (parsed.pathname !== "/" && !parsed.pathname.endsWith("/")) {
+    throw new Error("Build SEO: URL harus memakai format path kanonis dengan garis miring akhir: " + url);
+  }
 }
 
 const lastmod = new Date().toISOString().slice(0, 10);
@@ -36,7 +46,7 @@ for (const name of fs.readdirSync(dist)) {
 const oneFile = makeUrlset(urls);
 if (urls.length <= 50000 && Buffer.byteLength(oneFile, "utf8") <= maxBytes) {
   fs.writeFileSync(sitemapPath, oneFile);
-  console.log("SEO sitemap valid: " + urls.length + " unique URLs, one sitemap, lastmod " + lastmod + ".");
+  console.log("SEO sitemap valid: " + urls.length + " unique canonical HTTPS URLs in one sitemap.");
 } else {
   const chunks = [];
   let current = [];
@@ -60,7 +70,7 @@ if (urls.length <= 50000 && Buffer.byteLength(oneFile, "utf8") <= maxBytes) {
   const indexXml = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     sitemapEntries.join("\n") + '\n</sitemapindex>\n';
   fs.writeFileSync(sitemapPath, indexXml);
-  console.log("SEO sitemap index valid: " + urls.length + " unique URLs split into " + chunks.length + " files, lastmod " + lastmod + ".");
+  console.log("SEO sitemap index valid: " + urls.length + " unique canonical HTTPS URLs split into " + chunks.length + " files.");
 }
 
 if (fs.statSync(sitemapPath).size > maxBytes) throw new Error("Build SEO: sitemap.xml melebihi 50 MB.");
