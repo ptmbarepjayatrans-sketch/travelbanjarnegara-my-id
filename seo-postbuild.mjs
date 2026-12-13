@@ -31,7 +31,7 @@ for (const url of urls) {
 
 const lastmod = new Date().toISOString().slice(0, 10);
 const xmlEscape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
-const makeUrlset = items => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.map(url => `  <url><loc>${xmlEscape(url)}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+const makeUrlset = items => \`<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\${items.map(url => \`  <url><loc>\${xmlEscape(url)}</loc><lastmod>\${lastmod}</lastmod></url>\`).join("\\n")}\\n</urlset>\\n\`;
 
 for (const name of fs.readdirSync(dist)) {
   if (/^sitemap-routes-\\d+\\.xml$/.test(name)) fs.rmSync(path.join(dist, name), { force: true });
@@ -40,7 +40,7 @@ for (const name of fs.readdirSync(dist)) {
 const oneFile = makeUrlset(urls);
 if (urls.length <= 50000 && Buffer.byteLength(oneFile, "utf8") <= maxBytes) {
   fs.writeFileSync(sitemapPath, oneFile);
-  console.log(`SEO sitemap valid: ${urls.length} unique URLs, one sitemap, lastmod ${lastmod}.`);
+  console.log(\`SEO sitemap valid: \${urls.length} unique URLs, one sitemap, lastmod \${lastmod}.\`);
 } else {
   const chunks = [];
   let current = [];
@@ -57,12 +57,12 @@ if (urls.length <= 50000 && Buffer.byteLength(oneFile, "utf8") <= maxBytes) {
 
   const sitemapEntries = [];
   chunks.forEach((chunk, index) => {
-    const name = `sitemap-routes-${index + 1}.xml`;
+    const name = \`sitemap-routes-\${index + 1}.xml\`;
     fs.writeFileSync(path.join(dist, name), makeUrlset(chunk));
-    sitemapEntries.push(`  <sitemap><loc>${domain}/${name}</loc><lastmod>${lastmod}</lastmod></sitemap>`);
+    sitemapEntries.push(\`  <sitemap><loc>\${domain}/\${name}</loc><lastmod>\${lastmod}</lastmod></sitemap>\`);
   });
-  fs.writeFileSync(sitemapPath, `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join("\n")}\n</sitemapindex>\n`);
-  console.log(`SEO sitemap index valid: ${urls.length} unique URLs split into ${chunks.length} files, lastmod ${lastmod}.`);
+  fs.writeFileSync(sitemapPath, \`<?xml version="1.0" encoding="UTF-8"?>\\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\${sitemapEntries.join("\\n")}\\n</sitemapindex>\\n\`);
+  console.log(\`SEO sitemap index valid: \${urls.length} unique URLs split into \${chunks.length} files, lastmod \${lastmod}.\`);
 }
 
 const sitemapBytes = fs.statSync(sitemapPath).size;
