@@ -751,7 +751,7 @@ h1,h2,h3,h4{color:#153e38;line-height:1.15;overflow-wrap:break-word}
 .benefit-card{overflow:hidden;padding:0 0 18px!important}.benefit-photo{display:block;width:100%;height:125px;object-fit:cover;margin-bottom:14px}.benefit-card .benefit-icon,.benefit-card>b,.benefit-card>p{margin-left:17px;margin-right:17px}
 .service-poster{isolation:isolate;overflow:hidden}.service-poster:before{z-index:0}.poster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;mix-blend-mode:screen;z-index:0;transition:transform .8s,opacity .5s}.service-poster:hover .poster-image{transform:scale(1.08);opacity:.42}.service-poster>*:not(.poster-image){z-index:1;position:relative}
 .tour-photo{position:relative;overflow:hidden}.tour-photo img{display:block;width:100%;height:100%;min-height:170px;object-fit:cover}.tour-photo>span{position:absolute;left:12px;bottom:12px}.fleet-photo-card>img{width:100%;height:205px;object-fit:cover}
-.booking-section{position:relative}.booking-section:before{content:"";display:block;height:190px;margin:0 auto 28px;max-width:1300px;border-radius:22px;background:linear-gradient(90deg,#092f2bd9,#092f2b22),url("${media.hiaceReference}") center 45%/cover no-repeat;box-shadow:0 16px 36px #123d321c}
+.booking-section{position:relative}.booking-section:before{content:"";display:block;height:190px;margin:0 auto 28px;max-width:1300px;border-radius:22px;background:linear-gradient(90deg,#092f2bd9,#092f2b22),url("/gambar-lokal/hiace-commuter.webp") center 45%/cover no-repeat;box-shadow:0 16px 36px #123d321c}
 @media(max-width:760px){.service-photo{height:112px}.process-photo{height:110px}.benefit-photo{height:100px}.route-photo{opacity:.4}.booking-section:before{height:145px;margin-bottom:20px;border-radius:15px}}
 
 /* LUXE EDITION: forest green, champagne accents, editorial photography and ambient motion */
@@ -1001,3 +1001,44 @@ body{padding-bottom:0!important}
  .profile-brand-poster img{border-radius:14px}
 }
 @media(prefers-reduced-motion:reduce){.home-poster-card img{transition:none}.home-poster-card:hover img{transform:none}}
+
+
+/* FINAL LOCAL IMAGE FIT — preserve poster text, vehicle proportions and mobile layout. */
+img{max-width:100%;vertical-align:middle}
+.home-poster-card img,.profile-brand-poster img{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;
+  object-position:center;background:#09231f;
+}
+.service-photo{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:230px;
+  object-fit:contain;object-position:center;background:#092b3f;
+}
+.fleet-photo,.fleet-photo-card>img{
+  display:block;width:100%;height:auto!important;aspect-ratio:16/9;max-height:260px;
+  object-fit:contain!important;object-position:center;background:#f3f1eb;
+}
+.poster-image{
+  object-fit:contain!important;object-position:center;background:#09231f;
+  opacity:.42;mix-blend-mode:normal;
+}
+.slide-photo{
+  background-position:center;background-repeat:no-repeat;background-size:contain;
+}
+.profile-brand-logo img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain}
+.area-editorial-card img,.popular-card img,.tour-photo img,.route-hero-photo,.route-photo,
+.benefit-photo,.process-photo,.cta-illustration{
+  max-width:100%;object-position:center;
+}
+@media(max-width:760px){
+  .home-poster-grid{grid-template-columns:minmax(0,1fr)}
+  .home-poster-card img{aspect-ratio:16/9;max-height:none}
+  .service-photo{height:auto!important;aspect-ratio:16/9;max-height:220px}
+  .fleet-photo,.fleet-photo-card>img{height:auto!important;aspect-ratio:16/9;max-height:220px}
+  .slide-art{min-height:145px}
+  .slide-photo{width:100%;height:145px;max-width:100%}
+  .profile-brand-logo img{max-height:190px}
+}
+@media(max-width:390px){
+  .home-poster-showcase,.profile-brand-visual{min-width:0}
+  .home-poster-card,.service-card,.fleet-card{min-width:0;max-width:100%}
+}
