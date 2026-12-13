@@ -881,3 +881,23 @@ body{padding-bottom:0!important}
  .fare-result{padding:18px}
 }
 @media(max-width:390px){.fare-calc-fields{grid-template-columns:1fr}.fare-trip-field{grid-column:auto}}
+
+
+/* Expanded destination coverage: editorial photo tiles in the existing forest-green / champagne system. */
+.area-showcase{padding-top:76px;padding-bottom:78px;background:linear-gradient(180deg,#fbfaf7 0%,#f3f0e8 100%)}
+.area-showcase .section-heading{max-width:850px;margin:0 auto 30px}
+.area-editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1320px;margin:0 auto}
+.area-editorial-card{position:relative;display:block;min-height:245px;overflow:hidden;border:1px solid #c6a66b77;border-radius:19px;background:#123b32;box-shadow:0 15px 36px #102b2715;color:#fff;isolation:isolate}
+.area-editorial-card.area-wide{grid-column:span 2}
+.area-editorial-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .8s;z-index:-2}
+.area-editorial-card:hover img{transform:scale(1.07);filter:saturate(1.12)}
+.area-shade{position:absolute;inset:0;background:linear-gradient(90deg,#071f1def 0%,#09231fb8 48%,#09231f16 100%),linear-gradient(0deg,#071f1d99,transparent 70%);z-index:-1}
+.area-content{position:absolute;inset:auto 0 0;padding:23px;display:grid;gap:7px}
+.area-content small{color:#e1c58f;font-size:9px;font-weight:900;letter-spacing:.18em}
+.area-content b{font:500 clamp(23px,2.5vw,31px)/1.08 Georgia,serif;color:#fff}
+.area-content em{font-style:normal;color:#e2e9e1;font-size:11px;line-height:1.6}
+.area-content strong{margin-top:7px;color:#f1d69e;font-size:10px;letter-spacing:.08em}
+.area-disclaimer{max-width:1320px;margin:17px auto 0;color:#758078;font-size:10px;line-height:1.8}
+@media(max-width:900px){.area-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.area-editorial-card.area-wide{grid-column:span 2}}
+@media(max-width:600px){.area-showcase{padding:52px 14px}.area-editorial-grid{gap:10px}.area-editorial-card{min-height:195px;border-radius:15px}.area-content{padding:14px}.area-content b{font-size:21px}.area-content em{font-size:9px}.area-content small{font-size:8px}.area-content strong{font-size:9px}.area-editorial-card.area-wide{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.area-editorial-card img{transition:none}.area-editorial-card:hover img{transform:none}}
