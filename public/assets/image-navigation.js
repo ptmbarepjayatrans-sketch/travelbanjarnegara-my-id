@@ -19,8 +19,15 @@
         const heading = card.querySelector("h2,h3");
         return serviceTargets[(heading?.textContent || "").trim().toLowerCase()] || "/layanan/";
       }
-      if (card?.matches(".fleet-card")) return "/armada/";
-      if (card?.matches(".profile-brand-logo,.profile-brand-poster")) return "/profil/";
+      if (card?.matches(".fleet-card")) {
+        const name = (card.querySelector("h2,h3")?.textContent || "").toLowerCase();
+        if (name.includes("hiace")) return "/layanan/sewa-hiace/";
+        if (name.includes("elf")) return "/layanan/sewa-elf/";
+        if (name.includes("bus")) return "/layanan/bus-pariwisata/";
+        return "/layanan/charter-mobil/";
+      }
+      if (card?.matches(".profile-brand-logo")) return "/#tentang";
+      if (card?.matches(".profile-brand-poster")) return "/layanan/";
       if (card?.matches(".tour-card")) return "/layanan/transportasi-wisata/";
       if (card?.matches(".process-grid article,.benefit-card")) return "/layanan/";
       if (card?.matches(".route-hero,.route-detail")) return "/#rute";
