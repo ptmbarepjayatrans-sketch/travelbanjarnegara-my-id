@@ -38,7 +38,7 @@
     };
     document.querySelectorAll("img").forEach((img) => {
       if (img.closest("a") || img.closest("svg") || img.dataset.noNavigation === "true") return;
-      const card = img.closest(".service-card,.fleet-card,.tour-card,.process-grid article,.benefit-card,.profile-brand-logo,.profile-brand-poster,.route-hero,.route-detail,.cta-section,.service-poster");
+      const card = img.closest(".service-card,.fleet-card,.tour-card,.process-grid article,.benefit-card,.editorial-image-panel,.profile-brand-logo,.profile-brand-poster,.route-hero,.route-detail,.cta-section,.service-poster");
       const heading = card?.querySelector("h1,h2,h3,h4,b,strong");
       const label = (heading?.textContent || img.alt || "Lihat informasi gambar").trim().replace(/\s+/g," ");
       if (!img.alt) img.alt = label;
