@@ -246,6 +246,19 @@ const homeBody = `
  <a class="popular-card" href="#paket-wisata"><img src="${media.tanahlot}" alt="Pura Tanah Lot, Bali" loading="lazy"><span>BALI</span><b>Ubud & Tanah Lot</b><small>Budaya dan panorama ↗</small></a>
 </div></section>
 
+<section class="area-showcase section reveal" id="area-layanan">
+ <div class="section-heading"><span class="eyebrow">JANGKAUAN PERJALANAN</span><h2>Rencanakan perjalanan lintas kota dan provinsi.</h2><p>Jelajahi kawasan tujuan yang sering menjadi referensi konsultasi. Sebutkan kota asal, kota tujuan, tanggal, serta titik jemput agar admin dapat memeriksa kebutuhan perjalanan Anda.</p></div>
+ <div class="area-editorial-grid">
+  <a class="area-editorial-card area-wide" href="#rute"><img src="${media.jakarta}" alt="Pemandangan kawasan Jakarta sebagai referensi perjalanan Jabodetabek" loading="lazy"><span class="area-shade"></span><span class="area-content"><small>KAWASAN METROPOLITAN</small><b>Jabodetabek</b><em>Jakarta · Bogor · Depok · Tangerang · Bekasi</em><strong>Jelajahi rute ↗</strong></span></a>
+  <a class="area-editorial-card" href="#rute"><img src="${media.bandung}" alt="Lanskap kawasan Bandung Jawa Barat" loading="lazy"><span class="area-shade"></span><span class="area-content"><small>JAWA BARAT</small><b>Bandung & sekitarnya</b><em>Cirebon · Garut · Tasikmalaya</em><strong>Jelajahi rute ↗</strong></span></a>
+  <a class="area-editorial-card" href="#rute"><img src="${media.central}" alt="Lanskap Jawa Tengah" loading="lazy"><span class="area-shade"></span><span class="area-content"><small>JAWA TENGAH</small><b>Banjarnegara & sekitarnya</b><em>Purwokerto · Semarang · Solo</em><strong>Jelajahi rute ↗</strong></span></a>
+  <a class="area-editorial-card" href="#rute"><img src="${media.yogyakarta}" alt="Kawasan Yogyakarta sebagai inspirasi tujuan perjalanan" loading="lazy"><span class="area-shade"></span><span class="area-content"><small>DAERAH ISTIMEWA YOGYAKARTA</small><b>Yogyakarta</b><em>Sleman · Bantul · Kulon Progo</em><strong>Jelajahi rute ↗</strong></span></a>
+  <a class="area-editorial-card" href="#rute"><img src="${media.surabaya}" alt="Kawasan Surabaya Jawa Timur" loading="lazy"><span class="area-shade"></span><span class="area-content"><small>JAWA TIMUR</small><b>Surabaya & Malang</b><em>Kediri · Madiun · Banyuwangi</em><strong>Jelajahi rute ↗</strong></span></a>
+  <a class="area-editorial-card" href="#rute"><img src="${media.bali}" alt="Pemandangan Pulau Bali sebagai referensi perjalanan" loading="lazy"><span class="area-shade"></span><span class="area-content"><small>PULAU BALI</small><b>Denpasar & sekitarnya</b><em>Badung · Gianyar · Tabanan</em><strong>Jelajahi rute ↗</strong></span></a>
+ </div>
+ <p class="area-disclaimer">Foto merupakan ilustrasi kawasan tujuan. Daftar wilayah bukan jaminan jadwal atau layanan tersedia setiap hari; cakupan penjemputan, rute, dan ketersediaan perjalanan dikonfirmasi admin.</p>
+</section>
+
 
 <section class="trust-strip"><span>MITRA PERJALANAN ANDA</span><b>Antar kota</b><b>Antar provinsi</b><b>Travel PP</b><b>Carter & rental</b></section>
 <section class="section" id="layanan"><div class="section-heading"><span class="eyebrow">LAYANAN KAMI</span><h2>Satu mitra untuk berbagai kebutuhan perjalanan.</h2><p>Ceritakan kebutuhan perjalanan Anda. Tim kami akan membantu memeriksa pilihan layanan, rute, jadwal, dan estimasi biaya.</p></div>
