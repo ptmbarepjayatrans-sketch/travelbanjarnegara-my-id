@@ -29,15 +29,46 @@ const regionGuides = {
     checks: ["Pastikan pelabuhan asal dan tujuan serta kebutuhan membawa kendaraan atau penumpang menyeberang.", "Konfirmasikan jadwal dan tiket penyeberangan secara terpisah; jangan menganggapnya otomatis termasuk tarif.", "Sediakan waktu cadangan untuk antrean, proses pelabuhan, dan perubahan operasional penyeberangan."]
   }
 };
+const endpointGuidance = (name, type, side) => {
+  const safeName = escapeHtml(name);
+  if (type === "Kecamatan") return {
+    title: side === "asal" ? "Menentukan titik jemput kecamatan" : "Menentukan titik antar kecamatan",
+    text: "Untuk wilayah " + safeName + ", cantumkan desa atau kelurahan, nama jalan, nomor rumah bila ada, serta patokan yang mudah dikenali. Nama kecamatan saja belum cukup untuk memastikan akses kendaraan sampai alamat.",
+    checks: ["Sebutkan desa/kelurahan dan patokan alamat, bukan hanya nama kecamatan.", "Informasikan kondisi jalan lingkungan, lebar akses, dan lokasi berhenti yang aman.", "Jika alamat sulit ditemukan, tentukan titik temu yang disepakati bersama admin."]
+  };
+  if (type === "Kabupaten" || type === "Kota" || type === "Wilayah") return {
+    title: side === "asal" ? "Menentukan titik jemput wilayah" : "Menentukan titik antar wilayah",
+    text: "Wilayah " + safeName + " dapat mencakup beberapa kecamatan dengan akses yang berbeda. Lengkapi kecamatan, desa atau kelurahan, jalan, dan patokan agar titik perjalanan tidak hanya mengacu pada pusat kabupaten/kota.",
+    checks: ["Pastikan kecamatan dan desa/kelurahan tujuan sudah benar.", "Kirim patokan atau tautan pin lokasi bila tersedia.", "Konfirmasikan apakah kendaraan dapat masuk sampai alamat atau perlu titik temu."]
+  };
+  if (type === "Provinsi") return {
+    title: side === "asal" ? "Menentukan kota asal dalam provinsi" : "Menentukan kota tujuan dalam provinsi",
+    text: "Nama " + safeName + " menunjukkan wilayah provinsi yang luas, bukan satu alamat penjemputan atau pengantaran. Sebutkan kabupaten/kota dan kecamatan yang sebenarnya agar jarak serta cakupan layanan dapat diperiksa.",
+    checks: ["Tentukan kabupaten/kota di dalam provinsi.", "Lengkapi kecamatan, desa/kelurahan, dan patokan alamat.", "Jangan memakai nama provinsi sebagai satu-satunya titik untuk menghitung biaya final."]
+  };
+  return {
+    title: side === "asal" ? "Memastikan titik awal perjalanan" : "Memastikan titik akhir perjalanan",
+    text: "Untuk " + safeName + ", pastikan nama kabupaten/kota, kecamatan, dan alamat akhir sesuai lokasi yang benar. Titik pusat wilayah pada peta hanya gambaran awal, bukan alamat jemput atau antar.",
+    checks: ["Lengkapi alamat sampai tingkat jalan atau patokan lokasi.", "Pastikan titik berhenti aman dan dapat dijangkau kendaraan.", "Konfirmasikan perubahan titik jemput atau tujuan sebelum perjalanan."]
+  };
+};
 const buildRouteContext = route => {
   const guide = regionGuides[route.province] || {
-    summary: "Karakter akses tujuan perlu diperiksa berdasarkan alamat sebenarnya. Nama wilayah saja belum cukup untuk memastikan jalur kendaraan atau cakupan layanan.",
-    checks: ["Lengkapi alamat asal dan tujuan sampai tingkat jalan atau patokan lokasi.", "Konfirmasikan akses kendaraan, jadwal, jumlah penumpang, dan barang bawaan.", "Minta pemeriksaan cakupan layanan, biaya tambahan, dan tarif final dari admin."]
+    summary: "Akses menuju wilayah ini perlu diperiksa dari alamat sebenarnya. Nama provinsi atau kabupaten/kota tidak otomatis menunjukkan titik jemput, jalur kendaraan, atau cakupan layanan.",
+    checks: ["Lengkapi alamat asal dan tujuan sampai tingkat kecamatan, desa/kelurahan, jalan, atau patokan lokasi.", "Sampaikan jumlah penumpang, bagasi, tanggal, serta kebutuhan perjalanan pulang dan pergi.", "Minta admin memeriksa akses kendaraan, cakupan layanan, biaya tambahan, dan tarif final."]
   };
   const from = escapeHtml(route.from), to = escapeHtml(route.to), province = escapeHtml(route.province);
-  const checks = guide.checks.map(item => "<li>" + escapeHtml(item) + "</li>").join("");
-  return '<section class="section route-local-context" id="panduan-wilayah"><div class="section-heading"><span class="eyebrow">PANDUAN KHUSUS WILAYAH</span><h2 id="bagian-panduan-perjalanan-wilayah">Panduan perjalanan wilayah.</h2><p>Rencana perjalanan dari <strong>' + from + '</strong> menuju <strong>' + to + '</strong>, dengan wilayah tujuan di <strong>' + province + '</strong>.</p></div><div class="route-context-grid"><article><h3 id="bagian-karakter-area-tujuan">Karakter area tujuan</h3><p>' + escapeHtml(guide.summary) + '</p><p>Jenis area yang dituju: ' + escapeHtml(route.toType || "Wilayah") + '. Pastikan nama kecamatan, desa/kelurahan, alamat jalan, dan patokan lokasi sesuai tujuan sebenarnya.</p></article><article><h3 id="bagian-pemeriksaan-sebelum-keberangkatan">Pemeriksaan sebelum keberangkatan</h3><ul>' + checks + '</ul></article><article><h3 id="bagian-informasi-untuk-penawaran">Informasi untuk penawaran</h3><p>Untuk rute ' + from + ' ↔ ' + to + ', siapkan tanggal pergi dan pulang, jumlah penumpang, ukuran bagasi, alamat jemput/antar, kebutuhan singgah, serta pilihan layanan. Admin perlu memeriksa cakupan layanan, jadwal, ketersediaan armada, biaya tambahan, dan harga final sebelum pesanan disetujui.</p></article></div><p class="route-context-note">Informasi ini merupakan panduan perencanaan wilayah, bukan jaminan jadwal, ketersediaan kendaraan, waktu tempuh, atau penawaran harga. Semua detail harus dikonfirmasi admin.</p></section>';
-};
+  const origin = endpointGuidance(route.from, route.fromType, "asal");
+  const destination = endpointGuidance(route.to, route.toType, "tujuan");
+  const list = items => items.map(item => "<li>" + escapeHtml(item) + "</li>").join("");
+  const crossProvince = route.province !== "Jawa Tengah";
+  const transferNote = route.province === "Bali"
+    ? "Rute tujuan berada di Bali. Perjalanan dapat melibatkan penyeberangan laut; pelabuhan, jadwal, tiket, ketentuan kendaraan, cuaca, dan biaya penyeberangan wajib diperiksa terpisah sebelum keberangkatan."
+    : crossProvince
+      ? "Rute ini melintasi wilayah provinsi dari titik asal di Jawa Tengah menuju " + province + ". Jalur, kebutuhan singgah, biaya tol, dan kemungkinan biaya lintas wilayah perlu dikonfirmasi berdasarkan alamat sebenarnya."
+      : "Rute ini berada dalam wilayah Jawa Tengah. Meski berada di provinsi yang sama, jarak dan akses dapat berbeda menurut kecamatan serta alamat akhir.";
+  return '<section class="section route-local-context" id="panduan-wilayah"><div class="section-heading"><span class="eyebrow">PANDUAN KHUSUS RUTE</span><h2>Panduan perjalanan ' + from + ' menuju ' + to + '.</h2><p>Halaman ini membahas permintaan perjalanan pulang-pergi dari <strong>' + from + '</strong> (' + escapeHtml(route.fromType || "wilayah") + ') menuju <strong>' + to + '</strong> (' + escapeHtml(route.toType || "wilayah") + '), dengan wilayah tujuan di <strong>' + province + '</strong>. Informasi titik awal dan titik akhir dibedakan agar alamat tidak tertukar saat meminta penawaran.</p></div><div class="route-context-grid"><article><h3>' + escapeHtml(origin.title) + '</h3><p>' + escapeHtml(origin.text) + '</p><ul>' + list(origin.checks) + '</ul></article><article><h3>' + escapeHtml(destination.title) + '</h3><p>' + escapeHtml(destination.text) + '</p><ul>' + list(destination.checks) + '</ul></article><article><h3>Karakter perjalanan rute ini</h3><p>' + escapeHtml(guide.summary) + '</p><p>' + escapeHtml(transferNote) + '</p><ul>' + list(guide.checks) + '</ul></article><article><h3>Data untuk penawaran PP</h3><p>Untuk perjalanan ' + from + ' ↔ ' + to + ', siapkan tanggal pergi dan pulang, alamat jemput di ' + from + ', alamat antar di ' + to + ', jumlah penumpang, ukuran bagasi, kebutuhan singgah, dan jenis layanan. Admin akan memeriksa cakupan layanan, akses jalan, jadwal, ketersediaan armada, biaya tambahan, serta harga final sebelum pesanan disetujui.</p></article></div><p class="route-context-note">Peta dan informasi wilayah merupakan bahan perencanaan awal. Tidak ada jaminan jadwal, ketersediaan kendaraan, waktu tempuh, atau harga final sebelum admin memeriksa alamat dan mengonfirmasi pesanan.</p></section>';
+}
 export async function onRequest(context) {
   const { request, env, params } = context;
   const slug = String(params.slug || "").split("/").filter(Boolean).join("");
