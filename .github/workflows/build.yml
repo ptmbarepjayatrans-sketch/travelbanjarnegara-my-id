@@ -50,7 +50,7 @@ jobs:
           if(!routeTemplate.includes('name="robots" content="noindex,nofollow"')) throw new Error('Internal route template must be noindex');
           if(Object.values(routeIndex).some(r=>!r.province||!r.fromType||!r.toType)) throw new Error('Route records missing region metadata');
           const {onRequest}=await import('./functions/rute/[slug].js');
-          const assetFiles={'/assets/route-index.json':'dist/assets/route-index.json','/assets/route-template-meta.json':'dist/assets/route-template-meta.json','/_route-template.html':'dist/_route-template.html'};
+          const assetFiles={'/assets/route-index.json':'dist/assets/route-index.json','/assets/route-template-meta.json':'dist/assets/route-template-meta.json','/assets/route-tourism-index.json':'dist/assets/route-tourism-index.json','/_route-template.html':'dist/_route-template.html'};
           const env={ASSETS:{fetch:async request=>{const file=assetFiles[new URL(request.url).pathname];return file?new Response(fs.readFileSync(file)):new Response('Not found',{status:404});}}};
           for(const province of ['Daerah Khusus Ibukota Jakarta','Jawa Barat','Bali']){
             const [routeSlug,route]=Object.entries(routeIndex).find(([,value])=>value.province===province)||[];
