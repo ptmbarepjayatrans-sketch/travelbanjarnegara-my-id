@@ -3,8 +3,8 @@ import path from "node:path";
 
 const host = "travelbanjarnegara.my.id";
 const base = "https://" + host;
-const key = fs.readFileSync(path.join("public", "mitraabadi-indexnow-20261213-7f3c91a2.txt"), "utf8").trim();
-const keyLocation = base + "/mitraabadi-indexnow-20261213-7f3c91a2.txt";
+const key = fs.readFileSync(path.join("public", "62948625f54743999120114220c3f5e4.txt"), "utf8").trim();
+const keyLocation = base + "/62948625f54743999120114220c3f5e4.txt";
 const sitemapUrl = base + "/sitemap.xml";
 const endpoint = "https://api.indexnow.org/indexnow";
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
