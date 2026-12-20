@@ -141,7 +141,6 @@ if(routeMapElement){
   const mapButton=document.querySelector("#calculate-route");
   const status=document.querySelector("#route-map-status");
   const distanceOutput=document.querySelector("#route-distance");
-  const personOutput=document.querySelector("#estimate-person");
   const totalOutput=document.querySelector("#estimate-total");
   const countOutput=document.querySelector("#estimate-count");
   const passengerSelect=document.querySelector("#route-passengers");
@@ -175,15 +174,13 @@ if(routeMapElement){
     if(!Number.isFinite(routeDistanceKm))return;
     const passengers=Math.max(1,Number(passengerSelect?.value||1));
     const roundTripKm=routeDistanceKm*2;
-    /* Tarif dasar final untuk seluruh rute: Rp650 per km per penumpang. */
-    const perPerson=Math.round(roundTripKm*650);
-    const groupTotal=perPerson*passengers;
+    /* Internal calculation; only the group total is shown to visitors. */
+    const groupTotal=Math.round(roundTripKm*650*passengers);
     if(distanceOutput)distanceOutput.textContent=routeDistanceKm.toLocaleString("id-ID",{maximumFractionDigits:1})+" km sekali arah · "+roundTripKm.toLocaleString("id-ID",{maximumFractionDigits:1})+" km PP";
-    if(personOutput)personOutput.textContent=rupiah(perPerson);
     if(totalOutput)totalOutput.textContent=rupiah(groupTotal);
     if(countOutput)countOutput.textContent=passengers+" penumpang";
     if(whatsappLink){
-      const message="Halo Mitra Abadi Transport, saya ingin memesan perjalanan PP "+routeFrom+" ↔ "+routeTo+". Tarif dasar final Rp650 per km per penumpang. Jarak peta perkiraan sekali arah: "+routeDistanceKm.toFixed(1)+" km (PP "+roundTripKm.toFixed(1)+" km). Jumlah penumpang: "+passengers+". Tarif dasar per penumpang PP: "+rupiah(perPerson)+". Total tarif dasar: "+rupiah(groupTotal)+". Mohon hitungkan kembali berdasarkan alamat jemput/antar lengkap dan informasikan biaya tambahan seperti tol, parkir, atau penyeberangan sebelum saya menyetujui pesanan.";
+      const message="Halo Mitra Abadi Transport, saya ingin konsultasi perjalanan PP "+routeFrom+" ↔ "+routeTo+". Jarak peta perkiraan sekali arah: "+routeDistanceKm.toFixed(1)+" km (PP "+roundTripKm.toFixed(1)+" km). Jumlah penumpang: "+passengers+". Estimasi total perjalanan: "+rupiah(groupTotal)+". Mohon konfirmasi penawaran final berdasarkan alamat jemput/antar lengkap. Biaya tol, parkir, penyeberangan, waktu tunggu, dan kebutuhan khusus mohon diinformasikan terpisah sebelum saya menyetujui pesanan.";
       whatsappLink.href="https://wa.me/62882019270163?text="+encodeURIComponent(message);
     }
   };
@@ -315,7 +312,7 @@ if(slides.length){
 })();
 
 
-/* Homepage fare estimator: transparent base tariff, Rp650/km/passenger. */
+/* Homepage fare estimator: show only the total for the selected passenger count. */
 (()=>{
  const distance=document.querySelector("#fare-distance");
  const passengers=document.querySelector("#fare-passengers");
@@ -329,15 +326,14 @@ if(slides.length){
   const pax=Math.max(1,Number(passengers.value||1));
   if(!Number.isFinite(km)||km<=0){
    total.textContent="Masukkan jarak";
-   detail.textContent="Isi jarak sekali jalan untuk menghitung estimasi tarif dasar.";
+   detail.textContent="Isi jarak sekali jalan untuk menghitung estimasi total biaya.";
    return;
   }
   const multiplier=trip.value==="pp"?2:1;
   const distanceTotal=km*multiplier;
-  const perPerson=Math.round(distanceTotal*650);
-  const groupTotal=perPerson*pax;
+  const groupTotal=Math.round(distanceTotal*650*pax);
   total.textContent=money(groupTotal);
-  detail.textContent=distanceTotal.toLocaleString("id-ID",{maximumFractionDigits:1})+" km total · "+pax+" penumpang · "+money(perPerson)+" per penumpang.";
+  detail.textContent=distanceTotal.toLocaleString("id-ID",{maximumFractionDigits:1})+" km total · "+pax+" penumpang.";
  };
  [distance,passengers,trip].forEach(control=>control.addEventListener("input",update));
  [passengers,trip].forEach(control=>control.addEventListener("change",update));
