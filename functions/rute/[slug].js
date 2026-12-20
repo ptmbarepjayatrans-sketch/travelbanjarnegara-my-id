@@ -69,6 +69,18 @@ const buildRouteContext = route => {
       : "Rute ini berada dalam wilayah Jawa Tengah. Meski berada di provinsi yang sama, jarak dan akses dapat berbeda menurut kecamatan serta alamat akhir.";
   return '<section class="section route-local-context" id="panduan-wilayah"><div class="section-heading"><span class="eyebrow">PANDUAN KHUSUS RUTE</span><h2>Panduan perjalanan ' + from + ' menuju ' + to + '.</h2><p>Halaman ini membahas permintaan perjalanan pulang-pergi dari <strong>' + from + '</strong> (' + escapeHtml(route.fromType || "wilayah") + ') menuju <strong>' + to + '</strong> (' + escapeHtml(route.toType || "wilayah") + '), dengan wilayah tujuan di <strong>' + province + '</strong>. Informasi titik awal dan titik akhir dibedakan agar alamat tidak tertukar saat meminta penawaran.</p></div><div class="route-context-grid"><article><h3>' + escapeHtml(origin.title) + '</h3><p>' + escapeHtml(origin.text) + '</p><ul>' + list(origin.checks) + '</ul></article><article><h3>' + escapeHtml(destination.title) + '</h3><p>' + escapeHtml(destination.text) + '</p><ul>' + list(destination.checks) + '</ul></article><article><h3>Karakter perjalanan rute ini</h3><p>' + escapeHtml(guide.summary) + '</p><p>' + escapeHtml(transferNote) + '</p><ul>' + list(guide.checks) + '</ul></article><article><h3>Data untuk penawaran PP</h3><p>Untuk perjalanan ' + from + ' ↔ ' + to + ', siapkan tanggal pergi dan pulang, alamat jemput di ' + from + ', alamat antar di ' + to + ', jumlah penumpang, ukuran bagasi, kebutuhan singgah, dan jenis layanan. Admin akan memeriksa cakupan layanan, akses jalan, jadwal, ketersediaan armada, biaya tambahan, serta harga final sebelum pesanan disetujui.</p></article></div><p class="route-context-note">Peta dan informasi wilayah merupakan bahan perencanaan awal. Tidak ada jaminan jadwal, ketersediaan kendaraan, waktu tempuh, atau harga final sebelum admin memeriksa alamat dan mengonfirmasi pesanan.</p></section>';
 }
+const buildTourSection = (route, tourismIndex) => {
+  const items = Array.isArray(tourismIndex?.[route.province]) ? tourismIndex[route.province] : [];
+  const cards = items.map(item => {
+    const message = "Halo Mitra Abadi Transport, saya ingin konsultasi wisata " + item.name + " untuk rute " + route.from + " ke " + route.to + ". Mohon info itinerary dan penawaran.";
+    return '<article class="tour-card"><div class="tour-copy"><span class="eyebrow">' + escapeHtml(item.category || "Destinasi") + '</span><h3>' + escapeHtml(item.name) + '</h3><p>' + escapeHtml(item.description) + '</p><a href="https://wa.me/62882019270163?text=' + encodeURIComponent(message) + '" target="_blank" rel="noopener">Konsultasikan tujuan ini ↗</a></div></article>';
+  }).join("");
+  const intro = items.length
+    ? "Pilihan inspirasi wisata di " + route.province + " untuk dipertimbangkan setelah tujuan dan tanggal perjalanan dikonfirmasi."
+    : "Sampaikan kota tujuan dan minat perjalanan kepada admin untuk membahas opsi wisata yang sesuai.";
+  return '<section class="tour-section"><div class="section-heading"><span class="eyebrow">PAKET WISATA & DESTINASI</span><h2>Inspirasi wisata di ' + escapeHtml(route.province) + '.</h2><p>' + escapeHtml(intro) + ' Destinasi merupakan referensi, bukan paket atau tiket yang otomatis termasuk.</p></div>' + (cards ? '<div class="tour-grid">' + cards + '</div>' : '') + '<p class="tour-disclaimer">Itinerary, transportasi, tiket masuk, penginapan, makan, durasi, dan harga dibahas berdasarkan permintaan serta dikonfirmasi admin. Rekomendasi destinasi bukan konfirmasi ketersediaan paket.</p></section>';
+};
+
 export async function onRequest(context) {
   const { request, env, params } = context;
   const slug = String(params.slug || "").split("/").filter(Boolean).join("");
@@ -87,18 +99,20 @@ export async function onRequest(context) {
     return Response.redirect(destination.toString(), 301);
   }
   const asset = (path) => env.ASSETS.fetch(new Request(new URL(path, request.url)));
-  const [indexResponse, metaResponse, templateResponse] = await Promise.all([
+  const [indexResponse, metaResponse, templateResponse, tourismResponse] = await Promise.all([
     asset("/assets/route-index.json"),
     asset("/assets/route-template-meta.json"),
-    asset("/_route-template.html")
+    asset("/_route-template.html"),
+    asset("/assets/route-tourism-index.json")
   ]);
-  if (!indexResponse.ok || !metaResponse.ok || !templateResponse.ok) {
+  if (!indexResponse.ok || !metaResponse.ok || !templateResponse.ok || !tourismResponse.ok) {
     return new Response("Halaman rute sedang disiapkan.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
   }
-  const [routes, meta, template] = await Promise.all([
+  const [routes, meta, template, tourismIndex] = await Promise.all([
     indexResponse.json(),
     metaResponse.json(),
-    templateResponse.text()
+    templateResponse.text(),
+    tourismResponse.json()
   ]);
   const route = routes[slug];
   if (!route) {
@@ -112,7 +126,8 @@ export async function onRequest(context) {
     .replaceAll("__TO__", String(route.to).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;"))
     .replaceAll("__PROVINCE__", String(route.province).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;"))
     .replaceAll("__ROUTE_SLUG__", slug)
-    .replaceAll("__REVERSE_SLUG__", route.reverseSlug);
+    .replaceAll("__REVERSE_SLUG__", route.reverseSlug)
+    .replaceAll("__ROUTE_HERO_IMAGE__", escapeHtml(route.photo || "/gambar-lokal/01-hero-utama.png"));
   const routeCanonical = new URL("/rute/" + slug + "/", request.url).toString();
   const routeDescription = "Informasi perjalanan PP " + route.from + " dan " + route.to + ", wilayah " + route.province + ". Pelajari panduan area, peta jalan, estimasi perjalanan, layanan, dan hal yang perlu dikonfirmasi sebelum memesan.";
   const schema = {
@@ -132,12 +147,18 @@ export async function onRequest(context) {
     }
   };
   const safeSchema = JSON.stringify(schema).replace(/</g, "\\u003c");
-  const contextStart = html.indexOf('<section class="section route-local-context" id="panduan-wilayah">');
-  const contextEnd = contextStart >= 0 ? html.indexOf("</section>", contextStart) + 10 : -1;
+  const tourStart = html.indexOf('<section class="tour-section" id="route-tourism-placeholder">');
+  const tourEnd = tourStart >= 0 ? html.indexOf("</section>", tourStart) + 10 : -1;
+  if (tourStart < 0 || tourEnd <= tourStart) {
+    return new Response("Template destinasi rute tidak lengkap.", { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+  const htmlWithTour = html.slice(0, tourStart) + buildTourSection(route, tourismIndex) + html.slice(tourEnd);
+  const contextStart = htmlWithTour.indexOf('<section class="section route-local-context" id="panduan-wilayah">');
+  const contextEnd = contextStart >= 0 ? htmlWithTour.indexOf("</section>", contextStart) + 10 : -1;
   if (contextStart < 0 || contextEnd <= contextStart) {
     return new Response("Template panduan rute tidak lengkap.", { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
-  const htmlWithContext = html.slice(0, contextStart) + buildRouteContext(route) + html.slice(contextEnd);
+  const htmlWithContext = htmlWithTour.slice(0, contextStart) + buildRouteContext(route) + htmlWithTour.slice(contextEnd);
   const enrichedHtml = htmlWithContext.replace("</head>", '<script type="application/ld+json">' + safeSchema + '</script></head>');
   return new Response(enrichedHtml, {
     status: 200,
