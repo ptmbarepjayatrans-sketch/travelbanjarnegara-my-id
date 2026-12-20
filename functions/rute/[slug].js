@@ -72,6 +72,20 @@ const buildRouteContext = route => {
 export async function onRequest(context) {
   const { request, env, params } = context;
   const slug = String(params.slug || "").split("/").filter(Boolean).join("");
+  const routeAliases = {
+    "banjarnegara-ke-jakarta": "banjarnegara-ke-kota-administrasi-jakarta-pusat",
+    "purbalingga-ke-bandung": "purbalingga-ke-kota-bandung",
+    "banyumas-ke-yogyakarta": "banyumas-ke-kota-yogyakarta",
+    "cilacap-ke-semarang": "cilacap-ke-kota-semarang",
+    "kebumen-ke-surabaya": "kebumen-ke-kota-surabaya",
+    "banjarnegara-ke-denpasar": "banjarnegara-ke-kota-denpasar"
+  };
+  const canonicalSlug = routeAliases[slug];
+  if (canonicalSlug) {
+    const destination = new URL(request.url);
+    destination.pathname = "/rute/" + canonicalSlug + "/";
+    return Response.redirect(destination.toString(), 301);
+  }
   const asset = (path) => env.ASSETS.fetch(new Request(new URL(path, request.url)));
   const [indexResponse, metaResponse, templateResponse] = await Promise.all([
     asset("/assets/route-index.json"),
