@@ -36,8 +36,16 @@ for (let attempt = 1; attempt <= 6; attempt++) {
 }
 if (!keyVerified) throw new Error("IndexNow key file is not reachable or its contents do not match.");
 
-const urls = [...new Set(await getSitemapUrls(sitemapUrl))];
-if (urls.some(url => !url.startsWith(base + "/"))) throw new Error("Ada URL di luar host utama.");
+const allSitemapUrls = [...new Set(await getSitemapUrls(sitemapUrl))];
+if (allSitemapUrls.some(url => !url.startsWith(base + "/"))) throw new Error("Ada URL di luar host utama.");
+// The homepage and all route hubs/detail pages changed with the route-template and estimator update.
+// Leave unrelated service, fleet and policy pages out of this IndexNow submission.
+const urls = allSitemapUrls.filter(url => {
+  const pathname = new URL(url).pathname;
+  return pathname === "/" || pathname.startsWith("/rute/") || pathname.startsWith("/rute-dari/");
+});
+if (!urls.length) throw new Error("Tidak ada URL beranda atau rute yang berubah di sitemap.");
+console.log("Submitting " + urls.length + " updated homepage and route URLs; skipped " + (allSitemapUrls.length - urls.length) + " unchanged URLs.");
 const batches = [];
 for (let i = 0; i < urls.length; i += 10000) batches.push(urls.slice(i, i + 10000));
 

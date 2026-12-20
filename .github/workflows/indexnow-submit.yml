@@ -2,6 +2,14 @@ name: Submit updated site URLs to IndexNow
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "build.mjs"
+      - "public/assets/app.js"
+      - "public/62948625f54743999120114220c3f5e4.txt"
+      - "indexnow-submit.mjs"
+      - ".github/workflows/indexnow-submit.yml"
 
 permissions:
   contents: read
