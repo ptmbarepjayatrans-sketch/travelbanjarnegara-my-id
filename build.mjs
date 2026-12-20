@@ -383,10 +383,13 @@ const makeRoutePage = (from, to, province) => {
     '<section class="cta-section cta-visual"><div class="cta-visual-copy"><span class="eyebrow">MITRA ABADI TRANSPORT</span><h2>Siap Memulai Perjalanan Bersama Mitra Abadi Transport?</h2><p>Hubungi kami untuk pemesanan travel door to door, perjalanan PP, charter kendaraan, rental mobil, wisata, dan transportasi rombongan. Sampaikan tujuan, tanggal, serta jumlah penumpang untuk dibantu tim kami.</p><a class="btn btn-light" href="https://wa.me/62882019270163?text='+whatsapp+'" target="_blank" rel="noopener">☏ Hubungi Sekarang</a></div><div class="cta-visual-image"><div class="route-visual-placeholder" role="img" aria-label="Ilustrasi rute perjalanan"><span>PERJALANAN NYAMAN</span><strong>MITRA ABADI TRANSPORT</strong></div><span>Perjalanan nyaman dimulai dari sini</span></div></section>'
   ].join("");
   const templateBody = body
-    .replaceAll(encodeURIComponent(from), "__FROM_ENCODED__")
-    .replaceAll(encodeURIComponent(to), "__TO_ENCODED__")
+    // Replace visible HTML text before URL-encoded query values. For single-word
+    // locations encodeURIComponent(value) equals the visible value; the previous
+    // order incorrectly inserted %20 escapes into reverse-route headings.
     .replaceAll(escapeHtml(from), "__FROM__")
     .replaceAll(escapeHtml(to), "__TO__")
+    .replaceAll(encodeURIComponent(from), "__FROM_ENCODED__")
+    .replaceAll(encodeURIComponent(to), "__TO_ENCODED__")
     .replaceAll(escapeHtml(province), "__PROVINCE__")
     .replaceAll(slug(to+"-ke-"+from), "__REVERSE_SLUG__");
   const templateTitle = title.replaceAll(from, "__FROM__").replaceAll(to, "__TO__");
