@@ -278,6 +278,24 @@ const homeBody = `
 </div></div>
 <div class="poster-slider-controls"><button type="button" data-poster-prev aria-label="Poster sebelumnya">‹</button><span data-poster-count>01 / 04</span><button type="button" data-poster-next aria-label="Poster berikutnya">›</button></div>
 </section>
+<section class="section home-discovery-editorial" id="panduan-perjalanan">
+ <div class="section-heading"><span class="eyebrow">PANDUAN MEMILIH PERJALANAN</span><h2>Travel antarkota, pulang-pergi, dan charter sesuai kebutuhan perjalanan.</h2>
+ <p>Mitra Abadi Transport membantu menerima permintaan perjalanan dari wilayah Banjarnegara, Purbalingga, Banyumas, Cilacap, dan Kebumen menuju kota-kota di Jabodetabek, Banten, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur, serta Bali. Anda juga dapat mengajukan perjalanan dengan arah sebaliknya. Setiap permintaan diperiksa berdasarkan alamat jemput dan tujuan, tanggal, jumlah penumpang, akses jalan, serta kebutuhan kendaraan.</p></div>
+ <div class="route-context-grid">
+  <article><h3>Travel reguler dan perjalanan PP</h3><p>Sampaikan kota asal, kota tujuan, tanggal berangkat, dan tanggal kembali bila diperlukan. Admin akan memeriksa apakah permintaan dapat dilayani, termasuk titik temu yang memungkinkan dan waktu perjalanan.</p></article>
+  <article><h3>Door-to-door dan charter privat</h3><p>Untuk permintaan penjemputan dari alamat tertentu atau penggunaan kendaraan secara privat, sertakan alamat lengkap, durasi, jumlah penumpang, serta barang bawaan. Akses dan biaya akhir dikonfirmasi sebelum persetujuan.</p></article>
+  <article><h3>Perjalanan keluarga dan rombongan</h3><p>Pilihan yang dapat dikonsultasikan meliputi kendaraan keluarga, Hiace, ELF, Medium Bus, dan Big Bus. Kapasitas, fasilitas, penugasan unit, serta ketersediaan aktual harus dikonfirmasi admin.</p></article>
+ </div>
+ <div class="section-heading"><span class="eyebrow">DIREKTORI KEBERANGKATAN</span><h2>Pilih wilayah asal untuk menelusuri halaman rute.</h2><p>Direktori berikut menghubungkan ke daftar rute dari setiap wilayah asal utama. Buka halaman wilayah untuk melihat pilihan tujuan dan detail rute yang tersedia pada website.</p></div>
+ <div class="corporate-directory-grid">
+  <a href="/rute-dari/banjarnegara/"><span>JAWA TENGAH</span><b>Rute dari Banjarnegara</b><i>Jelajahi rute ↗</i></a>
+  <a href="/rute-dari/purbalingga/"><span>JAWA TENGAH</span><b>Rute dari Purbalingga</b><i>Jelajahi rute ↗</i></a>
+  <a href="/rute-dari/banyumas/"><span>JAWA TENGAH</span><b>Rute dari Banyumas</b><i>Jelajahi rute ↗</i></a>
+  <a href="/rute-dari/cilacap/"><span>JAWA TENGAH</span><b>Rute dari Cilacap</b><i>Jelajahi rute ↗</i></a>
+  <a href="/rute-dari/kebumen/"><span>JAWA TENGAH</span><b>Rute dari Kebumen</b><i>Jelajahi rute ↗</i></a>
+ </div>
+ <p class="area-disclaimer">Direktori rute merupakan sarana pencarian informasi, bukan jaminan jadwal, kursi, kendaraan, atau tarif. Semua detail perjalanan dan penawaran final dikonfirmasi admin Mitra Abadi Transport.</p>
+</section>
 <section class="ota-benefits section reveal">
  <div class="section-heading"><span class="eyebrow">PENGALAMAN PERJALANAN</span><h2>Mulai dari rencana, kami bantu sampai perjalanan siap.</h2><p>Alur konsultasi yang jelas untuk perjalanan pribadi, keluarga, dan rombongan.</p></div>
  <div class="benefit-grid">
