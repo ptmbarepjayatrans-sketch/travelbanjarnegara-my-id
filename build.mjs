@@ -223,6 +223,23 @@ function page({title,description,canonical,body,robots="index,follow"}) {
 <link rel="icon" href="${faviconDataUri}" type="image/png"><link rel="apple-touch-icon" href="${faviconDataUri}"><link rel="stylesheet" href="${css}">
 <script defer src="${js}"></script><script defer src="/assets/image-navigation.js?v=20261213-2"></script>
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"TravelAgency","name":brand,"legalName":"PT MBAREP JAYA TRANS","url":domain,"email":"info@mitraabadi.biz.id","telephone":"+62882019270163","description":"Layanan konsultasi travel pulang-pergi, carter kendaraan, rental mobil, dan transportasi wisata dengan pilihan rute di Jabodetabek, Pulau Jawa, dan Bali.","address":{"@type":"PostalAddress","streetAddress":"Berta Kalibangkang RT 04/01, Susukan","addressLocality":"Banjarnegara","addressRegion":"Jawa Tengah","postalCode":"53475","addressCountry":"ID"},"areaServed":["Jabodetabek","Banten","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Bali"]})}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WHQ5HDN9');</script>
+<!-- End Google Tag Manager -->
+<script>
+(function(){
+  function trackWhatsAppClick(event){
+    var target=event.target;
+    var link=target&&target.closest?target.closest('a[href]'):null;
+    if(!link)return;
+    var href=link.getAttribute('href')||'';
+    if(!/^https?:\\/\\/(?:wa\\.me|api\\.whatsapp\\.com|web\\.whatsapp\\.com|whatsapp\\.com)(?:[/:?#]|$)/i.test(href))return;
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'whatsapp_click',event_category:'lead',event_label:(link.getAttribute('aria-label')||link.textContent||'WhatsApp').trim().slice(0,120),link_url_host:(function(){try{return new URL(href,location.href).hostname}catch(e){return 'unknown'}})(),page_path:location.pathname,page_title:document.title});
+  }
+  document.addEventListener('click',trackWhatsAppClick,true);
+})();
+</script>
 </head><body>
 <div class="ota-topline"><span>PUSAT TRAVEL MURAH · Layanan perjalanan PP Pulau Jawa & Bali</span><span>Butuh bantuan? <a href="https://wa.me/62882019270163" target="_blank" rel="noopener">Hubungi kami</a></span></div><header class="site-header"><a class="brand brand-wordmark" href="/" aria-label="${brand}"><img class="brand-logo-img" src="${media.companyLogo}" alt="Logo Mitra Abadi Transport"><span><b>MITRA ABADI</b><small>TRANSPORT</small></span></a>
 <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button><div class="drawer-backdrop" data-menu-close></div>
