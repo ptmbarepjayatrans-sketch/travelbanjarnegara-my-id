@@ -1176,3 +1176,6 @@ img{
 .fleet-no-photo,.fleet-photo-card .fleet-no-photo,.fleet-graphic-card .fleet-no-photo,.service-photo-placeholder{display:flex;align-items:center;justify-content:center;min-height:150px;padding:18px;text-align:center;border:1px dashed rgba(190,165,112,.45);border-radius:14px;background:linear-gradient(145deg,rgba(17,47,39,.08),rgba(190,165,112,.06));color:var(--muted,#68746d);font-size:.82rem;letter-spacing:.02em;}
 .fleet-graphic-card .fleet-no-photo{min-height:190px;}
 .service-photo-placeholder{width:100%;min-height:170px;}
+
+/* All-day route schedule options */
+.route-time-options{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.route-time-options span{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.route-context-grid article{min-width:0}.route-context-grid article h3{margin:0 0 8px}.route-context-grid article p{margin:6px 0}@media(max-width:760px){.route-context-grid{grid-template-columns:1fr}.route-context-grid article{padding:16px}.route-time-options span{padding:8px 10px}}
