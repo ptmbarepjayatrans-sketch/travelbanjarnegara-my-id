@@ -160,9 +160,9 @@ export async function onRequest(context) {
   }
   const htmlWithContext = htmlWithTour.slice(0, contextStart) + buildRouteContext(route) + htmlWithTour.slice(contextEnd);
   const morningSection = '<section class="section route-morning-guide" id="jadwal-pagi"><div class="section-heading"><span class="eyebrow">PILIHAN WAKTU PERJALANAN</span><h2>Travel Pagi ' + escapeHtml(route.from) + ' ke ' + escapeHtml(route.to) + '</h2><p>Penumpang dapat mengajukan preferensi keberangkatan pagi sekitar pukul <strong>05.00–11.00 WIB</strong>. Rentang ini merupakan pilihan waktu untuk dikonsultasikan, bukan jadwal tetap atau jaminan kendaraan tersedia. Admin akan memeriksa tanggal, alamat jemput dan tujuan, kondisi rute, operator, serta armada sebelum mengonfirmasi jam aktual.</p></div><div class="route-context-grid"><article><h3>Preferensi waktu pagi</h3><p>05.00–11.00 WIB, sesuai permintaan penumpang dan hasil pemeriksaan operasional.</p></article><article><h3>Jam keberangkatan pasti</h3><p>Diberikan oleh admin setelah tanggal, alamat, jalur, dan ketersediaan unit diperiksa.</p></article><article><h3>Informasi rute</h3><p>Travel pagi ' + escapeHtml(route.from) + ' ke ' + escapeHtml(route.to) + ', jadwal travel pagi, dan keberangkatan pagi antarkota.</p></article></div><p class="route-context-note">Halaman ini tidak menjanjikan keberangkatan setiap hari. Konfirmasi admin menjadi acuan untuk jadwal dan ketersediaan.</p></section>';
-  const contextStart = htmlWithContext.indexOf('<section class="section route-local-context" id="panduan-wilayah">');
-  const contextEnd = contextStart >= 0 ? htmlWithContext.indexOf("</section>", contextStart) + 10 : -1;
-  const htmlWithMorning = contextEnd > contextStart ? htmlWithContext.slice(0, contextEnd) + morningSection + htmlWithContext.slice(contextEnd) : htmlWithContext;
+  const morningStart = htmlWithContext.indexOf('<section class="section route-local-context" id="panduan-wilayah">');
+  const morningEnd = morningStart >= 0 ? htmlWithContext.indexOf("</section>", morningStart) + 10 : -1;
+  const htmlWithMorning = morningEnd > morningStart ? htmlWithContext.slice(0, morningEnd) + morningSection + htmlWithContext.slice(morningEnd) : htmlWithContext;
   const enrichedHtml = htmlWithMorning.replace("</head>", '<script type="application/ld+json">' + safeSchema + '</script></head>');
   return new Response(enrichedHtml, {
     status: 200,
